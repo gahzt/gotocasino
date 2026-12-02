@@ -1,0 +1,4 @@
+<FilesMatch "^(build\.py|template\.html|README\.md)$">
+  Require all denied
+</FilesMatch>
+ErrorDocument 404 /index.html
