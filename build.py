@@ -7,17 +7,30 @@ UPDATED = "2 december 2026"
 LICENCE_CHECKED = "2 december 2026"
 
 # name, sökningar/mån, licensinnehavare, licens t.o.m., bonus, villkor, affiliatelänk
-DATA = [
-    ("LeoVegas", "246 000", "Roar Vegas Ltd", "2028-11-27", "", "", ""),
+DATA = [  # sorterat på sökvolym; vid lika volym i bokstavsordning
     ("Bet365", "246 000", "Hillside (Europe) ENC", "2028-12-31", "", "", ""),
+    ("LeoVegas", "246 000", "Roar Vegas Ltd", "2028-11-27", "", "", ""),
     ("Unibet", "201 000", "Kaprifol Services Limited", "2030-10-22", "", "", ""),
     ("Lucky Casino", "110 000", "Glitnor Services Limited", "2027-04-14", "", "", ""),
-    ("Videoslots", "90 500", "Videoslots Ltd", "2028-12-31", "", "", ""),
     ("Expekt", "90 500", "LeoEx Ltd", "2028-12-04", "", "", ""),
-    ("Maria Casino", "74 000", "Tussilago Limited", "2030-11-23", "", "", ""),
+    ("Videoslots", "90 500", "Videoslots Ltd", "2028-12-31", "", "", ""),
     ("Casinostugan", "74 000", "Casinostugan Ltd", "2030-10-29", "", "", ""),
+    ("Maria Casino", "74 000", "Tussilago Limited", "2030-11-23", "", "", ""),
     ("Paf", "74 000", "Paf International p.l.c.", "2030-05-02", "", "", ""),
+    ("Hajper", "60 500", "Hajper Ltd", "2030-10-29", "", "", ""),
     ("Happy Casino", "60 500", "Forseti Services Limited", "2027-06-28", "", "", ""),
+    ("Mr Vegas", "49 500", "Mr Vegas Ltd", "2031-01-31", "", "", ""),
+    ("Snabbare", "49 500", "Snabbare Ltd", "2030-10-29", "", "", ""),
+    ("Betsson", "40 500", "Spin Nordic Ltd", "2031-08-23", "", "", ""),
+    ("ComeOn", "40 500", "ComeOn Sweden Ltd", "2030-10-29", "", "", ""),
+    ("Mr Green", "40 500", "Mr Green Limited", "2029-03-26", "", "", ""),
+    ("Speedy Casino", "40 500", "Speedy Originals Ltd", "2031-04-25", "", "", ""),
+    ("Cherry Casino", "33 100", "Cherry Online Ltd", "2030-06-16", "", "", ""),
+    ("Svenska Spel Casino", "33 100", "Svenska Spel Sport & Casino AB", "2028-12-31", "", "", ""),
+    ("Bethard", "27 100", "Bethard Sweden Ltd", "2031-04-29", "", "", ""),
+    ("GoGo Casino", "27 100", "Gazelle Co. Limited", "2028-10-31", "", "", ""),
+    ("Jalla Casino", "27 100", "Auto Nordic Ltd", "2028-12-31", "", "", ""),
+    ("Otto Casino", "27 100", "Gullviva Services Limited", "2030-09-15", "", "", ""),
 ]
 
 e = html.escape
@@ -45,6 +58,6 @@ ITEMLIST = ",".join(
 page = open("template.html", encoding="utf-8").read()
 page = (page.replace("{{MONTH}}", MONTH).replace("{{UPDATED}}", UPDATED)
         .replace("{{LICENCE_CHECKED}}", LICENCE_CHECKED)
-        .replace("{{ROWS}}", "\n".join(rows)).replace("{{ITEMLIST}}", ITEMLIST))
+        .replace("{{ROWS}}", "\n".join(rows[:10])).replace("{{ROWS2}}", "\n".join(rows[10:])).replace("{{N}}", str(len(DATA))).replace("{{ITEMLIST}}", ITEMLIST))
 open("index.html", "w", encoding="utf-8").write(page)
 print("index.html byggd,", len(DATA), "rader")
