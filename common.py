@@ -1,0 +1,61 @@
+import json, html
+
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
+
+NAV = ('<nav aria-label="Huvudmeny"><a href="/#topplista">Topplista</a>'
+       '<a href="/free-spins/">Free spins</a>'
+       '<a href="/casino-med-snabba-uttag/">Snabba uttag</a>'
+       '<a href="/kontakt.html">Kontakt</a></nav>')
+
+
+def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
+    """path like '/free-spins/'; faq = list of (q, a_plain)."""
+    url = "https://gotocasino.se" + path
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    if crumbs:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": "https://gotocasino.se" + p}
+            for i, (n, p) in enumerate(crumbs, 1)]})
+    ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    faq_html = "\n".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>" for q, a in faq)
+    crumb_html = ""
+    if crumbs:
+        parts = [f'<a href="{p}">{html.escape(n)}</a>' for n, p in crumbs[:-1]] + [html.escape(crumbs[-1][0])]
+        crumb_html = f'<p class="meta">{" › ".join(parts)}</p>\n'
+    return f'''<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{html.escape(og_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="sv_SE">
+<link rel="icon" href="{ICON}">
+<link rel="stylesheet" href="/style.css?v=3">
+{ld_html}
+</head><body>
+<div class="garland" aria-hidden="true"></div>
+<div class="ad"><div class="wrap"><strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. <a href="/#metod">Så rankar vi</a></div></div>
+<div class="wrap"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>
+{NAV}</header>
+<main class="text">
+{crumb_html}<h1>{html.escape(h1)}</h1>
+<p class="meta">{meta}</p>
+{body.strip()}
+
+<h2>Vanliga frågor</h2>
+{faq_html}
+</main></div>
+<footer><div class="wrap"><div class="rg"><span class="age" aria-label="Åldersgräns 18 år">18+</span>
+<a href="https://www.spelpaus.se/">Spelpaus.se</a><a href="https://stodlinjen.se/">Stödlinjen.se</a><a href="https://www.spelinspektionen.se/">Spelinspektionen</a></div>
+<p>Spel om pengar kan vara beroendeframkallande. Behöver du stöd? Kontakta Stödlinjen på 020-81 91 00. Du kan stänga av dig från allt licensierat spel på Spelpaus.se.</p>
+<p><a href="/kontakt.html">Kontakt</a> · <a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p></div></footer>
+</body></html>
+'''
+
+
+def write(outdir, path, content):
+    import os
+    d = os.path.join(outdir, path.strip("/"))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(content)

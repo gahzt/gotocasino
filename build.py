@@ -33,11 +33,18 @@ DATA = [  # sorterat på sökvolym; vid lika volym i bokstavsordning
     ("Otto Casino", "27 100", "Gullviva Services Limited", "2030-09-15", "", "", ""),
 ]
 
+# Casinon med egen recension: namn -> sökväg. Lägg till här när en ny recension publiceras.
+REVIEWS = {
+    "Otto Casino": "/recensioner/otto-casino/",
+    "Speedy Casino": "/recensioner/speedy-casino/",
+}
+
 e = html.escape
 rows = []
 for i, (name, vol, holder, until, bonus, terms, url) in enumerate(DATA, 1):
     bonus_html = f'<div class="bonus">{e(bonus)}</div>' if bonus else '<div class="bonus pending">Välkomsterbjudande läggs till inom kort.</div>'
     terms_html = f'<div class="terms">{e(terms)}</div>' if terms else ""
+    review_html = f'\n<div class="meta"><a href="{REVIEWS[name]}">Läs vår recension av {e(name)}</a></div>' if name in REVIEWS else ""
     if url:
         btn = f'<a class="btn" href="{e(url)}" rel="sponsored noopener" target="_blank">Till {e(name)}</a>'
     else:
@@ -46,7 +53,7 @@ for i, (name, vol, holder, until, bonus, terms, url) in enumerate(DATA, 1):
 <div class="rank" aria-hidden="true">{i}</div>
 <div><h3 class="name">{e(name)}</h3>
 <div class="meta">Sökningar per månad i Sverige: {vol}</div>
-<div class="meta">Svensk licens: {e(holder)}, giltig t.o.m. {until}</div>
+<div class="meta">Svensk licens: {e(holder)}, giltig t.o.m. {until}</div>{review_html}
 {bonus_html}</div>
 {btn}
 {terms_html}</li>''')
@@ -54,10 +61,14 @@ for i, (name, vol, holder, until, bonus, terms, url) in enumerate(DATA, 1):
 ITEMLIST = ",".join(
     f'{{"@type":"ListItem","position":{i},"name":"{e(d[0])}"}}' for i, d in enumerate(DATA, 1)
 )
+REVIEWLIST = "\n".join(
+    f'<li><a href="{path}">{e(name)} recension – bonus, uttag och licens</a></li>' for name, path in REVIEWS.items()
+)
 
 page = open("template.html", encoding="utf-8").read()
 page = (page.replace("{{MONTH}}", MONTH).replace("{{UPDATED}}", UPDATED)
         .replace("{{LICENCE_CHECKED}}", LICENCE_CHECKED)
-        .replace("{{ROWS}}", "\n".join(rows[:10])).replace("{{ROWS2}}", "\n".join(rows[10:])).replace("{{N}}", str(len(DATA))).replace("{{ITEMLIST}}", ITEMLIST))
+        .replace("{{ROWS}}", "\n".join(rows[:10])).replace("{{ROWS2}}", "\n".join(rows[10:])).replace("{{N}}", str(len(DATA))).replace("{{ITEMLIST}}", ITEMLIST)
+        .replace("{{REVIEWLIST}}", REVIEWLIST))
 open("index.html", "w", encoding="utf-8").write(page)
 print("index.html byggd,", len(DATA), "rader")

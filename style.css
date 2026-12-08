@@ -60,3 +60,12 @@ footer a{color:var(--gold)}
 .rg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}
 .age{border:2px solid var(--ink);color:var(--ink);border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-weight:800;font-size:13px}
 @media (max-width:560px){.hero{padding:30px 20px 26px}.row{grid-template-columns:44px 1fr;padding:14px}.row .btn{grid-column:1/3;justify-self:stretch;text-align:center;margin-top:8px}.terms{grid-column:1/3}.rank{width:36px;height:36px;line-height:36px;font-size:18px}}
+section#recensioner{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 22px 20px;margin-top:28px}
+section#recensioner h2{margin-top:22px;font-size:24px}
+.tablewrap{overflow-x:auto;margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.facts{width:100%;border-collapse:collapse;font-size:14px}
+table.facts th,table.facts td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.facts tr:last-child th,table.facts tr:last-child td{border-bottom:0}
+table.facts thead th{color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.02em;background:var(--surface2)}
+table.facts tbody th{font-weight:700;white-space:nowrap}
+@media (max-width:560px){table.facts tbody th{white-space:normal}}
