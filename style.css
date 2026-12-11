@@ -69,3 +69,5 @@ table.facts tr:last-child th,table.facts tr:last-child td{border-bottom:0}
 table.facts thead th{color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.02em;background:var(--surface2)}
 table.facts tbody th{font-weight:700;white-space:nowrap}
 @media (max-width:560px){table.facts tbody th{white-space:normal}}
+.rgline{font-size:12px;color:var(--muted,#888);margin:6px 0 0;grid-column:1/-1}
+.rgline a{color:inherit;text-decoration:underline}

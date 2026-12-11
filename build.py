@@ -56,7 +56,8 @@ for i, (name, vol, holder, until, bonus, terms, url) in enumerate(DATA, 1):
 <div class="meta">Svensk licens: {e(holder)}, giltig t.o.m. {until}</div>{review_html}
 {bonus_html}</div>
 {btn}
-{terms_html}</li>''')
+{terms_html}
+<div class="rgline">18+ | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | Regler och villkor gäller</div></li>''')
 
 ITEMLIST = ",".join(
     f'{{"@type":"ListItem","position":{i},"name":"{e(d[0])}"}}' for i, d in enumerate(DATA, 1)
