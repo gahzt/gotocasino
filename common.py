@@ -30,7 +30,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(og_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="sv_SE">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>
@@ -46,7 +46,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 {faq_html}
 </main></div>
 <footer><div class="wrap"><div class="rg"><span class="age" aria-label="Åldersgräns 18 år">18+</span>
-<a href="https://www.spelpaus.se/">Spelpaus.se</a><a href="https://stodlinjen.se/">Stödlinjen.se</a><a href="https://www.spelinspektionen.se/">Spelinspektionen</a></div>
+<a href="https://www.spelpaus.se/">Spelpaus.se</a><a class="rglogo" href="https://stodlinjen.se/"><img src="/img/stodlinjen.svg" alt="Stödlinjen" width="86" height="28"></a><a class="rglogo" href="https://www.spelinspektionen.se/"><img src="/img/spelinspektionen.svg" alt="Spelinspektionen" width="39" height="28"></a></div>
 <p class="rgline"><strong>18+</strong> | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | <a href="https://www.spelpaus.se/">www.spelpaus.se</a> | Regler och villkor gäller</p>
 <p>Spel om pengar kan vara beroendeframkallande. Behöver du stöd? Kontakta Stödlinjen på 020-81 91 00. Du kan stänga av dig från allt licensierat spel på Spelpaus.se.</p>
 <p><a href="/kontakt.html">Kontakt</a> · <a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p></div></footer>
