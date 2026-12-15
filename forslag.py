@@ -143,7 +143,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head><body>
-<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D (B + C)</a></div>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E (senaste)</a></div>
 '''
 
 FOOT = '''<footer><div class="fw">
@@ -530,6 +530,55 @@ def build_d():
     return h[:start] + '<div class="herowrap">' + h[start:end] + motm + '</div>' + h[end:]
 
 
+# ---------------------------------------------------------------- Förslag E (D med mörka färger, ingen toppmeny, liten Månadens casino)
+CSS_E = CSS_D + """
+:root{--ink:#e6e9f5;--mut:#9ea6c4;--line:#2a3256;--bg:#12172b;--card:#1a2140;--acc:#6f8cff;--acc2:#5a78f0;--hi:#e0a458;--soft:#243063}
+body{background:var(--bg);color:var(--ink)}a{color:#9fb4ff}
+.demo{background:#e9d48a}
+.ad{background:#0e1224;color:var(--mut);border-bottom:1px solid var(--line)}
+.top{background:transparent;border-bottom:0}header{padding:14px 0 0}
+.logo{color:var(--ink)}.logo span{color:var(--hi)}
+.hdr-r{font-size:13px;color:var(--mut)}.hdr-r a{color:var(--mut);text-decoration:none;margin-left:14px}.hdr-r a:hover{color:var(--ink)}
+.herowrap{display:block;padding:40px 0 4px}.q{margin-top:26px}
+.hero h1 span{color:var(--hi)}
+.f{background:var(--card);color:var(--ink);border-color:var(--line)}.f[aria-pressed="true"]{background:var(--soft);border-color:var(--acc);color:#fff}
+.motm{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:10px 14px;margin-top:20px;border-radius:14px;background:linear-gradient(90deg,#2a2457,#1a2140);border:1px solid #3d3478;box-shadow:none}
+.motm .logo-m{width:36px;height:36px;font-size:13px;border-radius:9px}.motm .lbl{color:#c7b6ff}.motm b{font-size:16px}.motm .bonus{min-height:0;font-size:14px}
+.motm .cta{display:inline-block;padding:8px 14px;margin:0 0 0 auto}.motm .rgl{flex-basis:100%;margin:0}
+.bar select{background:var(--card);color:var(--ink);border-color:var(--line)}
+.card,.bk,.sec{background:var(--card);border-color:var(--line)}.kv div{background:var(--bg)}
+.pm{background:var(--soft);color:#c9d4ff}.logo-m{filter:saturate(.75) brightness(.95)}
+.showmore{background:var(--card);color:var(--ink);border-color:var(--mut)}
+details{background:var(--bg)}.azjump a{background:var(--bg);color:var(--ink)}
+.explore{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}.explore h3{font-size:15px;margin:0 0 8px;color:var(--hi)}.explore ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.9}.explore a{color:var(--ink);text-decoration:none}.explore a:hover{color:#9fb4ff}
+footer{background:#0c1020;color:var(--mut);border-top:1px solid var(--line)}footer a{color:#9fb4ff}
+@media (max-width:800px){.explore{grid-template-columns:1fr 1fr}.motm .cta{margin:0;flex-basis:100%;text-align:center}}
+"""
+
+
+def explore_html():
+    cols = "".join(f'<div><h3>{top}</h3><ul>' + "".join(f'<li><a href="{href(u)}">{e(n)}</a>{soon(u)}</li>' for n, u in items) + '</ul></div>' for top, items in MENU)
+    return f'<section class="sec" id="utforska"><h2>Utforska</h2><div class="explore">{cols}</div></section>'
+
+
+def build_e():
+    m = CASINOS[8]
+    motm = (f'<aside class="motm"><span class="lbl">Månadens casino</span>{mono(m)}<b>{e(m["name"])}</b>'
+            f'<span class="bonus">{e(m["bonus"])}</span>{cta(m)}'
+            f'<p class="rgl">Reklamlänk · 18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · Regler och villkor gäller</p></aside>')
+    h = build_b(css=CSS_E, letter="E", title="Förslag E – Hitta rätt casino (mörk) | GoToCasino.se")
+    # Ingen meny överst: bara logga + diskreta länkar
+    hs = h.index('<nav class="mm"'); he = h.index('</nav>', hs) + len('</nav>')
+    h = h[:hs] + '<div class="hdr-r"><a href="#utforska">Alla kategorier</a><a href="#a-o">Casinon A–Ö</a></div>' + h[he:]
+    # Liten Månadens casino direkt efter filtren
+    i = h.index('<div class="bar" id="topplista">')
+    h = h[:i] + motm + h[i:]
+    # Kategorierna längre ner (ersätter "Alla guider")
+    gs = h.index('<section class="sec"><h2>Alla guider</h2>'); ge = h.index('</section>', gs) + len('</section>')
+    h = h[:gs] + explore_html() + h[ge:]
+    return h
+
+
 # ---------------------------------------------------------------- Översikt
 def build_index():
     css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
@@ -542,7 +591,8 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 <div class="cards">
 <a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
 <a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
-<a href="/forslag/d/" style="grid-column:1/-1;border-color:#3f8f75"><b>D – B + Månadens casino (nytt 15 dec)</b><span>Filtren från B, "Månadens casino" från C och mjukare, varmare färger.</span></a>
+<a href="/forslag/e/" style="grid-column:1/-1;border-color:#6f8cff"><b>E – senaste versionen</b><span>Filtren först, mörka färger, liten "Månadens casino", ingen meny överst (kategorierna ligger längre ner).</span></a>
+<a href="/forslag/d/"><b>D – B + Månadens casino</b><span>Filtren från B, "Månadens casino" från C och mjukare, varmare färger.</span></a>
 <a href="/forslag/c/"><b>C – Jämförelsetabell</b><span>Mörk, datatung. Sorterbar tabell med sökning, "Månadens casino" och sökvolym per casino. Visar flest casinon på minst yta.</span></a></div>
 <h2>Föreslagna sidor (en per sökord)</h2><table><tr><th>Sida</th><th>Adress</th><th>Sökningar/mån</th><th>Status</th></tr>{rows}</table>
 <p style="font-size:14px;color:#5b6785">Bonusar, uttagstider och betalmetoder i förslagen är exempeldata från andra jämförelsesajter och ska kontrolleras mot varje casinos villkor innan något går live. Knapparna "Till casinot" pekar på platshållare tills affiliatelänkarna är godkända.</p></div>{FOOT}'''
@@ -551,7 +601,7 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 
 if __name__ == "__main__":
     out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
-           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d()}
+           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d(), "forslag/e/index.html": build_e()}
     for p, s in out.items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
