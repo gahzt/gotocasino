@@ -1,0 +1,30 @@
+# Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
+import re
+import common, reviews, free_spins, uttag, omsattning
+
+PAGES = {
+    "/free-spins/": free_spins.build,
+    "/casino-med-snabba-uttag/": uttag.build,
+    "/casino-utan-omsattningskrav/": omsattning.build,
+    "/recensioner/otto-casino/": reviews.otto,
+    "/recensioner/speedy-casino/": reviews.speedy,
+    "/recensioner/snurr-casino/": reviews.snurr,
+    "/recensioner/svajpa/": reviews.svajpa,
+    "/recensioner/1x2/": reviews.x12,
+    "/recensioner/mr-vegas/": reviews.mrvegas,
+}
+
+# Handskrivna sidor utan generator: byt sidhuvud och stilversion så de följer resten av sajten.
+STATIC = ["casino-med-swish/index.html", "casino-med-apple-pay/index.html", "live-casino/index.html",
+          "kontakt.html", "integritetspolicy.html"]
+
+for path, fn in PAGES.items():
+    common.write(".", path, fn())
+
+for p in STATIC:
+    s = open(p, encoding="utf-8").read()
+    s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
+    s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
+    open(p, "w", encoding="utf-8").write(s)
+
+print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")

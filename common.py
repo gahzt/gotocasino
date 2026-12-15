@@ -2,10 +2,7 @@ import json, html
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
 
-NAV = ('<nav aria-label="Huvudmeny"><a href="/#topplista">Topplista</a>'
-       '<a href="/free-spins/">Free spins</a>'
-       '<a href="/casino-med-snabba-uttag/">Snabba uttag</a>'
-       '<a href="/kontakt.html">Kontakt</a></nav>')
+NAV = '<div class="hdr-r"><a href="/#utforska">Alla kategorier</a><a href="/#a-o">Casinon A–Ö</a></div>'
 
 
 def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
@@ -30,7 +27,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(og_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="sv_SE">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>

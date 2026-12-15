@@ -75,3 +75,4 @@ page = (page.replace("{{MONTH}}", MONTH).replace("{{UPDATED}}", UPDATED)
 # Den gamla mallen skrivs inte längre till index.html.
 import runpy
 runpy.run_path("startsida.py")
+runpy.run_path("sidor.py")

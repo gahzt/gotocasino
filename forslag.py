@@ -14,7 +14,9 @@ UPDATED = "15 december 2026"
 # Befintliga sidor på sajten. Övriga kategorilänkar visas som "kommer".
 LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/casino-med-apple-pay/", "/live-casino/",
-              "/recensioner/otto-casino/", "/recensioner/speedy-casino/"}
+              "/recensioner/otto-casino/", "/recensioner/speedy-casino/",
+              "/casino-utan-omsattningskrav/", "/recensioner/snurr-casino/", "/recensioner/svajpa/",
+              "/recensioner/1x2/", "/recensioner/mr-vegas/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -30,7 +32,7 @@ C = [
     ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, None),
     ("Hajper", 60500, True, True, "Ca 15 min", 15, 100, "Sätt in 200 kr, spela för 800 kr + 10 free spins", False, True, None, None),
     ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, None),
-    ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, None),
+    ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, "/recensioner/mr-vegas/"),
     ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, None),
     ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
     ("ComeOn", 40500, True, False, "Okänt", 9999, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, None),
@@ -44,9 +46,9 @@ C = [
     ("Otto Casino", 27100, True, True, "Några minuter", 10, 200, "10 free spins utan insättning", False, True, None, "/recensioner/otto-casino/"),
     # Nya casinon 2026 (licens kontrollerad 15 dec 2026). Sökvolym okänd -> 0.
     ("Körba", 0, True, False, "Okänt", 9999, 100, "", False, False, "sep 2026", None),
-    ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", None),
+    ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", "/recensioner/svajpa/"),
     ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", None),
-    ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", None),
+    ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", "/recensioner/snurr-casino/"),
     ("Reviant", 0, False, False, "Okänt", 9999, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", None),
     ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", None),
     ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", None),
@@ -176,7 +178,8 @@ MENU = [
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),
     ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
-    ("Recensioner", [("Otto Casino", "/recensioner/otto-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/")]),
+    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"),
+                     ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/")]),
 ]
 
 

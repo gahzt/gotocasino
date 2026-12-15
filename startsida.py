@@ -26,6 +26,21 @@ VERIFIED = {
         bonus="100 % upp till 1 000 kr",
         terms="30x omsättningskrav på bonusen, minsta insättning 100 kr. Kontrollerat 6 dec 2026.",
         fs=False, nowager=False, pays="Swish, Trustly, Zimpler & Apple Pay", checked="6 december 2026", bonus_kr=1000, bsort=-1000),
+    "Snurr Casino": dict(
+        swish=True, nokonto=True, uttag="Direkt med Swish", uttag_min=5, mindep=200,
+        bonus="Ingen välkomstbonus – inga omsättningskrav",
+        terms="Snurr har valt bort välkomstbonusen. Minsta insättning och uttag 200 kr. Kontrollerat 15 dec 2026.",
+        fs=False, nowager=True, pays="Swish & Zimpler", checked="15 december 2026", bonus_kr=None, bsort=1),
+    "Svajpa": dict(
+        swish=True, nokonto=False, uttag="Direkt med Swish", uttag_min=5, mindep=100,
+        bonus="Ingen välkomstbonus – inga omsättningskrav",
+        terms="Minsta insättning 100 kr, minsta uttag 200 kr. Kontrollerat 15 dec 2026.",
+        fs=False, nowager=True, pays="Swish, Trustly, Apple Pay & kort", checked="15 december 2026", bonus_kr=None, bsort=1),
+    "Mr Vegas": dict(
+        swish=False, nokonto=False, uttag="Inom 48 timmar enligt villkoren", uttag_min=2880, mindep=100,
+        bonus="100 % upp till 2 000 kr + 11 free spins",
+        terms="Bonusen släpps i 10 delar, totalt 35x insättningen i omsättning, maxinsats 10 kr, 60 dagar. Minsta insättning 100 kr. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="", checked="15 december 2026", bonus_kr=2000, bsort=-2000),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).
@@ -37,7 +52,7 @@ URLS = {
     "Bet365": "https://www.bet365.com/", "LeoVegas": "https://www.leovegas.com/", "Unibet": "https://www.unibet.se/",
     "Lucky Casino": "https://www.luckycasino.com/", "Expekt": "https://www.expekt.se/", "Videoslots": "https://www.videoslots.com/",
     "Casinostugan": "https://www.casinostugan.com/", "Maria Casino": "https://www.mariacasino.se/", "Paf": "https://www.paf.se/",
-    "Hajper": "https://www.hajper.com/", "Happy Casino": "https://www.happycasino.com/", "Mr Vegas": "https://www.mrvegas.com/",
+    "Hajper": "https://www.hajper.com/", "Happy Casino": "https://www.happycasino.com/", "Mr Vegas": "https://www.mrvegas.com/sv/",
     "Snabbare": "https://www.snabbare.com/", "Betsson": "https://www.betsson.com/sv", "ComeOn": "https://www.comeon.com/",
     "Mr Green": "https://www.mrgreen.com/", "Speedy Casino": "https://www.speedycasino.com/", "Cherry Casino": "https://www.cherry.com/",
     "Svenska Spel Casino": "https://spela.svenskaspel.se/", "Bethard": "https://www.bethard.com/", "GoGo Casino": "https://www.gogocasino.com/",

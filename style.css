@@ -73,3 +73,22 @@ table.facts tbody th{font-weight:700;white-space:nowrap}
 .rgline a{color:inherit;text-decoration:underline}
 .rglogo{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:4px 8px;line-height:0}
 .rglogo img{height:28px;width:auto;display:block}
+/* v6, 15 dec 2026: undersidor i startsidans stil (Midnatt + orange, orange bara på klickbart) */
+:root{--bg:#121826;--bg2:#161e2e;--surface:#1a2233;--surface2:#242d42;--ink:#e8ebf3;--muted:#b4bccf;--line:#2b3347;--accent:#FF8A00;--accent2:#ffa133;--accent-ink:#1a1100;--gold:#FF8A00;--gold-ink:#1a1100;--warn:#0e1224;--warn-ink:#b4bccf;--display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg)}
+.garland{display:none}
+.ad{border-bottom:1px solid var(--line);font-size:12px;padding:6px 0}
+.wrap{max-width:900px}
+header{padding:12px 0 0}
+.logo{font:800 22px system-ui}.logo span{color:var(--accent)}
+.hdr-r{font-size:13px;color:var(--muted)}.hdr-r a{color:var(--muted);text-decoration:none;margin-left:14px}.hdr-r a:hover{color:var(--ink)}
+main.text h2{color:var(--ink)}
+main.text h3{color:var(--ink)}
+table.facts thead th{color:var(--ink)}
+.btn{box-shadow:none;color:var(--accent-ink)}
+footer{background:#0c1020}
+.cards{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.cards li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+main.text .cards h3{margin:0 0 4px;font-size:18px}
+.cards p{margin:4px 0;font-size:14px}
+.cards .rgline{margin-top:8px}
