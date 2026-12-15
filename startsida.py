@@ -70,6 +70,44 @@ for c in f.CASINOS:
     if v:
         c.update(v)
 
+# Fakta från casinonas egna startsidor (kontrollerat i webbläsare 15 dec 2026):
+# betalmetoder (text/logotyper), BankID och utbud. Bara det som syns på sajten.
+SITE = {
+    "Unibet": ("Swish, Trustly & Apple Pay", False, "Casino, live casino & sport"),
+    "Lucky Casino": ("Swish, Trustly & kort", True, "Casino, live casino & sport"),
+    "Expekt": ("Swish, Trustly & kort", True, "Casino, live casino & sport"),
+    "Casinostugan": ("", True, "Casino, live casino & betting"),
+    "Maria Casino": ("Swish, Trustly & Apple Pay", True, "Casino, live casino & bingo"),
+    "Paf": ("Swish, Trustly & Apple Pay", True, "Casino, live casino, sport & poker"),
+    "Hajper": ("Swish & Trustly", True, "Casino, live casino & betting"),
+    "Snabbare": ("Swish & Trustly", True, "Casino, live casino & sport"),
+    "ComeOn": ("Swish & Trustly", True, "Casino, live casino & sport"),
+    "Speedy Casino": ("", True, "Casino & live casino"),
+    "Cherry Casino": ("Swish, Trustly & kort", True, "Casino & live casino"),
+    "Svenska Spel Casino": ("", False, "Casino, live casino & sport"),
+    "Bethard": ("Swish, Trustly & Apple Pay", False, "Casino, live casino & sport"),
+    "Otto Casino": ("", True, "Casino & live casino"),
+    "Körba": ("Swish & Trustly", False, "Casino & live casino"),
+    "Svajpa": ("", False, "Casino & live casino"),
+    "FunkySpins": ("Swish, Trustly & kort", True, "Casino & live casino"),
+    "Snurr Casino": ("", False, "Casino & live casino"),
+    "Reviant": ("Swish & Trustly", True, "Casino, live casino & betting"),
+    "Mr Vegas": ("", False, "Casino & live casino"),
+    "Mega Fortune": ("", False, "Slots, live casino & jackpottar"),
+    "Lodur": ("Swish & Zimpler", True, "Casino & live casino"),
+}
+for c in f.CASINOS:
+    sp = SITE.get(c["name"])
+    if not sp:
+        continue
+    pays, bankid, offer = sp
+    if pays and not c["pays"]:
+        c["pays"] = pays
+    if "Swish" in c["pays"]:
+        c["swish"] = True
+    c["bankid"] = bankid
+    c["offer"] = offer
+
 
 # Antal spel: bara uppgifter som casinot själv anger på sin sajt (kontrollerat 15 dec 2026)
 GAMES = {
@@ -114,6 +152,11 @@ def live_card(c):
         bullets.append(e(c["pays"]))
     if c["nokonto"]:
         bullets.append("Spela med BankID utan registrering")
+    elif c.get("bankid"):
+        bullets.append("Logga in med BankID")
+    if c.get("offer") and len(bullets) < 4:
+        bullets.append(e(c["offer"]))
+    bullets = bullets[:4]
     offer = (f'<div class="of">{e(c["bonus"])}<small class="tm">{e(c["terms"])}</small></div>' if c["bonus"]
              else '<div class="of muted">Välkomsterbjudande visas när vi har läst villkoren</div>')
     rev = (f'<a class="rev" href="{c["review"]}">Läs recensionen</a>' if c["review"]
