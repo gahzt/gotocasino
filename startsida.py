@@ -20,12 +20,12 @@ VERIFIED = {
         swish=True, nokonto=True, uttag="Inom minuter enligt casinot", uttag_min=10,
         bonus="10 free spins utan insättning eller 100 % upp till 1 500 kr",
         terms="Free spins: 1x omsättningskrav. Insättningsbonus: 35x omsättningskrav, minsta insättning 200 kr, 60 dagar. Kontrollerat 6 dec 2026.",
-        fs=True, nowager=False, pays="Swish & Trustly", checked="6 december 2026"),
+        fs=True, nowager=False, pays="Swish & Trustly", checked="6 december 2026", bonus_kr=1500, bsort=-1500),
     "Speedy Casino": dict(
         swish=True, nokonto=False, uttag="Ingen exakt tid anges", uttag_min=9999,
         bonus="100 % upp till 1 000 kr",
         terms="30x omsättningskrav på bonusen, minsta insättning 100 kr. Kontrollerat 6 dec 2026.",
-        fs=False, nowager=False, pays="Swish, Trustly, Zimpler & Apple Pay", checked="6 december 2026"),
+        fs=False, nowager=False, pays="Swish, Trustly, Zimpler & Apple Pay", checked="6 december 2026", bonus_kr=1000, bsort=-1000),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).
@@ -59,7 +59,7 @@ for c in f.CASINOS:
 def live_card(c):
     attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [
         ("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]),
-        ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", False), ("big", False)])
+        ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", False), ("big", bool(c["bonus_kr"]))])
     rank = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>'
             if c["vol"] else "Nytt casino 2026")
     lic = LIC.get(c["name"])
@@ -78,7 +78,7 @@ def live_card(c):
     foot_l = f'Uttagstid: <b>{e(c["uttag"])}</b>'
     rg = ('<p class="rgl">18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · '
           '<a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p>')
-    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="1" data-name="{e(c["name"].lower())}">'
+    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="{c["bsort"]}" data-name="{e(c["name"].lower())}">'
             f'<div class="lg">{e(c["name"])}</div>'
             f'<div class="inf"><h3>{e(c["name"])}</h3><ul class="ck">' + "".join(f"<li>{x}</li>" for x in bullets) + '</ul></div>'
             f'{offer}<div class="cw">{btn}{rev}</div><div class="ft"><span>{foot_l}</span>{rg}</div></li>')
@@ -111,17 +111,14 @@ h = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>\n" + head_extra.re
 h = h.replace('<h1><b id="cnt">', '<h1>Svenska casinon med licens <span class="hc">· <b id="cnt">', 1)
 h = h.replace('</b> svenska casinon med licens matchar</h1>', '</b> visas</span></h1>', 1)
 
-# Månadens casino: Otto (kontrollerat och recenserat)
-otto = next(c for c in f.CASINOS if c["name"] == "Otto Casino")
-motm = (f'<aside class="motm"><span class="lbl">Månadens casino</span>{f.mono(otto)}<b>{e(otto["name"])}</b>'
-        f'<span class="bonus">{e(otto["bonus"])}</span><a class="cta" href="{URLS["Otto Casino"]}" rel="nofollow noopener" target="_blank">Besök Otto</a>'
-        f'<p class="rgl">18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · {e(otto["terms"])} <a href="{otto["review"]}">Läs recensionen</a></p></aside>')
-h = re.sub(r'<aside class="motm">.*?</aside>', lambda m: motm, h, count=1, flags=re.S)
+# Ingen Månadens casino på startsidan (Mannes beslut 15 dec)
+h = re.sub(r'<aside class="motm">.*?</aside>', '', h, count=1, flags=re.S)
 
 # Ta bort "Bäst i varje kategori" (bygger på okontrollerad data)
 h = re.sub(r'<h2>Bäst i varje kategori</h2><div class="best">.*?</div></div>\s*', "", h, count=1, flags=re.S)
 h = re.sub(r'<h2>Bäst i varje kategori</h2>.*?(?=<section class="sec" id="utforska">)', "", h, count=1, flags=re.S)
 
+h = h.replace('Högst bonus (från 2 000 kr)', 'Högst bonus')
 # Filterknappar utan träffar tas bort
 counts = {k: sum(1 for c in f.CASINOS if live_card(c).find(f'data-{k}="1"') >= 0) for k in
           ["swish", "fast", "nowager", "fs", "nokonto", "low", "big", "new"]}
