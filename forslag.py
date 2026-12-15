@@ -57,6 +57,18 @@ CASINOS = [dict(zip(KEYS, c)) for c in C]
 for i, c in enumerate(CASINOS):
     c["slug"] = re.sub(r"[^a-z0-9]+", "-", c["name"].lower().replace("ö", "o").replace("å", "a").replace("ä", "a")).strip("-")
     c["pop"] = i + 1
+    m = re.search(r"upp till ([\d ]+) kr", c["bonus"])
+    if m:
+        c["bonus_kr"] = int(m.group(1).replace(" ", ""))
+    elif "spela för 800 kr" in c["bonus"]:
+        c["bonus_kr"] = 600
+    elif c["bonus"].startswith("100 kr att spela"):
+        c["bonus_kr"] = 100
+    elif c["bonus"] and not c["bonus"].startswith("Ingen bonus"):
+        c["bonus_kr"] = 0  # bara free spins
+    else:
+        c["bonus_kr"] = None
+    c["bsort"] = -c["bonus_kr"] if c["bonus_kr"] is not None else 1
 
 # Alla licensierade casinon (våra 23 + 85 kandidater i AffiliationCloud, licenskoll 15 dec 2026)
 ALL_LICENSED = sorted(set("""10bet 1x2 44Aces|Ahti Games|Bacana Play|Betinia|BetMGM|Betsafe|Bingo.com|Campobet|CasinoAndFriends|CasinoCasino|Casino Epic|Casumo|Chanz|Coolbet|DBET|Duelz|EUcasino|Fastbet|Flax|Frank Casino|Frank & Fred|Fun Casino|FunkySpins|Golden Bull|Hyper Casino|Interwetten|Jubla|Klirr Casino|Körba|Kungaslottet|Lodur|Lord Ping|Lottoland|Lucky Louis|LuckyVegas|Luna Casino|Lyllo Casino|Mega Fortune|Megariches|Megaways Casino|Momang Casino|Ninja Casino|No Bonus Casino|NordicBet|NYspins|One Rush|PlayJango|PlayKasino|PlayOJO|Pop Casino|Premier Live Casino|Pronto Casino|ProntoLive|Queen Vegas|Quick Casino|Race Casino|Red Kings|Reviant|Royale500|Slingo|SlotsMagic|Snurr Casino|SpeedyBet|Spelklubben|Spin Genie|Storspelare|Svajpa|Swift Casino|Swiper|Tipwin|Turbonino|Vbet|Vera&John|VoodooDreams|Winlandia|Wunderino|X3000|Yako Casino|Yeti Casino|YoYo Casino""".replace("10bet 1x2 ", "10bet|1x2|").split("|")) | {c["name"] for c in CASINOS[:23]}, key=lambda s: s.lower())
@@ -352,7 +364,7 @@ def card_b(c):
     newb = f'<span class="newtag">NY</span>' if c["new"] else ""
     pos = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade casinot i Sverige*</span>'
            if c["vol"] else f'Nytt casino, lanserat {e(c["new"] or "")}')
-    return (f'<li class="card" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+    return (f'<li class="card" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="{c["bsort"]}" data-name="{e(c["name"].lower())}">'
             f'<div class="h">{mono(c)}<div><h3 class="nm">{e(c["name"])}{newb}</h3><div class="pos">{pos}</div></div></div>'
             f'{bonus_html(c)}<div class="kv"><div><small>Uttag</small>{e(c["uttag"])}</div><div><small>Min. insättning</small>{c["mindep"]} kr</div></div>'
             f'<div>{chips(c)}</div>{cta(c)}{review_link(c)}{RG}</li>')
@@ -376,7 +388,7 @@ def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filt
 <p>Alla {len(ALL_LICENSED)} casinon med svensk licens. Välj det som är viktigast för dig så visar vi bara de som passar.</p>
 <p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
 <p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
-<div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
+<div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="bonus">Högst bonus</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
 <ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, {MONTH}).</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
 <button class="showmore" id="more" type="button">Visa fler casinon</button>
 <h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
@@ -444,7 +456,7 @@ def build_c():
         newb = f'<span class="newtag">NY {e(c["new"])}</span>' if c["new"] else ""
         bonus = e(c["bonus"]) if c["bonus"] else '<span class="muted">Läggs till</span>'
         rev = f'<br><a class="small" href="{c["review"]}">Recension</a>' if c["review"] else ""
-        rows.append(f'<tr {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+        rows.append(f'<tr {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="{c["bsort"]}" data-name="{e(c["name"].lower())}">'
                     f'<td class="small">{c["pop"]}</td><td><div class="cn">{mono(c)}<span>{e(c["name"])}{newb}{rev}</span></div></td>'
                     f'<td>{vol}</td><td>{bonus}</td><td>{e(c["uttag"])}</td><td>{c["mindep"]} kr</td>'
                     f'<td class="{"y" if c["swish"] else "n"}">{"✓" if c["swish"] else "–"}</td><td class="{"y" if c["nokonto"] else "n"}">{"✓" if c["nokonto"] else "–"}</td>'
@@ -754,7 +766,7 @@ def card_i(c):
     offer = f'<div class="of">{e(c["bonus"])}</div>' if c["bonus"] else '<div class="of muted">Välkomsterbjudande visas när vi läst villkoren</div>'
     rev = f'<a class="rev" href="{c["review"]}">Läs recensionen</a>' if c["review"] else '<span class="rev muted">Recension kommer</span>'
     btn = (f'<a class="cta" href="#kommer" rel="sponsored nofollow noopener" data-casino="{e(c["slug"])}"><small>Besök</small><b>{e(c["name"])}</b></a>')
-    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="{c["bsort"]}" data-name="{e(c["name"].lower())}">'
             f'<div class="lg">{e(c["name"])}</div>'
             f'<div class="inf"><h3>{e(c["name"])}</h3><ul class="ck">' + "".join(f"<li>{x}</li>" for x in bullets) + '</ul></div>'
             f'{offer}<div class="cw">{btn}{rev}</div>'
