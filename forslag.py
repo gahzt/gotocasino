@@ -1,0 +1,504 @@
+# Bygger designförslag för startsidan under /forslag/ (noindex, inte i sitemap).
+# Kör: python3 forslag.py
+# OBS: bonus, uttagstider och betalmetoder nedan är EXEMPELDATA hämtad från andra
+# jämförelsesajter (dec 2026). Kontrollera mot casinots egna villkor innan något går live.
+import html
+import json
+import os
+import re
+
+e = html.escape
+MONTH = "december 2026"
+UPDATED = "15 december 2026"
+
+# Befintliga sidor på sajten. Övriga kategorilänkar visas som "kommer".
+LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
+              "/casino-med-apple-pay/", "/live-casino/",
+              "/recensioner/otto-casino/", "/recensioner/speedy-casino/"}
+
+# name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
+# min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
+C = [
+    ("Bet365", 246000, True, False, "1–4 tim", 120, 50, "", False, False, None, None),
+    ("LeoVegas", 246000, True, False, "Inom minuter", 10, 100, "100 % upp till 4 000 kr + 100 free spins", False, True, None, None),
+    ("Unibet", 201000, True, False, "Inom minuter", 15, 100, "", False, False, None, None),
+    ("Lucky Casino", 110000, True, True, "0–15 min", 15, 100, "Ingen bonus, spela utan villkor", True, False, None, None),
+    ("Expekt", 90500, True, False, "0–15 min", 15, 100, "100 % upp till 3 000 kr + 100 free spins", False, True, None, None),
+    ("Videoslots", 90500, False, False, "1–5 dagar", 2880, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, None),
+    ("Casinostugan", 74000, True, False, "0–2 bankdagar", 1440, 100, "100 % upp till 1 000 kr + 100 free spins", False, True, None, None),
+    ("Maria Casino", 74000, False, False, "Okänt", 9999, 200, "", False, False, None, None),
+    ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, None),
+    ("Hajper", 60500, True, True, "Ca 15 min", 15, 100, "Sätt in 200 kr, spela för 800 kr + 10 free spins", False, True, None, None),
+    ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, None),
+    ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, None),
+    ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, None),
+    ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
+    ("ComeOn", 40500, True, False, "Okänt", 9999, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, None),
+    ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, None),
+    ("Speedy Casino", 40500, True, False, "Några minuter", 10, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
+    ("Cherry Casino", 33100, True, False, "Okänt", 9999, 100, "100 % upp till 1 500 kr", False, False, None, None),
+    ("Svenska Spel Casino", 33100, True, False, "Nästan direkt", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, None),
+    ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, None),
+    ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, None),
+    ("Jalla Casino", 27100, True, True, "Direkt med Swish", 5, 100, "100 free spins vid insättning av 200 kr", False, True, None, None),
+    ("Otto Casino", 27100, True, True, "Några minuter", 10, 200, "10 free spins utan insättning", False, True, None, "/recensioner/otto-casino/"),
+    # Nya casinon 2026 (licens kontrollerad 15 dec 2026). Sökvolym okänd -> 0.
+    ("Körba", 0, True, False, "Okänt", 9999, 100, "", False, False, "sep 2026", None),
+    ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", None),
+    ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", None),
+    ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", None),
+    ("Reviant", 0, False, False, "Okänt", 9999, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", None),
+    ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", None),
+    ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", None),
+    ("Lodur", 0, True, False, "Okänt", 9999, 100, "", False, False, "jan 2026", None),
+]
+KEYS = ["name", "vol", "swish", "nokonto", "uttag", "uttag_min", "mindep", "bonus", "nowager", "fs", "new", "review"]
+CASINOS = [dict(zip(KEYS, c)) for c in C]
+for i, c in enumerate(CASINOS):
+    c["slug"] = re.sub(r"[^a-z0-9]+", "-", c["name"].lower().replace("ö", "o").replace("å", "a").replace("ä", "a")).strip("-")
+    c["pop"] = i + 1
+
+# Alla licensierade casinon (våra 23 + 85 kandidater i AffiliationCloud, licenskoll 15 dec 2026)
+ALL_LICENSED = sorted(set("""10bet 1x2 44Aces|Ahti Games|Bacana Play|Betinia|BetMGM|Betsafe|Bingo.com|Campobet|CasinoAndFriends|CasinoCasino|Casino Epic|Casumo|Chanz|Coolbet|DBET|Duelz|EUcasino|Fastbet|Flax|Frank Casino|Frank & Fred|Fun Casino|FunkySpins|Golden Bull|Hyper Casino|Interwetten|Jubla|Klirr Casino|Körba|Kungaslottet|Lodur|Lord Ping|Lottoland|Lucky Louis|LuckyVegas|Luna Casino|Lyllo Casino|Mega Fortune|Megariches|Megaways Casino|Momang Casino|Ninja Casino|No Bonus Casino|NordicBet|NYspins|One Rush|PlayJango|PlayKasino|PlayOJO|Pop Casino|Premier Live Casino|Pronto Casino|ProntoLive|Queen Vegas|Quick Casino|Race Casino|Red Kings|Reviant|Royale500|Slingo|SlotsMagic|Snurr Casino|SpeedyBet|Spelklubben|Spin Genie|Storspelare|Svajpa|Swift Casino|Swiper|Tipwin|Turbonino|Vbet|Vera&John|VoodooDreams|Winlandia|Wunderino|X3000|Yako Casino|Yeti Casino|YoYo Casino""".replace("10bet 1x2 ", "10bet|1x2|").split("|")) | {c["name"] for c in CASINOS[:23]}, key=lambda s: s.lower())
+
+CATS = [  # (namn, url, sökord/mån enligt Semrush, kort text)
+    ("Snabba uttag", "/casino-med-snabba-uttag/", "12 100", "Pengarna ute på minuter"),
+    ("Casino med Swish", "/casino-med-swish/", "5 400", "Sätt in och ta ut med Swish"),
+    ("Live casino", "/live-casino/", "14 800", "Roulette, blackjack, game shows"),
+    ("Free spins", "/free-spins/", "", "Gratissnurr, även utan insättning"),
+    ("Utan omsättningskrav", "/casino-utan-omsattningskrav/", "2 400", "Vinsten är din direkt"),
+    ("Nya casinon 2026", "/nya-casinon/", "4 400", "Nylanserat med svensk licens"),
+    ("Utan konto (BankID)", "/casino-utan-konto/", "8 100", "Spela direkt med BankID"),
+    ("Casino med Trustly", "/casino-med-trustly/", "", "Direkt från banken"),
+    ("Apple Pay", "/casino-med-apple-pay/", "1 900", "Betala med telefonen"),
+    ("Låg insättning", "/casino-lag-insattning/", "", "Från 25–100 kr"),
+    ("Mobilcasino", "/mobilcasino/", "", "Bäst i mobilen"),
+    ("Alla casinon A–Ö", "#a-o", "", f"{len(ALL_LICENSED)} med svensk licens"),
+]
+
+TABS = [  # (id, flik, urval, länk till kategorisida)
+    ("pop", "Populärast", lambda c: c["vol"] > 0, ("Se hela topplistan", "#topplista")),
+    ("swish", "Swish", lambda c: c["swish"], ("Alla casinon med Swish", "/casino-med-swish/")),
+    ("fast", "Snabba uttag", lambda c: c["uttag_min"] <= 15, ("Alla casinon med snabba uttag", "/casino-med-snabba-uttag/")),
+    ("nowager", "Utan omsättningskrav", lambda c: c["nowager"], ("Alla utan omsättningskrav", "/casino-utan-omsattningskrav/")),
+    ("fs", "Free spins", lambda c: c["fs"], ("Alla free spins", "/free-spins/")),
+    ("new", "Nya casinon", lambda c: bool(c["new"]), ("Alla nya casinon 2026", "/nya-casinon/")),
+    ("nokonto", "Utan konto", lambda c: c["nokonto"], ("Alla casinon utan konto", "/casino-utan-konto/")),
+]
+
+
+def href(url):
+    return url if (url in LIVE_PAGES or url.startswith("#")) else "#kommer"
+
+
+def soon(url):
+    return "" if (url in LIVE_PAGES or url.startswith("#")) else ' <small class="soon">kommer</small>'
+
+
+def color(name):
+    h = sum(ord(ch) * (i + 7) for i, ch in enumerate(name)) % 360
+    return f"hsl({h} 55% 38%)"
+
+
+def mono(c):
+    letters = "".join(w[0] for w in c["name"].replace("Casino", "").split()[:2]).upper() or c["name"][:2]
+    return f'<span class="logo-m" style="background:{color(c["name"])}" aria-hidden="true">{e(letters[:2])}</span>'
+
+
+def chips(c):
+    out = []
+    if c["swish"]:
+        out.append('<span class="pm">Swish</span>')
+    if c["nokonto"]:
+        out.append('<span class="pm">BankID utan konto</span>')
+    out.append('<span class="pm">Trustly</span>')
+    return "".join(out)
+
+
+def cta(c, cls="cta"):
+    # Platshållare tills affiliatelänk finns. rel=sponsored när riktig länk läggs in.
+    return f'<a class="{cls}" href="#kommer" rel="sponsored nofollow noopener" data-casino="{e(c["slug"])}">Till {e(c["name"])}</a>'
+
+
+RG = ('<p class="rgl">Reklamlänk · 18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · '
+      '<a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p>')
+
+
+def bonus_html(c):
+    if c["bonus"]:
+        return f'<p class="bonus">{e(c["bonus"])}</p>'
+    return '<p class="bonus muted">Välkomsterbjudande visas när vi läst villkoren</p>'
+
+
+def review_link(c):
+    if c["review"]:
+        return f'<a class="rev" href="{c["review"]}">Läs recension</a>'
+    return '<span class="rev muted">Recension kommer</span>'
+
+
+HEAD = '''<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
+<style>{css}</style>
+</head><body>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a></div>
+'''
+
+FOOT = '''<footer><div class="fw">
+<div class="rgrow"><span class="age" aria-label="Åldersgräns 18 år">18+</span>
+<a class="rglogo" href="https://www.spelpaus.se/">Spelpaus.se</a>
+<a class="rglogo img" href="https://stodlinjen.se/"><img src="/img/stodlinjen.svg" alt="Stödlinjen" width="86" height="28"></a>
+<a class="rglogo img" href="https://www.spelinspektionen.se/"><img src="/img/spelinspektionen.svg" alt="Spelinspektionen" width="39" height="28"></a></div>
+<p><strong>18+</strong> | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | <a href="https://www.spelpaus.se/">www.spelpaus.se</a> | Regler och villkor gäller</p>
+<p>Spel om pengar kan vara beroendeframkallande. Behöver du stöd? Ring Stödlinjen på 020-81 91 00. Du kan stänga av dig från allt licensierat spel i Sverige på Spelpaus.se.</p>
+<p>GoToCasino.se är en jämförelsesajt. Länkar till casinon är annonslänkar och vi kan få ersättning om du registrerar dig. Ersättningen påverkar inte rangordningen. Vi listar bara casinon med svensk licens från Spelinspektionen.</p>
+<p><a href="/kontakt.html">Kontakt</a> · <a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p>
+</div></footer>
+'''
+
+MENU = [
+    ("Casinon", [("Topplista " + MONTH, "#topplista"), ("Nya casinon 2026", "/nya-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
+                 ("Utan konto (BankID)", "/casino-utan-konto/"), ("Låg insättning", "/casino-lag-insattning/"), ("Mobilcasino", "/mobilcasino/"), ("Alla casinon A–Ö", "#a-o")]),
+    ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
+    ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),
+    ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
+    ("Recensioner", [("Otto Casino", "/recensioner/otto-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/")]),
+]
+
+
+def menu_html():
+    out = []
+    for top, items in MENU:
+        li = "".join(f'<li><a href="{href(u)}">{e(n)}{soon(u)}</a></li>' for n, u in items)
+        out.append(f'<li class="dd"><button type="button" aria-expanded="false">{top} ▾</button><ul>{li}</ul></li>')
+    return '<nav class="mm" aria-label="Huvudmeny"><ul>' + "".join(out) + '</ul></nav>'
+
+
+MENU_JS = '''document.querySelectorAll('.mm button').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.mm button').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!o));}));
+document.addEventListener('click',ev=>{if(!ev.target.closest('.mm'))document.querySelectorAll('.mm button').forEach(x=>x.setAttribute('aria-expanded','false'));});
+document.querySelectorAll('a[href="#kommer"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();a.classList.add('pulse');setTimeout(()=>a.classList.remove('pulse'),900);}));'''
+
+FAQ = [
+    ("Vilket casino är bäst i Sverige?", "Det beror på vad du vill ha. Vill du ha pengarna snabbt, välj ett casino med snabba uttag. Vill du slippa villkor, välj ett utan omsättningskrav. Alla casinon på listan har svensk licens."),
+    ("Är vinster från svenska casinon skattefria?", "Ja. Vinster från casinon med svensk licens, eller licens inom EU/EES, är skattefria för dig som spelare i Sverige."),
+    ("Hur vet jag att ett casino har svensk licens?", "Kolla Spelinspektionens licensregister. Vi kontrollerar alla casinon på listan där varje månad. Casinon med svensk licens ska också visa Spelpaus, Spelgränser och Självtest överst på sidan."),
+    ("Kan jag sätta in pengar med Swish?", "Ja, hos många svenska casinon. Uttag med Swish erbjuds hos färre. Se fliken Swish ovan eller vår guide om casino med Swish."),
+    ("Hur många bonusar får man på ett svenskt casino?", "Enligt spellagen får ett casino bara ge dig en bonus, och bara första gången du spelar där. Därför är villkoren för välkomstbonusen viktiga."),
+]
+
+
+def faq_html():
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    body = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    return body + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+
+
+def az_html():
+    groups = {}
+    for n in ALL_LICENSED:
+        k = n[0].upper()
+        k = "0–9" if k.isdigit() else k
+        groups.setdefault(k, []).append(n)
+    jump = "".join(f'<a href="#az-{e(k)}">{e(k)}</a>' for k in groups)
+    body = "".join(f'<div class="azg" id="az-{e(k)}"><h3>{e(k)}</h3><ul>' + "".join(f"<li>{e(n)}</li>" for n in v) + "</ul></div>" for k, v in groups.items())
+    return f'<div class="azjump">{jump}</div><div class="az">{body}</div>'
+
+
+# ---------------------------------------------------------------- Förslag A
+CSS_COMMON = '''*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}
+.demo{background:#ffd84d;color:#222;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}.demo a{color:#222}
+.soon{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-left:4px}
+.pulse{outline:3px solid #ffd84d!important}
+.mm>ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}.dd{position:relative}
+.dd button{font:inherit;background:none;border:0;color:inherit;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.dd ul{display:none;position:absolute;z-index:20;top:100%;left:0;min-width:230px;list-style:none;margin:4px 0 0;padding:8px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.dd button[aria-expanded="true"]+ul{display:block}.dd ul a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:inherit}
+footer{padding:28px 0 40px;font:13px/1.6 system-ui,sans-serif}.fw{max-width:1100px;margin:0 auto;padding:0 20px}
+.rgrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:8px}
+.age{border:2px solid currentColor;border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-weight:800}
+.rglogo{display:inline-flex;align-items:center;background:#fff;color:#111;border-radius:8px;padding:5px 10px;text-decoration:none;font-weight:700;line-height:1}.rglogo img{height:26px;width:auto}
+.logo-m{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:14px;color:#fff;font:800 18px system-ui,sans-serif;flex:none}
+.pm{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin:0 4px 4px 0}
+.rgl{font-size:11px;margin:6px 0 0;opacity:.75}.rgl a{color:inherit}
+details{border-radius:10px;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.azjump{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 14px}.azjump a{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:6px;text-decoration:none;font-weight:700}
+.az{columns:4 180px;column-gap:24px}.azg{break-inside:avoid;margin-bottom:12px}.azg h3{margin:0 0 4px;font-size:15px}.azg ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
+'''
+
+CSS_A = CSS_COMMON + '''
+:root{--bg:#07201a;--s:#0f3329;--s2:#134034;--ink:#f2f7f4;--mut:#a9c2b8;--line:#1f5242;--acc:#c8242f;--gold:#f4c250}
+body{background:radial-gradient(1200px 500px at 50% -120px,#134a3a 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold)}.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.adbar{background:#2b2410;color:#f3e2a6;font-size:13px;padding:7px 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
+.logo{font:800 24px "Avenir Next","Segoe UI",system-ui;text-decoration:none;color:var(--ink)}.logo span{color:var(--gold)}
+.dd ul{background:#0b2e25;border:1px solid var(--line)}.dd ul a:hover,.dd button:hover{background:var(--s2)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#0f3b2e,#0b2a21 60%,#2a0d12 150%)}
+.hero h1{font:800 clamp(28px,4.4vw,44px)/1.1 "Avenir Next","Segoe UI",system-ui;margin:6px 0 10px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--gold)}
+.eb{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.by{font-size:13px;color:var(--mut)}.trust{list-style:none;margin:0;padding:0;display:grid;gap:8px}.trust li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px}.trust b{color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}.tiles a{display:block;text-decoration:none;color:var(--ink);background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:700;font-size:14px}.tiles a small{display:block;color:var(--mut);font-weight:400;font-size:12px}.tiles a:hover{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:10}
+.tab{font:700 14px system-ui;white-space:nowrap;border:1px solid var(--line);background:var(--s);color:var(--mut);padding:9px 14px;border-radius:999px;cursor:pointer}.tab[aria-selected="true"]{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+.tab .n{opacity:.6;font-weight:600;margin-left:4px}
+.panel[hidden]{display:none}.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:34px 56px 1.3fr 1.1fr auto;gap:6px 16px;align-items:center;padding:14px 16px;background:var(--s);border:1px solid var(--line);border-radius:14px}
+.row.top{background:linear-gradient(135deg,#1a4a3a,var(--s));border-color:#8a6d22}
+.rk{font:800 20px system-ui;color:var(--gold);text-align:center}
+.nm{font:800 18px system-ui;margin:0}.bonus{margin:2px 0 0;font-size:15px}.muted{color:var(--mut);font-style:italic;font-size:13px}
+.facts{font-size:13px;color:var(--mut)}.facts b{color:var(--ink)}
+.pm{background:rgba(62,214,163,.14);color:#7ff0c6;border:1px solid rgba(62,214,163,.35)}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 #7d1119;text-align:center}
+.rev{display:block;font-size:12px;margin-top:6px;text-align:center}
+.row .rgl{grid-column:3/-1}.more{margin:12px 0 0}.more a{font-weight:700}
+.badge{display:inline-block;font-size:11px;font-weight:800;color:#2a1d00;background:var(--gold);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+h2{font:800 26px/1.2 "Avenir Next","Segoe UI",system-ui;margin:40px 0 12px}
+.box{background:#0b2e25;border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin-top:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid3 a{display:block;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}.grid3 a b{display:block}.grid3 a span{font-size:13px;color:var(--mut)}
+details{background:var(--s);border:1px solid var(--line)}.azjump a{background:var(--s);color:var(--ink)}
+.sticky{display:none}
+footer{background:#041510;color:var(--mut);border-top:1px solid var(--line);margin-top:50px}footer a{color:var(--gold)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding:16px 18px}.trust{display:none}.tiles{display:flex;overflow-x:auto}.tiles a{min-width:150px}.grid3{grid-template-columns:1fr 1fr}
+.row{grid-template-columns:28px 48px 1fr}.row .facts,.row .ctaw,.row .rgl{grid-column:1/-1}.logo-m{width:48px;height:48px}.cta{display:block}
+.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0b2e25;border-top:1px solid var(--line);padding:10px 14px;gap:10px;align-items:center;justify-content:space-between;font-size:13px}.sticky .cta{display:inline-block;padding:10px 14px}body{padding-bottom:70px}}
+'''
+
+
+def row_a(c, i, top):
+    facts = (f'<div class="facts">Uttag: <b>{e(c["uttag"])}</b><br>Min. insättning: <b>{c["mindep"]} kr</b><br>{chips(c)}</div>')
+    newb = f'<span class="badge">Ny {e(c["new"])}</span>' if c["new"] else ""
+    return (f'<li class="row{" top" if top else ""}"><span class="rk">{i}</span>{mono(c)}'
+            f'<div><h3 class="nm">{e(c["name"])}{newb}</h3>{bonus_html(c)}</div>{facts}'
+            f'<div class="ctaw">{cta(c)}{review_link(c)}</div>{RG}</li>')
+
+
+def build_a():
+    tabs, panels = [], []
+    for k, (tid, label, f, (more_t, more_u)) in enumerate(TABS):
+        sel = [c for c in CASINOS if f(c)]
+        if tid == "fast":
+            sel.sort(key=lambda c: c["uttag_min"])
+        tabs.append(f'<button class="tab" role="tab" id="t-{tid}" aria-controls="p-{tid}" aria-selected="{"true" if k == 0 else "false"}">{label}<span class="n">{len(sel)}</span></button>')
+        rows = "".join(row_a(c, i, i <= 3) for i, c in enumerate(sel[:10], 1))
+        panels.append(f'<div class="panel" role="tabpanel" id="p-{tid}" aria-labelledby="t-{tid}"{"" if k == 0 else " hidden"}><ol class="list">{rows}</ol>'
+                      f'<p class="more"><a href="{href(more_u)}">{e(more_t)} →</a>{soon(more_u)}</p></div>')
+    tiles = "".join(f'<a href="{href(u)}">{e(n)}{soon(u)}<small>{e(t)}</small></a>' for n, u, _, t in CATS[:6])
+    grid = "".join(f'<a href="{href(u)}"><b>{e(n)}{soon(u)}</b><span>{e(t)}</span></a>' for n, u, _, t in CATS)
+    top10 = "".join(f'<li>{e(c["name"])} – {c["vol"]:,} sökningar/mån</li>'.replace(",", " ") for c in CASINOS[:10])
+    first = CASINOS[0]
+    body = f'''<div class="adbar"><div class="w"><strong>Reklam:</strong> Sidan innehåller annonslänkar. Vi kan få ersättning om du registrerar dig. Det påverkar inte rangordningen. <a href="#metod">Så rankar vi</a></div></div>
+<div class="w"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>{menu_html()}</header>
+<section class="hero"><div><span class="eb">Topplista {MONTH}</span>
+<h1>Bästa <em>svenska casinon</em> 2026</h1>
+<p>Jämför {len(ALL_LICENSED)} casinon med svensk licens. Välj flik efter det som är viktigast för dig: Swish, snabba uttag eller inga omsättningskrav.</p>
+<p class="by">Av redaktionen · Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p></div>
+<ul class="trust"><li><b>✓ Bara svensk licens.</b> Vinster är skattefria.</li><li><b>✓ Uppdateras varje månad</b> med verklig sökdata.</li><li><b>✓ Ingen köpt placering.</b> Ersättning påverkar inte ordningen.</li></ul></section>
+<nav class="tiles" aria-label="Kategorier">{tiles}</nav>
+<section id="topplista"><div class="tabs" role="tablist" aria-label="Välj urval">{"".join(tabs)}</div>{"".join(panels)}</section>
+<section class="box"><h2>Hitta casino efter kategori</h2><div class="grid3">{grid}</div></section>
+<section class="box"><h2>Månadens mest sökta casinon</h2><p>Så här många söker på varje casino per månad i Sverige (Semrush, {MONTH}).</p><ol>{top10}</ol></section>
+<section class="box" id="metod"><h2>Så rankar vi</h2><ul><li>Bara casinon med aktiv svensk licens, kontrollerad varje månad.</li><li>Fliken Populärast sorteras efter hur många som söker på casinot i Sverige.</li><li>Övriga flikar visar casinon som har just den egenskapen, t.ex. Swish eller uttag inom 15 minuter.</li><li>Ersättning från casinon påverkar inte ordningen.</li></ul></section>
+<section class="box" id="a-o"><h2>Alla casinon med svensk licens A–Ö</h2>{az_html()}</section>
+<section class="box"><h2>Vanliga frågor</h2>{faq_html()}</section></div>
+<div class="sticky" aria-label="Snabbval"><span>Nr 1 just nu: <b>{e(first["name"])}</b><br><span style="opacity:.7">18+ · Reklamlänk · Regler gäller</span></span>{cta(first)}</div>
+{FOOT}
+<script>{MENU_JS}
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(t=>t.addEventListener('click',()=>{{tabs.forEach(x=>{{x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true;}});t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false;}}));</script>
+</body></html>'''
+    return HEAD.format(title="Förslag A – Topplista med flikar | GoToCasino.se", css=CSS_A, letter="A") + body
+
+
+# ---------------------------------------------------------------- Förslag B
+CSS_B = CSS_COMMON + '''
+:root{--ink:#14213d;--mut:#5b6785;--line:#e3e8f2;--bg:#f6f8fc;--acc:#0f9d6b;--acc2:#0b7a53;--hi:#ff5a5f}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#1d5bd6}.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{background:#fff;border-bottom:1px solid var(--line)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.logo{font:800 22px system-ui;text-decoration:none;color:var(--ink)}.logo span{color:var(--acc)}
+.dd ul{background:#fff;border:1px solid var(--line)}.dd ul a:hover,.dd button:hover{background:#eef3fb}
+.ad{font-size:12px;color:var(--mut);padding:6px 0;border-bottom:1px solid var(--line);background:#fffbe8}
+.hero{text-align:center;padding:40px 0 20px}.hero h1{font:800 clamp(30px,5vw,50px)/1.08 system-ui;letter-spacing:-.03em;margin:0 0 10px}.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);max-width:60ch;margin:0 auto}.by{font-size:13px;color:var(--mut);margin-top:8px}
+.q{font-weight:800;margin:26px 0 10px}.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.f{font:600 15px system-ui;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 16px;cursor:pointer}.f[aria-pressed="true"]{border-color:var(--acc);background:#e7f7f0;color:var(--acc2)}
+.f::before{content:"＋ ";opacity:.5}.f[aria-pressed="true"]::before{content:"✓ ";opacity:1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px;font-size:14px;color:var(--mut)}.bar b{color:var(--ink);font-size:18px}
+.bar select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px rgba(20,33,61,.04)}
+.card[hidden]{display:none}.card .h{display:flex;gap:12px;align-items:center}.card .nm{font:800 18px system-ui;margin:0}.card .pos{font-size:12px;color:var(--mut)}
+.bonus{font-weight:700;margin:0;min-height:2.6em}.muted{color:var(--mut);font-weight:400;font-style:italic;font-size:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}.kv div{background:var(--bg);border-radius:10px;padding:6px 10px}.kv small{display:block;color:var(--mut)}
+.pm{background:#eef3fb;color:#2a4a8a}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:800;margin-top:auto}.cta:hover{background:var(--acc2)}
+.rev{font-size:13px;text-align:center}.newtag{font-size:11px;font-weight:800;background:var(--hi);color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px}
+.showmore{display:block;margin:16px auto 0;font:700 15px system-ui;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px 22px;cursor:pointer}
+.none{text-align:center;color:var(--mut);padding:30px}
+h2{font:800 28px/1.2 system-ui;letter-spacing:-.02em;margin:50px 0 14px}
+.best{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}.bk h3{margin:0 0 8px;font-size:17px}
+.bk ol{margin:0 0 8px;padding-left:20px}.bk li{margin:4px 0}.bk li small{color:var(--mut)}.bk>a{font-weight:700;font-size:14px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 24px 20px;margin-top:20px}
+details{background:var(--bg)}.azjump a{background:var(--bg);color:var(--ink)}
+footer{background:#14213d;color:#c9d3ea;margin-top:50px}footer a{color:#9cc2ff}
+@media (max-width:900px){.cards,.best{grid-template-columns:1fr 1fr}}@media (max-width:600px){.cards,.best{grid-template-columns:1fr}.hero{text-align:left}.filters{justify-content:flex-start}}
+'''
+
+
+def card_b(c):
+    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] <= 100)])
+    newb = f'<span class="newtag">NY</span>' if c["new"] else ""
+    pos = f'Nr {c["pop"]} i sökningar' if c["vol"] else f'Lanserat {e(c["new"] or "")}'
+    return (f'<li class="card" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+            f'<div class="h">{mono(c)}<div><h3 class="nm">{e(c["name"])}{newb}</h3><div class="pos">{pos}</div></div></div>'
+            f'{bonus_html(c)}<div class="kv"><div><small>Uttag</small>{e(c["uttag"])}</div><div><small>Min. insättning</small>{c["mindep"]} kr</div></div>'
+            f'<div>{chips(c)}</div>{cta(c)}{review_link(c)}{RG}</li>')
+
+
+def build_b():
+    flt = [("swish", "Swish"), ("fast", "Snabba uttag"), ("nowager", "Utan omsättningskrav"), ("fs", "Free spins"), ("nokonto", "Utan konto"), ("low", "Låg insättning"), ("new", "Nytt casino")]
+    fbtn = "".join(f'<button type="button" class="f" data-f="{k}" aria-pressed="false">{n}</button>' for k, n in flt)
+    cards = "".join(card_b(c) for c in CASINOS)
+    best = []
+    for tid, label, f, (more_t, more_u) in TABS[1:]:
+        sel = [c for c in CASINOS if f(c)]
+        if tid == "fast":
+            sel.sort(key=lambda c: c["uttag_min"])
+        li = "".join(f'<li><b>{e(c["name"])}</b> <small>{e(c["uttag"] if tid == "fast" else c["bonus"])}</small></li>' for c in sel[:3])
+        best.append(f'<div class="bk"><h3>Topp 3: {e(label)}</h3><ol>{li}</ol><a href="{href(more_u)}">{e(more_t)} →</a>{soon(more_u)}</div>')
+    grid = "".join(f'<li><a href="{href(u)}">{e(n)}</a>{soon(u)}</li>' for n, u, _, t in CATS)
+    body = f'''<div class="ad"><div class="w"><strong>Reklam:</strong> annonslänkar förekommer. Vi kan få ersättning, men det påverkar inte vilka casinon som visas. 18+.</div></div>
+<div class="top"><div class="w"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>{menu_html()}</header></div></div>
+<div class="w"><section class="hero"><h1>Hitta <span>rätt casino</span> på 10 sekunder</h1>
+<p>Alla {len(ALL_LICENSED)} casinon med svensk licens. Välj det som är viktigast för dig så visar vi bara de som passar.</p>
+<p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
+<p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
+<div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
+<ul class="cards" id="cards">{cards}</ul><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
+<button class="showmore" id="more" type="button">Visa fler casinon</button>
+<h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
+<section class="sec"><h2>Alla guider</h2><ul>{grid}</ul></section>
+<section class="sec" id="a-o"><h2>Alla casinon med svensk licens A–Ö</h2>{az_html()}</section>
+<section class="sec" id="metod"><h2>Så jämför vi</h2><p>Vi listar bara casinon med giltig svensk licens och kontrollerar registret varje månad. Standardordningen är efter hur många som söker på casinot i Sverige (Semrush). Uttagstider och betalmetoder kontrolleras mot casinots egna villkor. Ersättning påverkar inte ordningen.</p></section>
+<section class="sec"><h2>Vanliga frågor</h2>{faq_html()}</section></div>
+{FOOT}
+<script>{MENU_JS}
+const cards=[...document.querySelectorAll('.card')],box=document.getElementById('cards');let lim=9;
+function upd(){{const on=[...document.querySelectorAll('.f[aria-pressed="true"]')].map(b=>b.dataset.f);const s=document.getElementById('sort').value;
+const sorted=cards.slice().sort((a,b)=>s==='name'?a.dataset.name.localeCompare(b.dataset.name,'sv'):(+a.dataset[s==='pop'?'pop':s]-+b.dataset[s==='pop'?'pop':s]));
+sorted.forEach(c=>box.appendChild(c));let n=0;sorted.forEach(c=>{{const ok=on.every(k=>c.dataset[k]==='1');if(ok)n++;c.hidden=!ok||n>lim;}});
+document.getElementById('cnt').textContent=n;document.getElementById('none').hidden=n>0;document.getElementById('more').hidden=n<=lim;}}
+document.querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');lim=9;upd();}}));
+document.getElementById('sort').addEventListener('change',upd);document.getElementById('more').addEventListener('click',()=>{{lim+=9;upd();}});upd();</script>
+</body></html>'''
+    return HEAD.format(title="Förslag B – Hitta rätt casino (filter) | GoToCasino.se", css=CSS_B, letter="B") + body
+
+
+# ---------------------------------------------------------------- Förslag C
+CSS_C = CSS_COMMON + '''
+:root{--bg:#0d1226;--s:#151c38;--s2:#1c2548;--ink:#eef1ff;--mut:#9aa3c7;--line:#27315c;--acc:#7c5cff;--acc2:#9b82ff;--gold:#ffc857;--ok:#35d49a}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc2)}.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo{font:800 22px system-ui;text-decoration:none;color:var(--ink)}.logo span{color:var(--gold)}
+.dd ul{background:var(--s);border:1px solid var(--line)}.dd ul a:hover,.dd button:hover{background:var(--s2)}
+.ad{font-size:12px;color:var(--mut);padding:6px 0;background:#0a0e1e}
+.head{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch;margin:24px 0 18px}
+.head h1{font:800 clamp(28px,4vw,42px)/1.1 system-ui;letter-spacing:-.02em;margin:0 0 8px}.head p{color:var(--mut);margin:0 0 8px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stats div{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.stats b{display:block;font-size:22px;color:var(--gold)}.stats small{color:var(--mut)}
+.motm{background:linear-gradient(140deg,#2a1f66,#151c38);border:1px solid #4b3ca8;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.motm .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800}.motm .h{display:flex;gap:12px;align-items:center}.motm h2{margin:0;font-size:22px}
+.bonus{margin:0;font-weight:700}.muted{color:var(--mut);font-weight:400;font-style:italic;font-size:13px}
+.cta{display:inline-block;text-align:center;background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap}.cta:hover{background:var(--acc2)}
+.motm .cta{display:block;padding:12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}.ctl input{font:inherit;background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:220px}
+.chip{font:600 13px system-ui;background:var(--s);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:860px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:var(--s2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);position:sticky;top:0}thead th button{all:unset;cursor:pointer}thead th button::after{content:" ↕";opacity:.5}
+tbody tr:hover{background:var(--s)}td:nth-child(3),td:nth-child(6){white-space:nowrap}tbody tr[hidden]{display:none}.cn{display:flex;gap:10px;align-items:center;font-weight:800}.cn .logo-m{width:36px;height:36px;font-size:13px;border-radius:9px}
+.y{color:var(--ok);font-weight:800}.n{color:#5c6690}.small{font-size:12px;color:var(--mut)}.newtag{font-size:10px;font-weight:800;background:var(--gold);color:#2a1d00;border-radius:5px;padding:1px 5px;margin-left:4px}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--gold);vertical-align:middle;margin-right:6px}
+.rglt{font-size:11px;color:var(--mut);margin:8px 0}.rglt a{color:inherit}
+h2{font:800 24px/1.2 system-ui;margin:42px 0 12px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cats a{display:block;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}.cats a b{display:block}.cats a small{color:var(--mut)}.cats a:hover{border-color:var(--acc)}
+.vol{color:var(--gold);font-size:12px;font-weight:700}
+.sec{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:4px 22px 18px;margin-top:22px}
+details{background:var(--s2)}.azjump a{background:var(--s2);color:var(--ink)}
+.pm{background:rgba(124,92,255,.18);color:#c9bcff}
+footer{background:#080b18;color:var(--mut);margin-top:50px;border-top:1px solid var(--line)}footer a{color:var(--gold)}
+@media (max-width:860px){.head{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}}
+'''
+
+
+def build_c():
+    maxv = max(c["vol"] for c in CASINOS)
+    rows = []
+    for c in CASINOS:
+        attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"])])
+        vol = (f'<span class="bar" style="width:{max(4, round(60 * c["vol"] / maxv))}px"></span>{c["vol"]:,}'.replace(",", " ")) if c["vol"] else '<span class="small">Nytt</span>'
+        newb = f'<span class="newtag">NY {e(c["new"])}</span>' if c["new"] else ""
+        bonus = e(c["bonus"]) if c["bonus"] else '<span class="muted">Läggs till</span>'
+        rev = f'<br><a class="small" href="{c["review"]}">Recension</a>' if c["review"] else ""
+        rows.append(f'<tr {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+                    f'<td class="small">{c["pop"]}</td><td><div class="cn">{mono(c)}<span>{e(c["name"])}{newb}{rev}</span></div></td>'
+                    f'<td>{vol}</td><td>{bonus}</td><td>{e(c["uttag"])}</td><td>{c["mindep"]} kr</td>'
+                    f'<td class="{"y" if c["swish"] else "n"}">{"✓" if c["swish"] else "–"}</td><td class="{"y" if c["nokonto"] else "n"}">{"✓" if c["nokonto"] else "–"}</td>'
+                    f'<td>{cta(c)}</td></tr>')
+    chips_ = "".join(f'<button type="button" class="chip" data-f="{k}" aria-pressed="false">{n}</button>' for k, n in [("swish", "Swish"), ("fast", "Uttag ≤ 15 min"), ("nowager", "Utan omsättningskrav"), ("fs", "Free spins"), ("nokonto", "Utan konto"), ("new", "Nya 2026")])
+    m = CASINOS[8]  # Paf som exempel på "Månadens casino"
+    cats = "".join(f'<a href="{href(u)}"><b>{e(n)}{soon(u)}</b><small>{e(t)}</small>{f"<div class=vol>{v} sök/mån</div>" if v else ""}</a>' for n, u, v, t in CATS)
+    body = f'''<div class="ad"><div class="w"><strong>Reklam</strong> · Annonslänkar förekommer. Ersättning påverkar inte ordningen. 18+ · <a href="https://www.spelpaus.se/">Spelpaus.se</a> · Stödlinjen 020-81 91 00</div></div>
+<div class="w"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>{menu_html()}</header>
+<section class="head"><div><h1>Svenska casinon {MONTH}: jämför alla</h1>
+<p>Vi mäter vilka casinon svenskarna söker mest på varje månad och jämför uttagstid, insättning och betalmetoder. Bara casinon med svensk licens.</p>
+<p class="small">Uppdaterad {UPDATED} · Data: Semrush och Spelinspektionens licensregister</p>
+<div class="stats"><div><b>{len(ALL_LICENSED)}</b><small>licensierade casinon</small></div><div><b>{sum(1 for c in CASINOS if c["swish"])}</b><small>med Swish i tabellen</small></div><div><b>{sum(1 for c in CASINOS if c["uttag_min"] <= 15)}</b><small>uttag inom 15 min</small></div></div></div>
+<aside class="motm"><span class="lbl">Månadens casino (exempel)</span><div class="h">{mono(m)}<h2>{e(m["name"])}</h2></div>{bonus_html(m)}<div>{chips(m)}</div><div class="small">Uttag: {e(m["uttag"])} · Min. insättning {m["mindep"]} kr</div>{cta(m)}<p class="rgl">Reklamlänk · 18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · Regler och villkor gäller</p></aside></section>
+<section id="topplista"><div class="ctl"><input id="q" type="search" placeholder="Sök casino…" aria-label="Sök casino">{chips_}</div>
+<div class="tw"><table><thead><tr><th><button data-s="pop">#</button></th><th><button data-s="name">Casino</button></th><th><button data-s="pop">Sökningar/mån</button></th><th>Välkomsterbjudande</th><th><button data-s="uttag">Uttag</button></th><th><button data-s="dep">Min. ins.</button></th><th>Swish</th><th>Utan konto</th><th></th></tr></thead>
+<tbody id="tb">{"".join(rows)}</tbody></table></div>
+<p class="rglt">Alla länkar är reklamlänkar · 18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · <a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller. Omsättningskrav och villkor finns hos respektive casino.</p></section>
+<h2>Kategorier</h2><div class="cats">{cats}</div>
+<section class="sec" id="a-o"><h2>Alla {len(ALL_LICENSED)} casinon med svensk licens, A–Ö</h2><p class="small">Kontrollerat mot Spelinspektionens licensregister 15 december 2026.</p>{az_html()}</section>
+<section class="sec" id="metod"><h2>Så tar vi fram listan</h2><p>Ordningen bygger på hur många som söker på varje casino i Sverige enligt Semrush. Licensen kontrolleras varje månad. Uttagstid och insättning hämtas från casinots villkor. Ersättning påverkar inte ordningen.</p></section>
+<section class="sec"><h2>Vanliga frågor</h2>{faq_html()}</section></div>
+{FOOT}
+<script>{MENU_JS}
+const tb=document.getElementById('tb'),trs=[...tb.rows];let sk='pop';
+function upd(){{const on=[...document.querySelectorAll('.chip[aria-pressed="true"]')].map(b=>b.dataset.f);const q=document.getElementById('q').value.trim().toLowerCase();
+trs.slice().sort((a,b)=>sk==='name'?a.dataset.name.localeCompare(b.dataset.name,'sv'):(+a.dataset[sk]-+b.dataset[sk])).forEach(r=>{{tb.appendChild(r);r.hidden=!(on.every(k=>r.dataset[k]==='1')&&r.dataset.name.includes(q));}});}}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();}}));
+document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{{sk=b.dataset.s;upd();}}));document.getElementById('q').addEventListener('input',upd);</script>
+</body></html>'''
+    return HEAD.format(title="Förslag C – Jämförelsetabell | GoToCasino.se", css=CSS_C, letter="C") + body
+
+
+# ---------------------------------------------------------------- Översikt
+def build_index():
+    css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
+h1{font-size:34px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cards a{display:block;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:18px;text-decoration:none;color:inherit}
+.cards a:hover{border-color:#0f9d6b}.cards b{font-size:20px;display:block}.cards span{font-size:14px;color:#5b6785}table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}td,th{border:1px solid #e3e8f2;padding:8px 10px;text-align:left}
+footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:700px){.cards{grid-template-columns:1fr}}'''
+    rows = "".join(f'<tr><td>{e(n)}</td><td>{e(u)}</td><td>{e(v) or "–"}</td><td>{"Finns" if u in LIVE_PAGES else ("Startsidan" if u.startswith("#") else "Ny sida")}</td></tr>' for n, u, v, t in CATS)
+    body = f'''<div class="w"><h1>Tre förslag till ny startsida</h1>
+<p>Alla tre bygger på samma innehåll: flikar eller filter för Populärast, Swish, Snabba uttag, Utan omsättningskrav, Free spins, Nya casinon och Utan konto, en meny med kategorisidor och en A–Ö-lista över alla {len(ALL_LICENSED)} casinon med svensk licens. Skillnaden är upplägget.</p>
+<div class="cards">
+<a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
+<a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
+<a href="/forslag/c/"><b>C – Jämförelsetabell</b><span>Mörk, datatung. Sorterbar tabell med sökning, "Månadens casino" och sökvolym per casino. Visar flest casinon på minst yta.</span></a></div>
+<h2>Föreslagna sidor (en per sökord)</h2><table><tr><th>Sida</th><th>Adress</th><th>Sökningar/mån</th><th>Status</th></tr>{rows}</table>
+<p style="font-size:14px;color:#5b6785">Bonusar, uttagstider och betalmetoder i förslagen är exempeldata från andra jämförelsesajter och ska kontrolleras mot varje casinos villkor innan något går live. Knapparna "Till casinot" pekar på platshållare tills affiliatelänkarna är godkända.</p></div>{FOOT}'''
+    return HEAD.format(title="Förslag till ny startsida | GoToCasino.se", css=css, letter="– översikt").replace("FÖRSLAG – översikt", "FÖRSLAG") + body
+
+
+if __name__ == "__main__":
+    out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
+           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c()}
+    for p, s in out.items():
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s)
+        print(p, len(s), "tecken")
