@@ -1,0 +1,138 @@
+# Bygger startsidan (index.html) från förslag I i forslag.py.
+# Kör: python3 startsida.py
+#
+# Regel: bara uppgifter som är kontrollerade mot casinots egna sidor visas
+# (bonus, uttag, betalmetoder). Övriga casinon visas neutralt tills villkoren är lästa.
+# Lägg till kontrollerade uppgifter i VERIFIED nedan.
+import html
+import json
+import re
+
+import forslag as f
+
+e = html.escape
+MONTH = f.MONTH
+UPDATED = f.UPDATED
+
+# Kontrollerat mot casinots egna sidor (se recensionerna).
+VERIFIED = {
+    "Otto Casino": dict(
+        swish=True, nokonto=True, uttag="Inom minuter enligt casinot", uttag_min=10,
+        bonus="10 free spins utan insättning eller 100 % upp till 1 500 kr",
+        terms="Free spins: 1x omsättningskrav. Insättningsbonus: 35x omsättningskrav, minsta insättning 200 kr, 60 dagar. Kontrollerat 6 dec 2026.",
+        fs=True, nowager=False, pays="Swish & Trustly", checked="6 december 2026"),
+    "Speedy Casino": dict(
+        swish=True, nokonto=False, uttag="Ingen exakt tid anges", uttag_min=9999,
+        bonus="100 % upp till 1 000 kr",
+        terms="30x omsättningskrav på bonusen, minsta insättning 100 kr. Kontrollerat 6 dec 2026.",
+        fs=False, nowager=False, pays="Swish, Trustly, Zimpler & Apple Pay", checked="6 december 2026"),
+}
+
+# Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).
+LIC = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(
+    r'\("([^"]+)", "[\d ]+", "([^"]+)", "(\d{4}-\d{2}-\d{2})"', open("build.py", encoding="utf-8").read())}
+
+# Licensierade webbadresser (licenskoll 15 dec 2026). Vanliga länkar tills affiliatelänkar finns.
+URLS = {
+    "Bet365": "https://www.bet365.com/", "LeoVegas": "https://www.leovegas.com/", "Unibet": "https://www.unibet.se/",
+    "Lucky Casino": "https://www.luckycasino.com/", "Expekt": "https://www.expekt.se/", "Videoslots": "https://www.videoslots.com/",
+    "Casinostugan": "https://www.casinostugan.com/", "Maria Casino": "https://www.mariacasino.se/", "Paf": "https://www.paf.se/",
+    "Hajper": "https://www.hajper.com/", "Happy Casino": "https://www.happycasino.com/", "Mr Vegas": "https://www.mrvegas.com/",
+    "Snabbare": "https://www.snabbare.com/", "Betsson": "https://www.betsson.com/sv", "ComeOn": "https://www.comeon.com/",
+    "Mr Green": "https://www.mrgreen.com/", "Speedy Casino": "https://www.speedycasino.com/", "Cherry Casino": "https://www.cherry.com/",
+    "Svenska Spel Casino": "https://spela.svenskaspel.se/", "Bethard": "https://www.bethard.com/", "GoGo Casino": "https://www.gogocasino.com/",
+    "Jalla Casino": "https://www.jallacasino.se/", "Otto Casino": "https://www.ottocasino.se/",
+    "Körba": "https://körba.se/", "Svajpa": "https://www.svajpa.se/", "FunkySpins": "https://www.funkyspins.com/",
+    "Snurr Casino": "https://www.snurrcasino.se/", "Reviant": "https://www.reviant.com/", "Mega Fortune": "https://www.megafortune.com/",
+    "PlayKasino": "https://www.playkasino.com/se", "Lodur": "https://www.lodur.se/",
+}
+
+# Neutral data för alla som inte är kontrollerade
+for c in f.CASINOS:
+    v = VERIFIED.get(c["name"])
+    c.update(swish=False, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=9999,
+             bonus="", fs=False, nowager=False, bonus_kr=None, bsort=1, terms="", pays="", checked="")
+    if v:
+        c.update(v)
+
+
+def live_card(c):
+    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [
+        ("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]),
+        ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", False), ("big", False)])
+    rank = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>'
+            if c["vol"] else "Nytt casino 2026")
+    lic = LIC.get(c["name"])
+    lic_txt = f"Svensk licens t.o.m. {lic[1]}" if lic else "Svensk licens (Spelinspektionen)"
+    bullets = [rank, lic_txt]
+    if c["pays"]:
+        bullets.append(e(c["pays"]))
+    if c["nokonto"]:
+        bullets.append("Spela med BankID utan registrering")
+    offer = (f'<div class="of">{e(c["bonus"])}<small class="tm">{e(c["terms"])}</small></div>' if c["bonus"]
+             else '<div class="of muted">Välkomsterbjudande visas när vi har läst villkoren</div>')
+    rev = (f'<a class="rev" href="{c["review"]}">Läs recensionen</a>' if c["review"]
+           else '<span class="rev muted">Recension kommer</span>')
+    url = URLS.get(c["name"], "#")
+    btn = (f'<a class="cta" href="{e(url)}" rel="nofollow noopener" target="_blank"><small>Besök</small><b>{e(c["name"])}</b></a>')
+    foot_l = f'Uttagstid: <b>{e(c["uttag"])}</b>'
+    rg = ('<p class="rgl">18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · '
+          '<a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p>')
+    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="1" data-name="{e(c["name"].lower())}">'
+            f'<div class="lg">{e(c["name"])}</div>'
+            f'<div class="inf"><h3>{e(c["name"])}</h3><ul class="ck">' + "".join(f"<li>{x}</li>" for x in bullets) + '</ul></div>'
+            f'{offer}<div class="cw">{btn}{rev}</div><div class="ft"><span>{foot_l}</span>{rg}</div></li>')
+
+
+f.card_i = live_card
+f.MENU = [(top, [(n, u) for n, u in items if u in f.LIVE_PAGES or u.startswith("#")]) for top, items in f.MENU]
+f.MENU = [(t, i) for t, i in f.MENU if i]
+
+h = f.build_i()
+
+# Bort med förslagsbannern
+h = re.sub(r'<div class="demo">.*?</div>\n', "", h, count=1, flags=re.S)
+
+# Head: titel, beskrivning, canonical, OG, schema, Tradedoubler, ingen noindex
+ITEMLIST = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Mest googlade svenska casinon {MONTH}",
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": [{"@type": "ListItem", "position": c["pop"], "name": c["name"]} for c in f.CASINOS if c["vol"]][:23]}
+title = f"Svenska casinon {MONTH} – jämför alla med licens | GoToCasino.se"
+desc = (f"Jämför svenska casinon med licens från Spelinspektionen. Filtrera på Swish, snabba uttag, free spins och nya casinon. "
+        f"Rangordnat efter hur många som googlar casinot i Sverige. Uppdaterad {UPDATED}.")
+head_extra = (f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="https://gotocasino.se/">\n'
+              f'<meta property="og:title" content="Svenska casinon {MONTH}"><meta property="og:description" content="{e(desc)}">'
+              f'<meta property="og:url" content="https://gotocasino.se/"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">\n'
+              f'<script type="application/ld+json">{json.dumps(ITEMLIST, ensure_ascii=False)}</script>\n<!-- Tradedoubler site verification 3512068 -->\n')
+h = h.replace('<meta name="robots" content="noindex, nofollow">\n', "", 1)
+h = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>\n" + head_extra.replace("\\", "\\\\"), h, count=1, flags=re.S)
+
+# H1 för Google (liten rad ovanför listan)
+h = h.replace('<h1><b id="cnt">', '<h1>Svenska casinon med licens <span class="hc">· <b id="cnt">', 1)
+h = h.replace('</b> svenska casinon med licens matchar</h1>', '</b> visas</span></h1>', 1)
+
+# Månadens casino: Otto (kontrollerat och recenserat)
+otto = next(c for c in f.CASINOS if c["name"] == "Otto Casino")
+motm = (f'<aside class="motm"><span class="lbl">Månadens casino</span>{f.mono(otto)}<b>{e(otto["name"])}</b>'
+        f'<span class="bonus">{e(otto["bonus"])}</span><a class="cta" href="{URLS["Otto Casino"]}" rel="nofollow noopener" target="_blank">Besök Otto</a>'
+        f'<p class="rgl">18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · {e(otto["terms"])} <a href="{otto["review"]}">Läs recensionen</a></p></aside>')
+h = re.sub(r'<aside class="motm">.*?</aside>', lambda m: motm, h, count=1, flags=re.S)
+
+# Ta bort "Bäst i varje kategori" (bygger på okontrollerad data)
+h = re.sub(r'<h2>Bäst i varje kategori</h2><div class="best">.*?</div></div>\s*', "", h, count=1, flags=re.S)
+h = re.sub(r'<h2>Bäst i varje kategori</h2>.*?(?=<section class="sec" id="utforska">)', "", h, count=1, flags=re.S)
+
+# Filterknappar utan träffar tas bort
+counts = {k: sum(1 for c in f.CASINOS if live_card(c).find(f'data-{k}="1"') >= 0) for k in
+          ["swish", "fast", "nowager", "fs", "nokonto", "low", "big", "new"]}
+for k, n in counts.items():
+    if n == 0:
+        h = re.sub(rf'<button type="button" class="f" data-f="{k}"[^>]*>.*?</button>', "", h, count=1)
+
+# Annonsrad + stjärnfotnot, kategorietiketter
+h = h.replace("<strong>Reklam:</strong> annonslänkar förekommer. Vi kan få ersättning, men det påverkar inte vilka casinon som visas. 18+.",
+              "<strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. Det påverkar inte rangordningen. 18+.", 1)
+h = h.replace("</style>", ".bar h1 .hc{font-weight:600}.lr .of .tm{display:block;font:400 12px/1.4 system-ui;color:var(--mut);margin-top:6px}</style>", 1)
+
+open("index.html", "w", encoding="utf-8").write(h)
+print("index.html byggd,", len(h), "tecken; filter:", counts)

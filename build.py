@@ -71,5 +71,7 @@ page = (page.replace("{{MONTH}}", MONTH).replace("{{UPDATED}}", UPDATED)
         .replace("{{LICENCE_CHECKED}}", LICENCE_CHECKED)
         .replace("{{ROWS}}", "\n".join(rows[:10])).replace("{{ROWS2}}", "\n".join(rows[10:])).replace("{{N}}", str(len(DATA))).replace("{{ITEMLIST}}", ITEMLIST)
         .replace("{{REVIEWLIST}}", REVIEWLIST))
-open("index.html", "w", encoding="utf-8").write(page)
-print("index.html byggd,", len(DATA), "rader")
+# Sedan 15 dec 2026 byggs startsidan av startsida.py (design från forslag.py).
+# Den gamla mallen skrivs inte längre till index.html.
+import runpy
+runpy.run_path("startsida.py")
