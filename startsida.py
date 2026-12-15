@@ -146,5 +146,11 @@ h = h.replace("<strong>Reklam:</strong> annonslänkar förekommer. Vi kan få er
               "<strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. Det påverkar inte rangordningen. 18+.", 1)
 h = h.replace("</style>", ".bar h1 .hc{font-weight:600}.lr .of .tm{display:block;font:400 12px/1.4 system-ui;color:var(--mut);margin-top:6px}</style>", 1)
 
+# Alla casinon visas direkt (ingen "Visa fler"-knapp)
+h = h.replace('<button class="showmore" id="more" type="button">Visa fler casinon</button>', '')
+h = h.replace("let lim=9;", "let lim=1e9;").replace("lim=9;upd();", "upd();")
+h = h.replace("document.getElementById('more').hidden=n<=lim;", "")
+h = h.replace("document.getElementById('more').addEventListener('click',()=>{lim+=9;upd();});", "")
+assert "'more'" not in h and "showmore\" id" not in h
 open("index.html", "w", encoding="utf-8").write(h)
 print("index.html byggd,", len(h), "tecken; filter:", counts)
