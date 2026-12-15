@@ -2,7 +2,7 @@ import json, html
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
 
-NAV = '<div class="hdr-r"><a href="/#utforska">Alla kategorier</a><a href="/#a-o">Casinon A–Ö</a></div>'
+NAV = '<div class="hdr-r"><a href="/#utforska">Alla kategorier</a><a href="/alla-casinon/">Casinon A–Ö</a></div>'
 
 
 def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
@@ -46,7 +46,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 <a href="https://www.spelpaus.se/">Spelpaus.se</a><a class="rglogo" href="https://stodlinjen.se/"><img src="/img/stodlinjen.svg" alt="Stödlinjen" width="86" height="28"></a><a class="rglogo" href="https://www.spelinspektionen.se/"><img src="/img/spelinspektionen.svg" alt="Spelinspektionen" width="39" height="28"></a></div>
 <p class="rgline"><strong>18+</strong> | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | <a href="https://www.spelpaus.se/">www.spelpaus.se</a> | Regler och villkor gäller</p>
 <p>Spel om pengar kan vara beroendeframkallande. Behöver du stöd? Kontakta Stödlinjen på 020-81 91 00. Du kan stänga av dig från allt licensierat spel på Spelpaus.se.</p>
-<p><a href="/kontakt.html">Kontakt</a> · <a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p></div></footer>
+<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a> · <a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p></div></footer>
 </body></html>
 '''
 

@@ -1,11 +1,12 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import re
-import common, reviews, free_spins, uttag, omsattning
+import common, reviews, free_spins, uttag, omsattning, alla_casinon
 
 PAGES = {
     "/free-spins/": free_spins.build,
     "/casino-med-snabba-uttag/": uttag.build,
     "/casino-utan-omsattningskrav/": omsattning.build,
+    "/alla-casinon/": alla_casinon.build,
     "/recensioner/otto-casino/": reviews.otto,
     "/recensioner/speedy-casino/": reviews.speedy,
     "/recensioner/snurr-casino/": reviews.snurr,
@@ -25,6 +26,7 @@ for p in STATIC:
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
     s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
+    s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
     open(p, "w", encoding="utf-8").write(s)
 
 print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")

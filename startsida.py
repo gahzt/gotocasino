@@ -220,6 +220,10 @@ h = h.replace("<strong>Reklam:</strong> annonslänkar förekommer. Vi kan få er
 h = h.replace("</style>", ".bar h1 .hc{font-weight:600}.lr .of .tm{display:block;font:400 12px/1.4 system-ui;color:var(--mut);margin-top:6px}</style>", 1)
 
 h = h.replace("</style>", ".tr{font-weight:700;margin-left:6px;opacity:.85}.tr.up{color:#4ade80}.tr.dn{color:#f87171}</style>", 1)
+# A–Ö-listan ligger på egen sida (/alla-casinon/)
+h = re.sub(r'<section class="sec" id="a-o">.*?</section>', '', h, count=1, flags=re.S)
+h = h.replace('href="#a-o"', 'href="/alla-casinon/"')
+h = h.replace('<a href="/kontakt.html">Kontakt</a>', '<a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a>', 1)
 # Alla casinon visas direkt (ingen "Visa fler"-knapp)
 h = h.replace('<button class="showmore" id="more" type="button">Visa fler casinon</button>', '')
 h = h.replace("let lim=9;", "let lim=1e9;").replace("lim=9;upd();", "upd();")

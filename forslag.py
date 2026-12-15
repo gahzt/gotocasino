@@ -16,7 +16,7 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/casino-med-apple-pay/", "/live-casino/",
               "/recensioner/otto-casino/", "/recensioner/speedy-casino/",
               "/casino-utan-omsattningskrav/", "/recensioner/snurr-casino/", "/recensioner/svajpa/",
-              "/recensioner/1x2/", "/recensioner/mr-vegas/"}
+              "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
