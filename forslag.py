@@ -143,7 +143,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head><body>
-<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F</a> · <a href="/forslag/g/">G (mörk)</a> · <a href="/forslag/h/">H (ljus)</a> · <a href="/forslag/farg/">10 färger</a></div>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F</a> · <a href="/forslag/g/">G (mörk)</a> · <a href="/forslag/h/">H (ljus)</a> · <a href="/forslag/farg/">10 färger</a> · <a href="/forslag/i/">I (liststil)</a></div>
 '''
 
 FOOT = '''<footer><div class="fw">
@@ -726,6 +726,50 @@ def build_palette_index():
     return HEAD.format(title="10 färgvarianter | GoToCasino.se", css=PAL_INDEX_CSS, letter="– färger").replace("FÖRSLAG – färger", "FÄRGVARIANTER", 1) + body
 
 
+# ---------------------------------------------------------------- Förslag I (G färg 1, liststil med breda rader)
+CSS_I = CSS_G + """
+.cards{grid-template-columns:1fr;gap:12px}
+.card.lr{display:grid;grid-template-columns:150px 1.1fr 1.3fr 230px;grid-template-areas:"logo info offer cta" "foot foot foot foot";gap:12px 22px;align-items:center;padding:18px 20px 0;border-radius:16px}
+.lr .lg{grid-area:logo;height:86px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 20px system-ui;background:#2e3850;text-align:center;padding:6px}
+.lr .inf{grid-area:info}.lr .inf h3{margin:0 0 6px;font-size:18px}
+.lr .ck{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut);line-height:1.7}.lr .ck li::before{content:"✓ ";color:#6fcf97;font-weight:800}
+.lr .of{grid-area:offer;font:800 20px/1.3 system-ui;color:var(--ink)}.lr .of.muted{font:italic 400 15px system-ui;color:var(--mut)}
+.lr .cw{grid-area:cta;display:flex;flex-direction:column;gap:6px}
+.lr .cta{padding:10px 14px;line-height:1.2}.lr .cta small{display:block;font-weight:600;font-size:12px;opacity:.85}.lr .cta b{font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.lr .rev{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:10px;padding:7px;text-decoration:none}.lr .rev.muted{font-weight:400}
+.lr .ft{grid-area:foot;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;border-top:1px solid var(--line);margin:0 -20px;padding:9px 20px;font-size:13px;color:var(--mut);background:rgba(0,0,0,.15);border-radius:0 0 16px 16px}
+.lr .ft b{color:var(--ink)}.lr .ft .rgl{margin:0;font-size:12px}
+@media (max-width:860px){.card.lr{grid-template-columns:96px 1fr;grid-template-areas:"logo info" "offer offer" "cta cta" "foot foot"}.lr .lg{height:64px;font-size:15px}}
+"""
+
+
+def card_i(c):
+    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] <= 100)])
+    pays = ["Trustly"] + (["Swish"] if c["swish"] else []) + (["BankID utan konto"] if c["nokonto"] else [])
+    b3 = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>'
+          if c["vol"] else f'Nytt casino {e(c["new"] or "")}')
+    bullets = [b3, " & ".join(pays), f'Insättning från {c["mindep"]} kr']
+    offer = f'<div class="of">{e(c["bonus"])}</div>' if c["bonus"] else '<div class="of muted">Välkomsterbjudande visas när vi läst villkoren</div>'
+    rev = f'<a class="rev" href="{c["review"]}">Läs recensionen</a>' if c["review"] else '<span class="rev muted">Recension kommer</span>'
+    btn = (f'<a class="cta" href="#kommer" rel="sponsored nofollow noopener" data-casino="{e(c["slug"])}"><small>Besök</small><b>{e(c["name"])}</b></a>')
+    return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
+            f'<div class="lg">{e(c["name"])}</div>'
+            f'<div class="inf"><h3>{e(c["name"])}</h3><ul class="ck">' + "".join(f"<li>{x}</li>" for x in bullets) + '</ul></div>'
+            f'{offer}<div class="cw">{btn}{rev}</div>'
+            f'<div class="ft"><span>Uttagstid: <b>{e(c["uttag"])}</b></span>{RG}</div></li>')
+
+
+def build_i():
+    global card_b
+    orig = card_b
+    card_b = card_i
+    try:
+        h = build_variant(CSS_I, "I", "Förslag I – liststil")
+    finally:
+        card_b = orig
+    return h
+
+
 # ---------------------------------------------------------------- Översikt
 def build_index():
     css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
@@ -738,7 +782,8 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 <div class="cards">
 <a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
 <a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
-<a href="/forslag/farg/" style="grid-column:1/-1;border-color:#14213d"><b>10 färgvarianter av G (nytt)</b><span>Samma layout som G i tio olika färgsättningar.</span></a>
+<a href="/forslag/i/" style="grid-column:1/-1;border-color:#FF8A00"><b>I – G i liststil (nytt)</b><span>Breda rader som på Casinofeber: logga, tre bockar, erbjudandet i mitten, stor knapp till höger.</span></a>
+<a href="/forslag/farg/" style="grid-column:1/-1;border-color:#14213d"><b>10 färgvarianter av G</b><span>Samma layout som G i tio olika färgsättningar.</span></a>
 <a href="/forslag/g/" style="border-color:#FF8A00"><b>G – mörk (vald)</b><span>Som F, men bara knappar och valda filter är orange.</span></a>
 <a href="/forslag/h/" style="border-color:#FF8A00"><b>H – ljus (nytt)</b><span>Som F i ljust: vit/ljusgrå, mörkblå text, orange knappar, gröna bockar.</span></a>
 <a href="/forslag/f/"><b>F – filter först</b><span>Filtren överst och tydligare, listan direkt under, Månadens casino efter listan.</span></a>
@@ -753,6 +798,7 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 if __name__ == "__main__":
     out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
            "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d(), "forslag/e/index.html": build_e(), "forslag/f/index.html": build_f(), "forslag/g/index.html": build_variant(CSS_G, "G", "Förslag G – mörk, orange knappar"), "forslag/h/index.html": build_variant(CSS_H, "H", "Förslag H – ljus, orange knappar")}
+    out["forslag/i/index.html"] = build_i()
     out["forslag/farg/index.html"] = build_palette_index()
     for pal in PALETTES:
         out[f"forslag/farg/{pal[0]}/index.html"] = build_palette(pal)
