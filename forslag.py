@@ -143,7 +143,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head><body>
-<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F (senaste)</a></div>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F</a> · <a href="/forslag/g/">G (mörk)</a> · <a href="/forslag/h/">H (ljus)</a></div>
 '''
 
 FOOT = '''<footer><div class="fw">
@@ -611,6 +611,50 @@ def build_f():
     return h
 
 
+# ---------------------------------------------------------------- Förslag G (mörk) och H (ljus): accentfärg bara på det man klickar på
+CSS_G = CSS_F + """
+:root{--ink:#e8ebf3;--mut:#b4bccf;--line:#2b3347;--bg:#121826;--card:#1a2233;--acc:#FF8A00;--acc2:#ffa133;--hi:#FF8A00;--soft:#242d42}
+a{color:#cfd6e6}.logo span{color:var(--ink)}
+.motm{background:var(--card);border-color:var(--line)}.motm .lbl{color:var(--mut)}
+.f{background:#232c41;border-color:#3e4964;color:#fff;box-shadow:none}.f:hover{background:#2b3550;border-color:#5b6788}
+.f[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#1a1100}
+.cta{background:var(--acc);color:#1a1100;font-weight:800}.cta:hover{background:var(--acc2)}
+.motm .cta{color:#1a1100}
+.logo-m{background:#2e3850!important;filter:none;color:#e8ebf3}
+.pm{background:var(--soft);color:#d6dcea}.newtag{background:#3a4560;color:#fff}
+.rgl,.rgl a{color:#c9d0de;opacity:1;font-size:12px}
+.explore h3{color:var(--ink)}
+footer{background:#0d121d;color:#c9d0de}footer a{color:#e8ebf3}
+"""
+
+CSS_H = CSS_F + """
+:root{--ink:#12263F;--mut:#4a5a70;--line:#dfe3ea;--bg:#F7F8FA;--card:#ffffff;--acc:#FF8A00;--acc2:#e67c00;--hi:#FF8A00;--soft:#eaf6ef}
+body{background:var(--bg);color:var(--ink)}a{color:#12263F}
+.demo{background:#ffe3a8}.ad{background:#eef1f5;color:var(--mut);border-color:var(--line)}
+.logo{color:var(--ink)}.logo span{color:#1E9E5A}.hdr-r a{color:var(--mut)}
+.hero{background:var(--bg)}
+.f{background:#fff;color:var(--ink);border:2px solid #c3cbd8;box-shadow:0 1px 2px rgba(18,38,63,.08)}.f:hover{border-color:#12263F;background:#fff}
+.f[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#1a1100}
+.bar h1 b{color:var(--ink)}.bar select{background:#fff;color:var(--ink);border-color:var(--line)}
+.card,.bk,.sec,.motm{background:#fff;border-color:var(--line);box-shadow:0 1px 3px rgba(18,38,63,.06)}
+.motm .lbl{color:var(--mut)}
+.kv div{background:#f1f3f7}.logo-m{background:#12263F!important;filter:none}
+.pm{background:var(--soft);color:#13693d}.pm::before{content:"✓ ";color:#1E9E5A}
+.newtag{background:#1E9E5A;color:#fff}
+.cta{background:var(--acc);color:#1a1100;font-weight:800}.cta:hover{background:var(--acc2)}
+.rgl,.rgl a{color:#3d4b60;opacity:1;font-size:12px}.muted{color:#5b6a80}
+.showmore{background:#fff;color:var(--ink);border-color:var(--ink)}
+details{background:#f1f3f7}.azjump a{background:#f1f3f7;color:var(--ink)}
+.explore h3{color:var(--ink)}.explore a{color:var(--ink)}
+footer{background:#12263F;color:#dbe2ec}footer a{color:#fff}
+"""
+
+
+def build_variant(css, letter, title):
+    return (build_f().replace(CSS_F, css, 1).replace("FÖRSLAG F", "FÖRSLAG " + letter, 1)
+            .replace("Förslag F – Filter först", title, 1))
+
+
 # ---------------------------------------------------------------- Översikt
 def build_index():
     css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
@@ -623,7 +667,9 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 <div class="cards">
 <a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
 <a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
-<a href="/forslag/f/" style="grid-column:1/-1;border-color:#e0a458"><b>F – senaste versionen</b><span>Filtren överst och tydligare, listan direkt under, Månadens casino efter listan.</span></a>
+<a href="/forslag/g/" style="border-color:#FF8A00"><b>G – mörk (nytt)</b><span>Som F, men bara knappar och valda filter är orange.</span></a>
+<a href="/forslag/h/" style="border-color:#FF8A00"><b>H – ljus (nytt)</b><span>Som F i ljust: vit/ljusgrå, mörkblå text, orange knappar, gröna bockar.</span></a>
+<a href="/forslag/f/"><b>F – filter först</b><span>Filtren överst och tydligare, listan direkt under, Månadens casino efter listan.</span></a>
 <a href="/forslag/e/"><b>E – mörk, ingen toppmeny</b><span>Filtren först, mörka färger, liten "Månadens casino", ingen meny överst (kategorierna ligger längre ner).</span></a>
 <a href="/forslag/d/"><b>D – B + Månadens casino</b><span>Filtren från B, "Månadens casino" från C och mjukare, varmare färger.</span></a>
 <a href="/forslag/c/"><b>C – Jämförelsetabell</b><span>Mörk, datatung. Sorterbar tabell med sökning, "Månadens casino" och sökvolym per casino. Visar flest casinon på minst yta.</span></a></div>
@@ -634,7 +680,7 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 
 if __name__ == "__main__":
     out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
-           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d(), "forslag/e/index.html": build_e(), "forslag/f/index.html": build_f()}
+           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d(), "forslag/e/index.html": build_e(), "forslag/f/index.html": build_f(), "forslag/g/index.html": build_variant(CSS_G, "G", "Förslag G – mörk, orange knappar"), "forslag/h/index.html": build_variant(CSS_H, "H", "Förslag H – ljus, orange knappar")}
     for p, s in out.items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
