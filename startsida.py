@@ -85,6 +85,18 @@ VERIFIED = {
         bonus="200 % upp till 2 000 kr",
         terms="20x omsättning på insättning + bonus, minsta insättning 100 kr, maxinsats 50 kr, 60 dagar. Kontrollerat 15 dec 2026.",
         fs=False, nowager=False, pays="", checked="15 december 2026", bonus_kr=2000, bsort=-2000),
+    "Körba": dict(swish=True, nokonto=False, uttag="Direkt med Swish", uttag_min=5, mindep=9999,
+        bonus="Ingen välkomstbonus – inga omsättningskrav",
+        terms="Körba har ingen välkomstbonus. Uttag med Swish direkt, Trustly oftast samma dag. Kontrollerat 15 dec 2026.",
+        fs=False, nowager=True, pays="Swish & Trustly", checked="15 december 2026", bonus_kr=None, bsort=1),
+    "Reviant": dict(swish=True, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=100,
+        bonus="300 % upp till 750 kr + 25 free spins",
+        terms="20x omsättning, maxinsats 30 kr, 60 dagar. Bonusen bara för spelare över 25 år. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="Swish & Trustly", checked="15 december 2026", bonus_kr=750, bsort=-750),
+    "Lodur": dict(swish=True, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=100,
+        bonus="100 % upp till 2 500 kr",
+        terms="20x omsättning på bonus + insättning, minsta insättning 100 kr, 60 dagar. Kontrollerat 15 dec 2026.",
+        fs=False, nowager=False, pays="Swish & Zimpler", checked="15 december 2026", bonus_kr=2500, bsort=-2500),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).

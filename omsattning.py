@@ -14,6 +14,10 @@ CASINOS = [
      "99 free spins à 1 kr vid första insättningen (minst 100 kr). Vinsterna är dina direkt, utan omsättningskrav."),
     ("Snabbare", "/recensioner/snabbare/", "https://www.snabbare.com/",
      "Ingen välkomstbonus just nu, alltså inga omsättningskrav. Uttag inom 15 minuter enligt casinot."),
+    ("Körba", "/recensioner/korba/", "https://körba.se/",
+     "Ingen välkomstbonus, inga omsättningskrav. Drivs av Paf. Uttag med Swish direkt."),
+    ("Lucky Casino", "/recensioner/lucky-casino/", "https://www.luckycasino.com/",
+     "Ingen välkomstbonus och inga avgifter enligt casinot. Över 4 000 spel."),
     ("Otto Casino", "/recensioner/otto-casino/", "https://www.ottocasino.se/",
      "Välj 10 free spins utan insättning med bara 1x omsättningskrav på vinsterna. Avstå insättningsbonusen (35x) om du vill spela fritt."),
 ]

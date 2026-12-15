@@ -18,7 +18,8 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/casino-utan-omsattningskrav/", "/recensioner/snurr-casino/", "/recensioner/svajpa/",
               "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
               "/recensioner/casinostugan/", "/recensioner/snabbare/",
-              "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/"}
+              "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/",
+              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -41,20 +42,20 @@ C = [
     ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, None),
     ("Speedy Casino", 40500, True, False, "Några minuter", 10, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
     ("Cherry Casino", 33100, True, False, "Okänt", 9999, 100, "100 % upp till 1 500 kr", False, False, None, "/recensioner/cherry-casino/"),
-    ("Svenska Spel Casino", 33100, True, False, "Nästan direkt", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, None),
+    ("Svenska Spel Casino", 33100, True, False, "Nästan direkt", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, "/recensioner/svenska-spel-casino/"),
     ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, None),
     ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, None),
     ("Jalla Casino", 27100, True, True, "Direkt med Swish", 5, 100, "100 free spins vid insättning av 200 kr", False, True, None, None),
     ("Otto Casino", 27100, True, True, "Några minuter", 10, 200, "10 free spins utan insättning", False, True, None, "/recensioner/otto-casino/"),
     # Nya casinon 2026 (licens kontrollerad 15 dec 2026). Sökvolym okänd -> 0.
-    ("Körba", 0, True, False, "Okänt", 9999, 100, "", False, False, "sep 2026", None),
+    ("Körba", 0, True, False, "Okänt", 9999, 100, "", False, False, "sep 2026", "/recensioner/korba/"),
     ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", "/recensioner/svajpa/"),
     ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", None),
     ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", "/recensioner/snurr-casino/"),
-    ("Reviant", 0, False, False, "Okänt", 9999, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", None),
+    ("Reviant", 0, False, False, "Okänt", 9999, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", "/recensioner/reviant/"),
     ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", None),
     ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", None),
-    ("Lodur", 0, True, False, "Okänt", 9999, 100, "", False, False, "jan 2026", None),
+    ("Lodur", 0, True, False, "Okänt", 9999, 100, "", False, False, "jan 2026", "/recensioner/lodur/"),
 ]
 KEYS = ["name", "vol", "swish", "nokonto", "uttag", "uttag_min", "mindep", "bonus", "nowager", "fs", "new", "review"]
 CASINOS = [dict(zip(KEYS, c)) for c in C]
@@ -180,7 +181,7 @@ MENU = [
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),
     ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
-    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Cherry Casino", "/recensioner/cherry-casino/"), ("ComeOn", "/recensioner/comeon/"), ("Expekt", "/recensioner/expekt/"), ("Hajper", "/recensioner/hajper/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"), ("Paf", "/recensioner/paf/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/"), ("Unibet", "/recensioner/unibet/")]),
+    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Cherry Casino", "/recensioner/cherry-casino/"), ("ComeOn", "/recensioner/comeon/"), ("Expekt", "/recensioner/expekt/"), ("Hajper", "/recensioner/hajper/"), ("Körba", "/recensioner/korba/"), ("Lodur", "/recensioner/lodur/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"), ("Paf", "/recensioner/paf/"), ("Reviant", "/recensioner/reviant/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/"), ("Svenska Spel Casino", "/recensioner/svenska-spel-casino/"), ("Unibet", "/recensioner/unibet/")]),
 ]
 
 
