@@ -97,6 +97,10 @@ VERIFIED = {
         bonus="100 % upp till 2 500 kr",
         terms="20x omsättning på bonus + insättning, minsta insättning 100 kr, 60 dagar. Kontrollerat 15 dec 2026.",
         fs=False, nowager=False, pays="Swish & Zimpler", checked="15 december 2026", bonus_kr=2500, bsort=-2500),
+    "GoGo Casino": dict(swish=False, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=100,
+        bonus="100 % upp till 3 000 kr + 150 free spins",
+        terms="Bonusen fås efter 15x omsättning av insättningen inom 60 dagar. Livespel räknas inte. Minsta insättning 100 kr. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="", checked="15 december 2026", bonus_kr=3000, bsort=-3000),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).

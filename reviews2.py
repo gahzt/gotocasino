@@ -198,5 +198,21 @@ R["lodur"] = ("Lodur", "bonus, licens och spel",
   ("Vilken välkomstbonus har Lodur?", "På casino 100 procent upp till 2 500 kr, där bonus plus insättning ska omsättas 20 gånger inom 60 dagar. Minsta insättning är 100 kr. Kontrollera aktuella villkor hos Lodur.")])
 
 
+R["gogo-casino"] = ("GoGo Casino", "bonus, licens och villkor",
+ "GoGo Casino recension: svensk licens till 2028, 100 % upp till 3 000 kr + 150 free spins efter 15x omsättning av insättningen. Livespel räknas inte.",
+ body("GoGo Casino ingår i LeoVegas-koncernen och har casino, live casino och sport. Välkomstbonusen fungerar som hos systern Expekt: du omsätter först din insättning och får sedan bonusen.",
+  [("Licenshavare", "Gazelle Co. Limited"), ("Svensk licens", "Ja, giltig t.o.m. 31 oktober 2028"),
+   ("Välkomsterbjudande", "100 % upp till 3 000 kr + 150 free spins, efter 15x omsättning av insättningen"),
+   ("Minsta insättning", "100 kr för bonusen"), ("Spel", "Casino, live casino och sport")],
+  "Bonusvillkoren hämtade från gogocasino.com 15 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>GoGo Casino drivs av Gazelle Co. Limited under svensk licens som gäller till 31 oktober 2028. GoGo {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt GoGos villkor:</p><ul class=\"plain\"><li>Gäller nya spelare bosatta i Sverige som registrerar sig från 12 november 2026 och väljer casinobonusen. Minsta första insättning är 100 kr.</li><li>Du omsätter först din insättning 15 gånger. Sedan kan du hämta 100 % av insättningen i bonus, högst 3 000 kr, och 150 free spins à 2 kr på Le Gift Grabber.</li><li>Du spelar med egna pengar och kan ta ut ditt saldo utan att förlora bonusen.</li><li>Omsättningen ska vara klar inom 60 dagar från första insättningen.</li><li>Slots räknas till 100 % utom en lista undantagna spel. Livespel räknas till 0 %, bordsspel och videopoker till 10 %.</li></ul><p><strong>Vår bedömning:</strong> Du låser inte in dina egna pengar, vilket är bra. Men för full bonus ska 3 000 kr omsättas 15 gånger, alltså 45 000 kr, vilket med 96 % återbetalning ger en förväntad förlust på ungefär 1 800 kr. Spelar du mest live casino räknas inget alls.</p>")],
+  ["Svensk licens till 2028", "Du kan ta ut egna pengar utan att förlora bonusen", "15x är lägre än många andra", "150 free spins ingår"],
+  ["Livespel räknas inte mot omsättningskravet", "Hela bonusen kräver 45 000 kr i omsättning", "Betalmetoder och uttagstid har vi inte kunnat kontrollera"],
+  f"GoGo Casino passar dig som spelar slots och vill ha en stor bonus utan att låsa in dina egna pengar. GoGo {top(21)}."),
+ [("Har GoGo Casino svensk licens?", "Ja. GoGo Casino drivs av Gazelle Co. Limited med svensk licens från Spelinspektionen, giltig till 31 oktober 2028."),
+  ("Hur fungerar GoGo Casinos välkomstbonus?", "Du omsätter din första insättning 15 gånger inom 60 dagar och får sedan 100 procent av insättningen i bonus, högst 3 000 kr, plus 150 free spins à 2 kr. Minsta insättning är 100 kr. Livespel räknas inte. Kontrollera aktuella villkor hos GoGo.")])
+
+
 def builders():
     return {f"/recensioner/{slug}/": (lambda s=slug: _review(s, R[s][0], R[s][1], R[s][2], R[s][3], R[s][4])) for slug in R}

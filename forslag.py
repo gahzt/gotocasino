@@ -19,7 +19,7 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
               "/recensioner/casinostugan/", "/recensioner/snabbare/",
               "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/",
-              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/"}
+              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/gogo-casino/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -44,7 +44,7 @@ C = [
     ("Cherry Casino", 33100, True, False, "Okänt", 9999, 100, "100 % upp till 1 500 kr", False, False, None, "/recensioner/cherry-casino/"),
     ("Svenska Spel Casino", 33100, True, False, "Nästan direkt", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, "/recensioner/svenska-spel-casino/"),
     ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, None),
-    ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, None),
+    ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, "/recensioner/gogo-casino/"),
     ("Jalla Casino", 27100, True, True, "Direkt med Swish", 5, 100, "100 free spins vid insättning av 200 kr", False, True, None, None),
     ("Otto Casino", 27100, True, True, "Några minuter", 10, 200, "10 free spins utan insättning", False, True, None, "/recensioner/otto-casino/"),
     # Nya casinon 2026 (licens kontrollerad 15 dec 2026). Sökvolym okänd -> 0.
@@ -181,7 +181,7 @@ MENU = [
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),
     ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
-    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Cherry Casino", "/recensioner/cherry-casino/"), ("ComeOn", "/recensioner/comeon/"), ("Expekt", "/recensioner/expekt/"), ("Hajper", "/recensioner/hajper/"), ("Körba", "/recensioner/korba/"), ("Lodur", "/recensioner/lodur/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"), ("Paf", "/recensioner/paf/"), ("Reviant", "/recensioner/reviant/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/"), ("Svenska Spel Casino", "/recensioner/svenska-spel-casino/"), ("Unibet", "/recensioner/unibet/")]),
+    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Cherry Casino", "/recensioner/cherry-casino/"), ("ComeOn", "/recensioner/comeon/"), ("Expekt", "/recensioner/expekt/"), ("GoGo Casino", "/recensioner/gogo-casino/"), ("Hajper", "/recensioner/hajper/"), ("Körba", "/recensioner/korba/"), ("Lodur", "/recensioner/lodur/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"), ("Paf", "/recensioner/paf/"), ("Reviant", "/recensioner/reviant/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/"), ("Svenska Spel Casino", "/recensioner/svenska-spel-casino/"), ("Unibet", "/recensioner/unibet/")]),
 ]
 
 
