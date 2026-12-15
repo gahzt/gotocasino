@@ -214,5 +214,25 @@ R["gogo-casino"] = ("GoGo Casino", "bonus, licens och villkor",
   ("Hur fungerar GoGo Casinos välkomstbonus?", "Du omsätter din första insättning 15 gånger inom 60 dagar och får sedan 100 procent av insättningen i bonus, högst 3 000 kr, plus 150 free spins à 2 kr. Minsta insättning är 100 kr. Livespel räknas inte. Kontrollera aktuella villkor hos GoGo.")])
 
 
+R["jalla-casino"] = ("Jalla Casino", "bonus, licens och uttag",
+ "Jalla Casino recension: svensk licens till 2028, pay and play med BankID, Swish och Trustly, 100 free spins på Pirots 5 med 20x omsättning på vinsterna.",
+ body("Jalla Casino startade 2020 och ägs av Betsson Group. Det är ett pay and play-casino: du loggar in med BankID och betalar med Swish eller Trustly, utan vanlig registrering.",
+  [("Licenshavare", "Auto Nordic Ltd"), ("Svensk licens", "Ja, nr 23Si2169, giltig t.o.m. 31 december 2028"),
+   ("Välkomsterbjudande", "100 free spins på Pirots 5 vid första insättningen, vinsterna omsätts 20 gånger"),
+   ("Minsta insättning", "200 kr för bonusen"), ("Betalning", "Swish och Trustly, inloggning med BankID"),
+   ("Spel", "Runt 3 000 spel: slots, live casino och bordsspel")],
+  "Uppgifterna hämtade från jallacasino.se 15 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Jalla Casino drivs av Auto Nordic Ltd på Malta under svensk licens nr 23Si2169, som gäller 1 januari 2024 till 31 december 2028. Jalla {SPELPAUS} Du kan sätta insättnings- och tidsgränser per dag, vecka och månad.</p>"),
+   ("Välkomstbonusen", "<p>Enligt Jallas egen sida:</p><ul class=\"plain\"><li>100 free spins på Pirots 5 i samband med första insättningen.</li><li>Minsta insättning är 200 kr.</li><li>Vinsterna från spinnen ska omsättas 20 gånger.</li><li>Spinnen gäller i 60 dagar.</li></ul><p><strong>Vår bedömning:</strong> Ett enkelt erbjudande utan insättningsbonus. Kravet gäller bara vinsterna från spinnen, inte din insättning, så det du riskerar är litet. Värdet per spinn anges inte på sidan, så kontrollera det i villkoren innan du sätter in.</p>"),
+   ("Insättning och uttag", "<p>Du betalar och tar ut med Swish eller Trustly. Jalla skriver att uttag i regel når ditt konto inom några minuter, men att en säkerhetskontroll kan göra att det tar längre tid.</p>"),
+   ("Kundtjänst", "<p>Svensktalande kundtjänst via livechatt och e-post varje dag 07.45 till 02.00. Övrig tid svarar engelsktalande kundtjänst. Det finns också en app för iOS och Android.</p>")],
+  ["Svensk licens till 2028", "Pay and play med BankID, Swish och Trustly", "Uttag i regel inom några minuter", "Omsättningskravet gäller bara spinnvinster"],
+  ["Ingen insättningsbonus, bara free spins", "Värdet per free spin anges inte på sidan", "Svensk kundtjänst är inte öppen dygnet runt"],
+  f"Jalla Casino passar dig som vill spela snabbt med BankID och Swish och inte bryr dig om stora bonusar. Jalla {top(22)}."),
+ [("Har Jalla Casino svensk licens?", "Ja. Jalla Casino drivs av Auto Nordic Ltd med svensk licens nr 23Si2169 från Spelinspektionen, giltig till 31 december 2028."),
+  ("Vilken välkomstbonus har Jalla Casino?", "100 free spins på Pirots 5 vid första insättningen på minst 200 kr. Vinsterna ska omsättas 20 gånger och spinnen gäller i 60 dagar. Kontrollera aktuella villkor hos Jalla."),
+  ("Hur snabba är uttagen hos Jalla Casino?", "Enligt Jalla når uttag med Swish eller Trustly i regel ditt konto inom några minuter. En säkerhetskontroll kan göra att det tar längre.")])
+
+
 def builders():
     return {f"/recensioner/{slug}/": (lambda s=slug: _review(s, R[s][0], R[s][1], R[s][2], R[s][3], R[s][4])) for slug in R}

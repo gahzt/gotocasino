@@ -101,6 +101,10 @@ VERIFIED = {
         bonus="100 % upp till 3 000 kr + 150 free spins",
         terms="Bonusen fås efter 15x omsättning av insättningen inom 60 dagar. Livespel räknas inte. Minsta insättning 100 kr. Kontrollerat 15 dec 2026.",
         fs=True, nowager=False, pays="", checked="15 december 2026", bonus_kr=3000, bsort=-3000),
+    "Jalla Casino": dict(swish=True, nokonto=True, uttag="Inom några minuter", uttag_min=5, mindep=200,
+        bonus="100 free spins på Pirots 5",
+        terms="Vid första insättningen på minst 200 kr. Vinsterna omsätts 20 gånger. Spinnen gäller 60 dagar. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="Swish och Trustly", checked="15 december 2026"),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).
