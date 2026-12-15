@@ -16,7 +16,8 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/casino-med-apple-pay/", "/live-casino/",
               "/recensioner/otto-casino/", "/recensioner/speedy-casino/",
               "/casino-utan-omsattningskrav/", "/recensioner/snurr-casino/", "/recensioner/svajpa/",
-              "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/"}
+              "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
+              "/recensioner/casinostugan/", "/recensioner/snabbare/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -27,13 +28,13 @@ C = [
     ("Lucky Casino", 110000, True, True, "0–15 min", 15, 100, "Ingen bonus, spela utan villkor", True, False, None, None),
     ("Expekt", 90500, True, False, "0–15 min", 15, 100, "100 % upp till 3 000 kr + 100 free spins", False, True, None, None),
     ("Videoslots", 90500, False, False, "1–5 dagar", 2880, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, None),
-    ("Casinostugan", 74000, True, False, "0–2 bankdagar", 1440, 100, "100 % upp till 1 000 kr + 100 free spins", False, True, None, None),
+    ("Casinostugan", 74000, True, False, "0–2 bankdagar", 1440, 100, "100 % upp till 1 000 kr + 100 free spins", False, True, None, "/recensioner/casinostugan/"),
     ("Maria Casino", 74000, False, False, "Okänt", 9999, 200, "", False, False, None, None),
-    ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, None),
-    ("Hajper", 60500, True, True, "Ca 15 min", 15, 100, "Sätt in 200 kr, spela för 800 kr + 10 free spins", False, True, None, None),
+    ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, "/recensioner/paf/"),
+    ("Hajper", 60500, True, True, "Ca 15 min", 15, 100, "Sätt in 200 kr, spela för 800 kr + 10 free spins", False, True, None, "/recensioner/hajper/"),
     ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, None),
     ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, "/recensioner/mr-vegas/"),
-    ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, None),
+    ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, "/recensioner/snabbare/"),
     ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
     ("ComeOn", 40500, True, False, "Okänt", 9999, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, None),
     ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, None),
@@ -178,8 +179,8 @@ MENU = [
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),
     ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
-    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"),
-                     ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/")]),
+    ("Recensioner", [("1X2", "/recensioner/1x2/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Hajper", "/recensioner/hajper/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"),
+                     ("Paf", "/recensioner/paf/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/")]),
 ]
 
 

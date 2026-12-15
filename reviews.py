@@ -425,3 +425,261 @@ def mrvegas():
     return _review("mr-vegas", "Mr Vegas", "bonus, uttag och licens",
                    "Mr Vegas recension: svensk licens till 2031, 100 % upp till 2 000 kr + 11 free spins med 35x omsättning, över 4 500 spel och uttag inom 48 timmar.",
                    MRVEGAS_BODY, MRVEGAS_FAQ)
+
+
+# --- Recensioner 15 dec 2026, omgång 2 ---
+
+PAF_BODY = f'''
+<p>Paf är ett av de äldsta spelbolagen i Norden, med rötter på Åland. Nya spelare får 99 free spins vid första insättningen, och enligt Paf är vinsterna dina direkt utan omsättningskrav. Här går vi igenom licens, välkomsterbjudande, betalningar och spelutbud.</p>
+
+<div class="tablewrap"><table class="facts">
+<tbody>
+<tr><th scope="row">Licenshavare</th><td>Paf International p.l.c. (C 94504)</td></tr>
+<tr><th scope="row">Svensk licens</th><td>Ja, nr 24Si2749, giltig 3 maj 2025 – 2 maj 2030</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>99 free spins à 1 kr på Golden Joker vid första insättningen, utan omsättningskrav</td></tr>
+<tr><th scope="row">Insättning</th><td>Swish, Trustly, Visa, Mastercard, Maestro och banköverföring</td></tr>
+<tr><th scope="row">Uttag</th><td>Swish och Trustly</td></tr>
+<tr><th scope="row">Minsta insättning / uttag</th><td>100 kr / 200 kr</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Swish: direkt. Trustly: direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag</td></tr>
+<tr><th scope="row">Spelutbud</th><td>Drygt 7 100 slots, cirka 365 livespel och 293 jackpottspel</td></tr>
+<tr><th scope="row">Kundtjänst</th><td>Alla dagar 08–24, chatt, e-post och telefon</td></tr>
+</tbody></table></div>
+<p class="note">Hämtat från paf.se, Pafs bonusvillkor och hjälpcenter i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+
+<h2>Licens och säkerhet</h2>
+<p>Paf drivs av Paf International p.l.c. under svensk licens nr 24Si2749 från Spelinspektionen, som gäller till 2 maj 2030. Paf-koncernen äger också bland andra Speedy Casino, Svajpa och 1X2. Paf är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
+
+<h2>99 free spins utan omsättningskrav</h2>
+<p>Nya spelare får 99 free spins på slots Golden Joker när de gör sin första insättning på minst 100 kr. Varje snurr är värd 1 kr. Paf skriver att du inte behöver spela om vinsterna, utan de är dina direkt.</p>
+<ul class="plain">
+<li>Gäller bara om du aldrig har spelat eller haft konto hos Paf.se, och bara en gång per personnummer.</li>
+<li>Villkoren anger att snurren gäller i 60 dagar, men också att erbjudandet gäller i 365 dagar efter registreringen. Använd dem i god tid.</li>
+<li>Paf kan pausa eller avsluta erbjudandet när som helst.</li>
+</ul>
+<p><strong>Vår bedömning:</strong> 99 snurr à 1 kr är 99 kr i insatser. Med 96 % återbetalning blir det i snitt runt 95 kr i vinster, och utan omsättningskrav kan du ta ut dem direkt. Det är ett litet men ärligt erbjudande. Läs mer i vår guide om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+
+<h2>Insättning och uttag</h2>
+<p>Du kan sätta in med Swish, Trustly, kort eller banköverföring. Minsta insättning är 100 kr. Uttag görs med Swish eller Trustly, och minsta uttag är 200 kr. Med Swish betalas uttaget ut direkt. Med Trustly går det direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, medan andra banker tar en bankdag. Större uttag kan dröja på grund av säkerhetskontroller.</p>
+
+<h2>Spelutbud</h2>
+<p>Paf har ett av de största utbuden bland svenska casinon: drygt 7 100 slots, cirka 365 livespel och 293 jackpottspel när vi kontrollerade. Spelen kommer från bland andra NetEnt, Play'n GO, Hacksaw Gaming, Yggdrasil, Pragmatic Play, Red Tiger, ELK, Big Time Gaming och Evolution. Paf har också betting, bingo och poker.</p>
+
+<h2>Fördelar och nackdelar</h2>
+<ul class="plain">
+<li><strong>+</strong> Svensk licens till 2030, etablerat bolag</li>
+<li><strong>+</strong> Free spins utan omsättningskrav</li>
+<li><strong>+</strong> Mycket stort spelutbud</li>
+<li><strong>+</strong> Uttag med Swish direkt</li>
+<li><strong>−</strong> Välkomsterbjudandet är litet i kronor räknat</li>
+<li><strong>−</strong> Minsta uttag är 200 kr</li>
+</ul>
+
+<h2>Sammanfattning</h2>
+<p>Paf passar dig som vill spela hos ett stort och etablerat bolag med enkla bonusvillkor. Free spins-erbjudandet är litet, men vinsterna är dina direkt. Paf ligger på plats 9 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
+'''
+
+PAF_FAQ = [
+    ("Har Paf svensk licens?",
+     "Ja. Paf drivs av Paf International p.l.c. med svensk licens nr 24Si2749 från Spelinspektionen, giltig till 2 maj 2030."),
+    ("Vilken välkomstbonus har Paf?",
+     "Nya spelare får 99 free spins à 1 kr på Golden Joker vid första insättningen på minst 100 kr. Enligt Paf finns inget omsättningskrav på vinsterna. Kontrollera aktuella villkor hos Paf."),
+    ("Hur snabba är uttagen hos Paf?",
+     "Uttag med Swish görs direkt enligt Paf. Med Trustly går uttaget direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna och tar en bankdag till andra banker. Minsta uttag är 200 kr."),
+    ("När har Pafs kundtjänst öppet?",
+     "Kundtjänsten har öppet alla dagar mellan 08.00 och 00.00."),
+]
+
+HAJPER_BODY = f'''
+<p>Hajper är ett svenskt casino med både casino och betting. Nya casinospelare får 300 % upp till 600 kr och 100 free spins, så att en insättning på 200 kr ger 800 kr att spela för. Här går vi igenom licens, bonusvillkor och uttag.</p>
+
+<div class="tablewrap"><table class="facts">
+<tbody>
+<tr><th scope="row">Licenshavare</th><td>Hajper Ltd (C87790, Malta)</td></tr>
+<tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si1514, giltig 30 oktober 2025 – 29 oktober 2030</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>300 % upp till 600 kr + 100 free spins, 20x omsättning på insättning plus bonus</td></tr>
+<tr><th scope="row">Betalmetoder</th><td>Swish och Trustly</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Inom 15 minuter med Swish eller Trustly, mindre banker kan ta längre tid</td></tr>
+<tr><th scope="row">Spel</th><td>Slots, live casino, jackpottar och betting</td></tr>
+<tr><th scope="row">Kundtjänst</th><td>Livechatt, e-post och telefon</td></tr>
+</tbody></table></div>
+<p class="note">Hämtat från hajper.com och Hajpers bonusvillkor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+
+<h2>Licens och säkerhet</h2>
+<p>Hajper drivs av Hajper Ltd på Malta under svensk licens nr 25Si1514, som gäller både casino och betting till 29 oktober 2030. Hajper är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
+
+<h2>Välkomstbonusen</h2>
+<p>Enligt Hajpers bonusvillkor:</p>
+<ul class="plain">
+<li>300 % på första insättningen, högst 600 kr i bonus. Minsta insättning är 200 kr.</li>
+<li>Insättning plus bonus ska omsättas 20 gånger inom 60 dagar.</li>
+<li>Högsta insats är 50 kr per spelomgång medan bonusen är aktiv.</li>
+<li>100 free spins à 1 kr på Break The Piggy Bank, utan omsättningskrav på vinsterna. Vinsterna kan ändå inte tas ut förrän hela bonusen är omsatt.</li>
+<li>100 kr i spelmarker för blackjack eller roulette (Ruby Rewards).</li>
+<li>Slots räknas till 100 % utom en lista undantagna spel. De flesta bordsspel och livespel räknas till 10 %.</li>
+<li>Bonusen gäller nya kunder som har fyllt 20 år.</li>
+</ul>
+<p><strong>Vår bedömning:</strong> Med 200 kr insatt och 600 kr bonus ska 800 kr omsättas 20 gånger, alltså 16 000 kr. Med 96 % återbetalning är den förväntade förlusten ungefär 640 kr, ungefär lika mycket som bonusen. Kravet är lägre än hos många andra, men det räknas på både insättning och bonus.</p>
+
+<h2>Insättning och uttag</h2>
+<p>Du sätter in och tar ut med Swish eller Trustly. Hajper uppger att uttag når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+
+<h2>Spelutbud</h2>
+<p>Hajper har hundratals videoslots, live casino och betting. Den egna jackpotten Hajpermiljonen kommer från Play'n GO, och Daily Drop-jackpottar från Red Tiger. Hajper anger inget totalt antal spel.</p>
+
+<h2>Fördelar och nackdelar</h2>
+<ul class="plain">
+<li><strong>+</strong> Svensk licens till 2030</li>
+<li><strong>+</strong> Uttag inom 15 minuter enligt casinot</li>
+<li><strong>+</strong> 20x omsättningskrav, lägre än många andra</li>
+<li><strong>+</strong> Free spins utan omsättningskrav på vinsterna</li>
+<li><strong>−</strong> Kravet räknas på insättning plus bonus</li>
+<li><strong>−</strong> Bonusen kräver att du har fyllt 20 år</li>
+<li><strong>−</strong> Bara två betalmetoder</li>
+</ul>
+
+<h2>Sammanfattning</h2>
+<p>Hajper passar dig som vill ha snabba uttag och en bonus med relativt lågt omsättningskrav. Kom ihåg att kravet gäller både insättning och bonus. Hajper ligger på plats 10 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
+'''
+
+HAJPER_FAQ = [
+    ("Har Hajper svensk licens?",
+     "Ja. Hajper drivs av Hajper Ltd med svensk licens nr 25Si1514 från Spelinspektionen, giltig till 29 oktober 2030."),
+    ("Vilken välkomstbonus har Hajper?",
+     "300 procent upp till 600 kr och 100 free spins vid första insättningen på minst 200 kr. Insättning plus bonus ska omsättas 20 gånger inom 60 dagar och högsta insats är 50 kr. Kontrollera aktuella villkor hos Hajper."),
+    ("Hur snabba är uttagen hos Hajper?",
+     "Hajper uppger att uttag med Swish eller Trustly når ditt bankkonto inom 15 minuter. Mindre banker kan ta längre tid."),
+]
+
+STUGAN_BODY = f'''
+<p>Casinostugan är ett svenskt casino med casino, live casino och betting. Nya spelare får 100 % upp till 1 000 kr och 100 free spins. Här går vi igenom licens, bonusvillkor, betalningar och kundtjänst.</p>
+
+<div class="tablewrap"><table class="facts">
+<tbody>
+<tr><th scope="row">Licenshavare</th><td>Casinostugan Ltd (C87782, Malta)</td></tr>
+<tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si1509, giltig 30 oktober 2025 – 29 oktober 2030</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>100 % upp till 1 000 kr + 100 free spins, 20x omsättning på insättning plus bonus</td></tr>
+<tr><th scope="row">Betalmetoder</th><td>Swish, Trustly, Visa och Mastercard</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Snabba uttag med Swish och Trustly, ingen exakt tid anges</td></tr>
+<tr><th scope="row">Spel</th><td>Slots, live casino och betting</td></tr>
+<tr><th scope="row">Kundtjänst</th><td>Alla dagar 10–22, chatt och e-post på svenska</td></tr>
+</tbody></table></div>
+<p class="note">Hämtat från casinostugan.com och Casinostugans bonusvillkor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+
+<h2>Licens och säkerhet</h2>
+<p>Casinostugan drivs av Casinostugan Ltd på Malta under svensk licens nr 25Si1509, som gäller casino och betting till 29 oktober 2030. Casinostugan är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
+
+<h2>Välkomstbonusen</h2>
+<p>Enligt Casinostugans bonusvillkor:</p>
+<ul class="plain">
+<li>100 % på första insättningen, högst 1 000 kr. Minsta insättning är 100 kr.</li>
+<li>Insättning plus bonus ska omsättas 20 gånger inom 60 dagar.</li>
+<li>Högsta insats är 30 kr per spelomgång medan bonusen är aktiv.</li>
+<li>100 free spins à 1 kr på Wolf Blaze WOWPOT! Megaways. Vinsterna kan inte tas ut förrän hela bonusen är omsatt.</li>
+<li>Slots räknas till 100 % utom en lista undantagna spel. De flesta bordsspel och livespel räknas till 10 %.</li>
+<li>Bonusen gäller nya kunder som har fyllt 20 år.</li>
+</ul>
+<p><strong>Vår bedömning:</strong> En full bonus kräver att 2 000 kr (1 000 kr insättning plus 1 000 kr bonus) omsätts 20 gånger, alltså 40 000 kr. Med 96 % återbetalning är den förväntade förlusten ungefär 1 600 kr, mer än bonusen. Vill du kunna ta ut fritt är det bättre att avstå bonusen.</p>
+
+<h2>Insättning och uttag</h2>
+<p>Du kan sätta in med Swish, Trustly, Visa eller Mastercard. Casinostugan lyfter fram Swish och Trustly för snabba uttag men anger ingen exakt tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+
+<h2>Spelutbud och kundtjänst</h2>
+<p>Spelen kommer från bland andra Evolution, Play'n GO, NetEnt, ELK Studios, Hacksaw Gaming, Red Tiger, Pragmatic Play, Push Gaming, Thunderkick, Yggdrasil och Relax Gaming. Kundtjänsten svarar på svenska i chatt och e-post alla dagar 10–22.</p>
+
+<h2>Fördelar och nackdelar</h2>
+<ul class="plain">
+<li><strong>+</strong> Svensk licens till 2030</li>
+<li><strong>+</strong> Svensk kundtjänst alla dagar</li>
+<li><strong>+</strong> Fyra betalmetoder, bland dem Swish</li>
+<li><strong>−</strong> Omsättningskravet räknas på insättning plus bonus</li>
+<li><strong>−</strong> Ingen exakt uttagstid</li>
+<li><strong>−</strong> Kundtjänsten stänger 22</li>
+</ul>
+
+<h2>Sammanfattning</h2>
+<p>Casinostugan passar dig som vill ha svensk kundtjänst och ett brett utbud med betting. Bonusen är större än hos många andra men kräver mycket spel. Casinostugan ligger på plats 7 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
+'''
+
+STUGAN_FAQ = [
+    ("Har Casinostugan svensk licens?",
+     "Ja. Casinostugan drivs av Casinostugan Ltd med svensk licens nr 25Si1509 från Spelinspektionen, giltig till 29 oktober 2030."),
+    ("Vilken välkomstbonus har Casinostugan?",
+     "100 procent upp till 1 000 kr och 100 free spins vid första insättningen på minst 100 kr. Insättning plus bonus ska omsättas 20 gånger inom 60 dagar och högsta insats är 30 kr. Kontrollera aktuella villkor hos Casinostugan."),
+    ("När har Casinostugans kundtjänst öppet?",
+     "Kundtjänsten svarar i chatt och e-post alla dagar mellan 10 och 22."),
+]
+
+SNABBARE_BODY = f'''
+<p>Snabbare är ett svenskt casino som, som namnet säger, satsar på snabba uttag. Just nu har Snabbare ingen välkomstbonus, men casinot skriver att ett nytt erbjudande kommer. Här går vi igenom licens, betalningar och spelutbud.</p>
+
+<div class="tablewrap"><table class="facts">
+<tbody>
+<tr><th scope="row">Licenshavare</th><td>Snabbare Ltd (C87772, Malta)</td></tr>
+<tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si1513, giltig 30 oktober 2025 – 29 oktober 2030</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>Inget just nu. Casinot skriver att ett nytt kommer snart</td></tr>
+<tr><th scope="row">Betalmetoder</th><td>Swish och Trustly</td></tr>
+<tr><th scope="row">Insättning</th><td>Lägst 100 kr, högst 50 000 kr</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Inom 15 minuter med Trustly, mindre banker kan ta längre tid</td></tr>
+<tr><th scope="row">Spel</th><td>Slots, jackpottar, live casino och betting</td></tr>
+<tr><th scope="row">Kundtjänst</th><td>Livechatt och e-post dygnet runt</td></tr>
+</tbody></table></div>
+<p class="note">Hämtat från snabbare.com i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+
+<h2>Licens och säkerhet</h2>
+<p>Snabbare drivs av Snabbare Ltd på Malta under svensk licens nr 25Si1513, som gäller casino och betting till 29 oktober 2030. Snabbare är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
+
+<h2>Ingen välkomstbonus just nu</h2>
+<p>När vi kontrollerade hade Snabbare inget välkomsterbjudande, bara beskedet att ett nytt kommer snart. Så länge det gäller spelar du utan bonusvillkor och kan ta ut dina pengar när du vill. Läs mer i vår guide om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+
+<h2>Insättning och uttag</h2>
+<p>Du sätter in och tar ut med Swish eller Trustly. Minsta insättning är 100 kr och högsta 50 000 kr. Snabbare uppger att uttag med Trustly når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+
+<h2>Spelutbud</h2>
+<p>Spelen kommer från bland andra Play'n GO, Evolution, NetEnt, Pragmatic Play, ELK Studios, Yggdrasil och Quickspin. Det finns jackpottar som Mega Moolah och Mega Fortune, egna jackpottar och live casino med roulette, blackjack och poker. Snabbare har också betting.</p>
+
+<h2>Fördelar och nackdelar</h2>
+<ul class="plain">
+<li><strong>+</strong> Svensk licens till 2030</li>
+<li><strong>+</strong> Uttag inom 15 minuter enligt casinot</li>
+<li><strong>+</strong> Kundtjänst dygnet runt</li>
+<li><strong>+</strong> Inga bonusvillkor att hålla koll på just nu</li>
+<li><strong>−</strong> Ingen välkomstbonus för den som vill ha en</li>
+<li><strong>−</strong> Bara två betalmetoder</li>
+</ul>
+
+<h2>Sammanfattning</h2>
+<p>Snabbare passar dig som vill ha snabba uttag och kundtjänst dygnet runt. Vill du ha en välkomstbonus får du vänta, eller välja ett annat casino. Snabbare ligger på plats 13 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
+'''
+
+SNABBARE_FAQ = [
+    ("Har Snabbare svensk licens?",
+     "Ja. Snabbare drivs av Snabbare Ltd med svensk licens nr 25Si1513 från Spelinspektionen, giltig till 29 oktober 2030."),
+    ("Har Snabbare någon välkomstbonus?",
+     "Inte när vi kontrollerade i december 2026. Snabbare skriver att ett nytt välkomsterbjudande kommer snart."),
+    ("Hur snabba är uttagen hos Snabbare?",
+     "Snabbare uppger att uttag med Trustly når ditt bankkonto inom 15 minuter. Mindre banker kan ta längre tid."),
+]
+
+
+def paf():
+    return _review("paf", "Paf", "free spins, uttag och licens",
+                   "Paf recension: svensk licens till 2030, 99 free spins utan omsättningskrav, över 7 000 slots och uttag med Swish direkt.",
+                   PAF_BODY, PAF_FAQ)
+
+
+def hajper():
+    return _review("hajper", "Hajper", "bonus, uttag och licens",
+                   "Hajper recension: svensk licens till 2030, 300 % upp till 600 kr + 100 free spins med 20x omsättning och uttag inom 15 minuter.",
+                   HAJPER_BODY, HAJPER_FAQ)
+
+
+def casinostugan():
+    return _review("casinostugan", "Casinostugan", "bonus, uttag och licens",
+                   "Casinostugan recension: svensk licens till 2030, 100 % upp till 1 000 kr + 100 free spins med 20x omsättning och svensk kundtjänst.",
+                   STUGAN_BODY, STUGAN_FAQ)
+
+
+def snabbare():
+    return _review("snabbare", "Snabbare", "uttag, bonus och licens",
+                   "Snabbare recension: svensk licens till 2030, uttag inom 15 minuter med Trustly, kundtjänst dygnet runt och just nu ingen välkomstbonus.",
+                   SNABBARE_BODY, SNABBARE_FAQ)

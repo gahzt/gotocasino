@@ -41,6 +41,26 @@ VERIFIED = {
         bonus="100 % upp till 2 000 kr + 11 free spins",
         terms="Bonusen släpps i 10 delar, totalt 35x insättningen i omsättning, maxinsats 10 kr, 60 dagar. Minsta insättning 100 kr. Kontrollerat 15 dec 2026.",
         fs=True, nowager=False, pays="", checked="15 december 2026", bonus_kr=2000, bsort=-2000),
+    "Paf": dict(
+        swish=True, nokonto=False, uttag="Direkt med Swish", uttag_min=5, mindep=100,
+        bonus="99 free spins utan omsättningskrav",
+        terms="99 free spins à 1 kr på Golden Joker vid första insättningen, minst 100 kr. Inget omsättningskrav på vinsterna. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=True, pays="Swish, Trustly & kort", checked="15 december 2026", bonus_kr=None, bsort=1),
+    "Hajper": dict(
+        swish=True, nokonto=False, uttag="Inom 15 min enligt casinot", uttag_min=15, mindep=200,
+        bonus="300 % upp till 600 kr + 100 free spins",
+        terms="20x omsättning på insättning + bonus, minsta insättning 200 kr, maxinsats 50 kr, 60 dagar. Bonusen från 20 år. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="Swish & Trustly", checked="15 december 2026", bonus_kr=600, bsort=-600),
+    "Casinostugan": dict(
+        swish=True, nokonto=False, uttag="Ingen exakt tid anges", uttag_min=9999, mindep=100,
+        bonus="100 % upp till 1 000 kr + 100 free spins",
+        terms="20x omsättning på insättning + bonus, minsta insättning 100 kr, maxinsats 30 kr, 60 dagar. Bonusen från 20 år. Kontrollerat 15 dec 2026.",
+        fs=True, nowager=False, pays="Swish, Trustly & kort", checked="15 december 2026", bonus_kr=1000, bsort=-1000),
+    "Snabbare": dict(
+        swish=True, nokonto=False, uttag="Inom 15 min enligt casinot", uttag_min=15, mindep=100,
+        bonus="Ingen välkomstbonus just nu",
+        terms="Snabbare skriver att ett nytt välkomsterbjudande kommer snart. Kontrollerat 15 dec 2026.",
+        fs=False, nowager=True, pays="Swish & Trustly", checked="15 december 2026", bonus_kr=None, bsort=1),
 }
 
 # Licensinnehavare och giltighet från build.py (kontrollerat mot Spelinspektionen).

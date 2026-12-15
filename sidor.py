@@ -13,6 +13,10 @@ PAGES = {
     "/recensioner/svajpa/": reviews.svajpa,
     "/recensioner/1x2/": reviews.x12,
     "/recensioner/mr-vegas/": reviews.mrvegas,
+    "/recensioner/paf/": reviews.paf,
+    "/recensioner/hajper/": reviews.hajper,
+    "/recensioner/casinostugan/": reviews.casinostugan,
+    "/recensioner/snabbare/": reviews.snabbare,
 }
 
 # Handskrivna sidor utan generator: byt sidhuvud och stilversion så de följer resten av sajten.
