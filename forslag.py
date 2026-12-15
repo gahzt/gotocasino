@@ -350,7 +350,8 @@ footer{background:#14213d;color:#c9d3ea;margin-top:50px}footer a{color:#9cc2ff}
 def card_b(c):
     attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] <= 100)])
     newb = f'<span class="newtag">NY</span>' if c["new"] else ""
-    pos = f'Nr {c["pop"]} i sökningar' if c["vol"] else f'Lanserat {e(c["new"] or "")}'
+    pos = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade casinot i Sverige*</span>'
+           if c["vol"] else f'Nytt casino, lanserat {e(c["new"] or "")}')
     return (f'<li class="card" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-name="{e(c["name"].lower())}">'
             f'<div class="h">{mono(c)}<div><h3 class="nm">{e(c["name"])}{newb}</h3><div class="pos">{pos}</div></div></div>'
             f'{bonus_html(c)}<div class="kv"><div><small>Uttag</small>{e(c["uttag"])}</div><div><small>Min. insättning</small>{c["mindep"]} kr</div></div>'
@@ -376,7 +377,7 @@ def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filt
 <p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
 <p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
 <div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
-<ul class="cards" id="cards">{cards}</ul><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
+<ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, {MONTH}).</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
 <button class="showmore" id="more" type="button">Visa fler casinon</button>
 <h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
 <section class="sec"><h2>Alla guider</h2><ul>{grid}</ul></section>
