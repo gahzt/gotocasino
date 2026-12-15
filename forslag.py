@@ -731,6 +731,7 @@ def build_palette_index():
 CSS_I = CSS_G + """
 .cards{grid-template-columns:1fr;gap:12px}
 .card.lr{display:grid;grid-template-columns:150px 1.1fr 1.3fr 230px;grid-template-areas:"logo info offer cta" "foot foot foot foot";gap:12px 22px;align-items:center;padding:18px 20px 0;border-radius:16px}
+.card.lr[hidden]{display:none!important}
 .lr .lg{grid-area:logo;height:86px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 20px system-ui;background:#2e3850;text-align:center;padding:6px}
 .lr .inf{grid-area:info}.lr .inf h3{margin:0 0 6px;font-size:18px}
 .lr .ck{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut);line-height:1.7}.lr .ck li::before{content:"✓ ";color:#6fcf97;font-weight:800}
