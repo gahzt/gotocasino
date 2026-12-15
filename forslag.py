@@ -348,7 +348,7 @@ footer{background:#14213d;color:#c9d3ea;margin-top:50px}footer a{color:#9cc2ff}
 
 
 def card_b(c):
-    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] <= 100)])
+    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] < 100)])
     newb = f'<span class="newtag">NY</span>' if c["new"] else ""
     pos = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade casinot i Sverige*</span>'
            if c["vol"] else f'Nytt casino, lanserat {e(c["new"] or "")}')
@@ -359,8 +359,8 @@ def card_b(c):
 
 
 def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filter) | GoToCasino.se", motm=""):
-    flt = [("swish", "Swish"), ("fast", "Snabba uttag"), ("nowager", "Utan omsättningskrav"), ("fs", "Free spins"), ("nokonto", "Utan konto"), ("low", "Låg insättning"), ("new", "Nytt casino")]
-    fbtn = "".join(f'<button type="button" class="f" data-f="{k}" aria-pressed="false">{n}</button>' for k, n in flt)
+    flt = [("swish", "Swish"), ("fast", "Snabba uttag"), ("nowager", "Utan omsättningskrav"), ("fs", "Free spins"), ("nokonto", "Utan konto"), ("low", "Insättning under 100 kr"), ("new", "Nytt casino")]
+    fbtn = "".join(f'<button type="button" class="f" data-f="{k}" data-l="{n}" aria-pressed="false">{n}</button>' for k, n in flt)
     cards = "".join(card_b(c) for c in CASINOS)
     best = []
     for tid, label, f, (more_t, more_u) in TABS[1:]:
@@ -390,7 +390,8 @@ const cards=[...document.querySelectorAll('.card')],box=document.getElementById(
 function upd(){{const on=[...document.querySelectorAll('.f[aria-pressed="true"]')].map(b=>b.dataset.f);const s=document.getElementById('sort').value;
 const sorted=cards.slice().sort((a,b)=>s==='name'?a.dataset.name.localeCompare(b.dataset.name,'sv'):(+a.dataset[s==='pop'?'pop':s]-+b.dataset[s==='pop'?'pop':s]));
 sorted.forEach(c=>box.appendChild(c));let n=0;sorted.forEach(c=>{{const ok=on.every(k=>c.dataset[k]==='1');if(ok)n++;c.hidden=!ok||n>lim;}});
-document.getElementById('cnt').textContent=n;document.getElementById('none').hidden=n>0;document.getElementById('more').hidden=n<=lim;}}
+document.getElementById('cnt').textContent=n;document.getElementById('none').hidden=n>0;document.getElementById('more').hidden=n<=lim;
+document.querySelectorAll('.f').forEach(b=>{{const ks=on.includes(b.dataset.f)?on:on.concat(b.dataset.f);const m=cards.filter(c=>ks.every(k=>c.dataset[k]==='1')).length;b.textContent=b.dataset.l+' ('+m+')';b.disabled=m===0&&!on.includes(b.dataset.f);}});}}
 document.querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');lim=9;upd();}}));
 document.getElementById('sort').addEventListener('change',upd);document.getElementById('more').addEventListener('click',()=>{{lim+=9;upd();}});upd();</script>
 </body></html>'''
@@ -588,7 +589,7 @@ header{padding:10px 0 0}.logo{font-size:18px}
 .filters{gap:10px}
 .f{font:700 16px system-ui;padding:12px 18px;border-radius:12px;background:#2a3468;color:#fff;border:2px solid #4a5aa8;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .f:hover{background:#34407c;border-color:#8ea2ff}
-.f::before{content:"+ ";opacity:.8}
+.f::before{content:"+ ";opacity:.8}.f:disabled{opacity:.4;cursor:not-allowed}
 .f[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:#1b1404}
 .f[aria-pressed="true"]::before{content:"✓ "}
 .bar{margin:12px 0 10px}.bar h1{display:inline;font:700 15px system-ui;color:var(--mut);margin:0}.bar h1 b{color:var(--ink);font-size:18px}
@@ -744,7 +745,7 @@ CSS_I = CSS_G + """
 
 
 def card_i(c):
-    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] <= 100)])
+    attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]), ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", c["mindep"] < 100)])
     pays = ["Trustly"] + (["Swish"] if c["swish"] else []) + (["BankID utan konto"] if c["nokonto"] else [])
     b3 = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>'
           if c["vol"] else f'Nytt casino {e(c["new"] or "")}')
