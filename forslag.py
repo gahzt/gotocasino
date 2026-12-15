@@ -143,7 +143,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head><body>
-<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F</a> · <a href="/forslag/g/">G (mörk)</a> · <a href="/forslag/h/">H (ljus)</a></div>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D</a> · <a href="/forslag/e/">E</a> · <a href="/forslag/f/">F</a> · <a href="/forslag/g/">G (mörk)</a> · <a href="/forslag/h/">H (ljus)</a> · <a href="/forslag/farg/">10 färger</a></div>
 '''
 
 FOOT = '''<footer><div class="fw">
@@ -655,6 +655,76 @@ def build_variant(css, letter, title):
             .replace("Förslag F – Filter först", title, 1))
 
 
+# ---------------------------------------------------------------- Färgvarianter av G (samma layout, olika paletter)
+# 60/30/10: bakgrund (60) / ytor+text (30) / accent (10) bara på klickbart.
+PALETTES = [
+    # (nr, namn, motivering, bg, card, line, ink, mut, acc, acc_ink, acc_hover, chip_bg, chip_ink, logo_bg, footer)
+    (1, "Midnatt + orange", "Mörkblått ger trygghet, orange knapp syns mest (nuvarande G).", "#121826", "#1a2233", "#2b3347", "#e8ebf3", "#b4bccf", "#FF8A00", "#1a1100", "#ffa133", "#242d42", "#d6dcea", "#2e3850", "#0d121d"),
+    (2, "Marin + grön", "Grönt betyder 'kör' och pengar. Lugn marinblå bas.", "#0f1b2d", "#16253b", "#273a55", "#e9eef6", "#aab8cc", "#22C55E", "#062b14", "#3ad270", "#1e3150", "#cfe0f5", "#24385a", "#0a1322"),
+    (3, "Grafit + gul", "Neutral grå bas, gul accent drar blicken utan att stressa.", "#17181c", "#202227", "#33363e", "#ececef", "#b5b8c2", "#FFC83D", "#231a00", "#ffd468", "#2a2d34", "#dedfe4", "#30333b", "#101114"),
+    (4, "Skogsgrön + guld", "Klassisk casinokänsla men dämpad. Guld känns exklusivt.", "#0e1f19", "#142a22", "#234035", "#eaf3ee", "#a9c3b7", "#E8B54A", "#251a02", "#f0c466", "#1b3a2e", "#d3e8dd", "#1f4133", "#09150f"),
+    (5, "Ljus + marin + orange", "Ljust och seriöst. Sticker ut bland mörka casinosajter.", "#F7F8FA", "#ffffff", "#dfe3ea", "#12263F", "#4a5a70", "#FF8A00", "#1a1100", "#e67c00", "#eaf6ef", "#13693d", "#12263F", "#12263F"),
+    (6, "Ljus + skogsgrön + korall", "Varm och vänlig. Korall är energisk men mjukare än rött.", "#FBFAF7", "#ffffff", "#e6e2da", "#1d3b2f", "#5a6b62", "#FF6B57", "#2a0b05", "#ff8270", "#edf5ef", "#235c41", "#1d3b2f", "#1d3b2f"),
+    (7, "Djuplila + turkos", "Modern spelkänsla. Turkos mot lila ger hög kontrast.", "#17132b", "#201b3a", "#342c58", "#ece9fb", "#b3abd6", "#2EE6D6", "#04302c", "#5cf0e3", "#2a2450", "#d9d3fb", "#2f2858", "#100d1f"),
+    (8, "Navy + hallon", "Hallonrött väcker uppmärksamhet. Används bara på knappar.", "#111a2c", "#18233a", "#2a3754", "#e8edf7", "#aeb9cf", "#FF4D6D", "#2a0410", "#ff6b86", "#212e4b", "#d3ddf2", "#26345a", "#0b1220"),
+    (9, "Skiffer + lime", "Fräsch och tydlig. Lime syns extremt bra på grå-blått.", "#1c2530", "#243040", "#364457", "#eef2f6", "#b3c0cf", "#A3E635", "#172502", "#b6ef55", "#2c3a4d", "#dbe4ee", "#33445a", "#141b23"),
+    (10, "Ljusblå + grön knapp", "Blått bygger förtroende, grön knapp säger 'kör'. Bankkänsla.", "#F1F6FF", "#ffffff", "#d9e3f3", "#0f2a4a", "#4b5f7d", "#16A34A", "#ffffff", "#128a3e", "#e6effc", "#1d4f91", "#0f2a4a", "#0f2a4a"),
+]
+
+
+def palette_css(p):
+    nr, name, why, bg, card, line, ink, mut, acc, acc_ink, acc_h, chip_bg, chip_ink, logo_bg, foot = p
+    light = bg.upper().startswith("#F")
+    fbg = card if light else chip_bg
+    return CSS_G + f"""
+:root{{--ink:{ink};--mut:{mut};--line:{line};--bg:{bg};--card:{card};--acc:{acc};--acc2:{acc_h};--hi:{acc};--soft:{chip_bg}}}
+body{{background:{bg};color:{ink}}}a{{color:{ink}}}.logo,.logo span{{color:{ink}}}.hdr-r a{{color:{mut}}}
+.demo{{background:#f3e3b5;color:#222}}.ad{{background:{bg};color:{mut};border-color:{line}}}.hero{{background:{bg}}}
+.f{{background:{fbg};color:{ink};border:2px solid {line}}}.f:hover{{border-color:{mut};background:{fbg}}}
+.f[aria-pressed="true"]{{background:{acc};border-color:{acc};color:{acc_ink}}}
+.card,.bk,.sec,.motm{{background:{card};border-color:{line}}}.kv div{{background:{bg}}}.motm .lbl{{color:{mut}}}
+.bar h1{{color:{mut}}}.bar h1 b{{color:{ink}}}.bar select{{background:{card};color:{ink};border-color:{line}}}
+.logo-m{{background:{logo_bg}!important;color:#fff}}.pm{{background:{chip_bg};color:{chip_ink}}}.newtag{{background:{logo_bg};color:#fff}}
+.cta,.motm .cta{{background:{acc};color:{acc_ink}}}.cta:hover{{background:{acc_h}}}
+.rgl,.rgl a{{color:{mut}}}.muted{{color:{mut}}}.showmore{{background:{card};color:{ink};border-color:{mut}}}
+details{{background:{bg}}}.azjump a{{background:{bg};color:{ink}}}.explore h3,.explore a{{color:{ink}}}
+footer{{background:{foot};color:#d5dbe6}}footer a{{color:#fff}}
+.pal{{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;color:#111;border-radius:12px;padding:8px 12px;font:600 13px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.3)}}.pal a{{color:#111;margin:0 4px}}
+"""
+
+
+def build_palette(p):
+    nr, name = p[0], p[1]
+    prev_, next_ = (nr - 2) % 10 + 1, nr % 10 + 1
+    h = build_variant(palette_css(p), f"G{nr}", f"Färg {nr} – {name}")
+    h = h.replace(f"FÖRSLAG G{nr} –", f"FÄRG {nr} av 10: {e(name)} –", 1)
+    nav = (f'<div class="pal"><a href="/forslag/farg/{prev_}/">← {prev_}</a> Färg {nr}/10 '
+           f'<a href="/forslag/farg/{next_}/">{next_} →</a> · <a href="/forslag/farg/">Alla</a></div>')
+    return h.replace("</body>", nav + "</body>", 1)
+
+
+PAL_INDEX_CSS = CSS_COMMON + """body{background:#eef0f4;color:#14213d;font:16px/1.5 system-ui,sans-serif}.w{max-width:1100px;margin:0 auto;padding:24px 20px}
+h1{margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.pc{display:block;background:#fff;border-radius:14px;padding:12px;text-decoration:none;color:inherit;border:1px solid #dde2ea}.pc:hover{border-color:#14213d}
+.prev{border-radius:10px;padding:14px 12px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pf{font:700 12px system-ui;border:2px solid;border-radius:8px;padding:5px 8px}.pf.on{border-color:transparent}
+.pb{flex-basis:100%;text-align:center;font:800 13px system-ui;border-radius:8px;padding:8px;margin-top:4px}
+.pc b{display:block}.pc small{color:#5b6785}footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}"""
+
+
+def build_palette_index():
+    cards = "".join(
+        f'<a class="pc" href="/forslag/farg/{p[0]}/">'
+        f'<div class="prev" style="background:{p[3]};color:{p[6]}"><span class="pf" style="background:{p[4]};border-color:{p[5]}">+ Swish</span>'
+        f'<span class="pf on" style="background:{p[8]};color:{p[9]}">✓ Snabba uttag</span><span class="pb" style="background:{p[8]};color:{p[9]}">Till casinot</span></div>'
+        f'<b>{p[0]}. {e(p[1])}</b><small>{e(p[2])}</small></a>' for p in PALETTES)
+    body = ('<div class="w"><h1>10 färgvarianter av G</h1><p>Samma layout som G, bara färgerna skiljer. Alla följer 60/30/10: '
+            'neutral bakgrund, lugn huvudfärg och en accentfärg som bara används på det man klickar på (knappar och valda filter). '
+            'Klicka på en ruta. Inne på sidan bläddrar du med pilarna nere till höger.</p>'
+            f'<div class="grid">{cards}</div>'
+            '<p style="font-size:14px;color:#5b6785;margin-top:18px">När sajten har trafik kan vi A/B-testa de två bästa mot varandra.</p></div>' + FOOT)
+    return HEAD.format(title="10 färgvarianter | GoToCasino.se", css=PAL_INDEX_CSS, letter="– färger").replace("FÖRSLAG – färger", "FÄRGVARIANTER", 1) + body
+
+
 # ---------------------------------------------------------------- Översikt
 def build_index():
     css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
@@ -667,7 +737,8 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 <div class="cards">
 <a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
 <a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
-<a href="/forslag/g/" style="border-color:#FF8A00"><b>G – mörk (nytt)</b><span>Som F, men bara knappar och valda filter är orange.</span></a>
+<a href="/forslag/farg/" style="grid-column:1/-1;border-color:#14213d"><b>10 färgvarianter av G (nytt)</b><span>Samma layout som G i tio olika färgsättningar.</span></a>
+<a href="/forslag/g/" style="border-color:#FF8A00"><b>G – mörk (vald)</b><span>Som F, men bara knappar och valda filter är orange.</span></a>
 <a href="/forslag/h/" style="border-color:#FF8A00"><b>H – ljus (nytt)</b><span>Som F i ljust: vit/ljusgrå, mörkblå text, orange knappar, gröna bockar.</span></a>
 <a href="/forslag/f/"><b>F – filter först</b><span>Filtren överst och tydligare, listan direkt under, Månadens casino efter listan.</span></a>
 <a href="/forslag/e/"><b>E – mörk, ingen toppmeny</b><span>Filtren först, mörka färger, liten "Månadens casino", ingen meny överst (kategorierna ligger längre ner).</span></a>
@@ -681,6 +752,9 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 if __name__ == "__main__":
     out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
            "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d(), "forslag/e/index.html": build_e(), "forslag/f/index.html": build_f(), "forslag/g/index.html": build_variant(CSS_G, "G", "Förslag G – mörk, orange knappar"), "forslag/h/index.html": build_variant(CSS_H, "H", "Förslag H – ljus, orange knappar")}
+    out["forslag/farg/index.html"] = build_palette_index()
+    for pal in PALETTES:
+        out[f"forslag/farg/{pal[0]}/index.html"] = build_palette(pal)
     for p, s in out.items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
