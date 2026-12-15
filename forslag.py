@@ -143,7 +143,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head><body>
-<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a></div>
+<div class="demo">FÖRSLAG {letter} – bara för granskning, syns inte i Google. Bonusar, uttagstider och betalmetoder är exempeldata som ska kontrolleras mot casinonas villkor. <a href="/forslag/">Alla förslag</a> · <a href="/forslag/a/">A</a> · <a href="/forslag/b/">B</a> · <a href="/forslag/c/">C</a> · <a href="/forslag/d/">D (B + C)</a></div>
 '''
 
 FOOT = '''<footer><div class="fw">
@@ -357,7 +357,7 @@ def card_b(c):
             f'<div>{chips(c)}</div>{cta(c)}{review_link(c)}{RG}</li>')
 
 
-def build_b():
+def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filter) | GoToCasino.se", motm=""):
     flt = [("swish", "Swish"), ("fast", "Snabba uttag"), ("nowager", "Utan omsättningskrav"), ("fs", "Free spins"), ("nokonto", "Utan konto"), ("low", "Låg insättning"), ("new", "Nytt casino")]
     fbtn = "".join(f'<button type="button" class="f" data-f="{k}" aria-pressed="false">{n}</button>' for k, n in flt)
     cards = "".join(card_b(c) for c in CASINOS)
@@ -371,7 +371,7 @@ def build_b():
     grid = "".join(f'<li><a href="{href(u)}">{e(n)}</a>{soon(u)}</li>' for n, u, _, t in CATS)
     body = f'''<div class="ad"><div class="w"><strong>Reklam:</strong> annonslänkar förekommer. Vi kan få ersättning, men det påverkar inte vilka casinon som visas. 18+.</div></div>
 <div class="top"><div class="w"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>{menu_html()}</header></div></div>
-<div class="w"><section class="hero"><h1>Hitta <span>rätt casino</span> på 10 sekunder</h1>
+<div class="w">{motm}<section class="hero"><h1>Hitta <span>rätt casino</span> på 10 sekunder</h1>
 <p>Alla {len(ALL_LICENSED)} casinon med svensk licens. Välj det som är viktigast för dig så visar vi bara de som passar.</p>
 <p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
 <p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
@@ -393,7 +393,7 @@ document.getElementById('cnt').textContent=n;document.getElementById('none').hid
 document.querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');lim=9;upd();}}));
 document.getElementById('sort').addEventListener('change',upd);document.getElementById('more').addEventListener('click',()=>{{lim+=9;upd();}});upd();</script>
 </body></html>'''
-    return HEAD.format(title="Förslag B – Hitta rätt casino (filter) | GoToCasino.se", css=CSS_B, letter="B") + body
+    return HEAD.format(title=title, css=css or CSS_B, letter=letter) + body
 
 
 # ---------------------------------------------------------------- Förslag C
@@ -476,6 +476,60 @@ document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=
     return HEAD.format(title="Förslag C – Jämförelsetabell | GoToCasino.se", css=CSS_C, letter="C") + body
 
 
+# ---------------------------------------------------------------- Förslag D (B + Månadens casino från C, mjukare färger)
+CSS_D = CSS_COMMON + """
+:root{--ink:#2f3542;--mut:#6b7280;--line:#e8e2d8;--bg:#faf7f2;--card:#fffdf9;--acc:#3f8f75;--acc2:#357a64;--hi:#d98c5f;--soft:#eef5f1}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#2f6f8f}.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.demo{background:#f3e3b5}
+.top{background:var(--card);border-bottom:1px solid var(--line)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.logo{font:800 22px system-ui;text-decoration:none;color:var(--ink)}.logo span{color:var(--acc)}
+.dd ul{background:var(--card);border:1px solid var(--line)}.dd ul a:hover,.dd button:hover{background:var(--soft)}
+.ad{font-size:12px;color:var(--mut);padding:6px 0;border-bottom:1px solid var(--line);background:#f6f1e7}
+.herowrap{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;padding:34px 0 10px}
+.hero{padding:0}.hero h1{font:800 clamp(30px,4.6vw,46px)/1.1 system-ui;letter-spacing:-.02em;margin:0 0 10px}.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);max-width:56ch;margin:0}.by{font-size:13px;color:var(--mut);margin-top:8px}
+.q{font-weight:800;margin:22px 0 10px}.filters{display:flex;flex-wrap:wrap;gap:8px}
+.f{font:600 15px system-ui;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;cursor:pointer}.f[aria-pressed="true"]{border-color:var(--acc);background:var(--soft);color:var(--acc2)}
+.f::before{content:"+ ";opacity:.5}.f[aria-pressed="true"]::before{content:"✓ ";opacity:1}
+.motm{background:linear-gradient(150deg,#f1ebfa,#fbf8f2);border:1px solid #ddd3ee;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(80,60,120,.08)}
+.motm .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a5fb0;font-weight:800}.motm .h{display:flex;gap:12px;align-items:center}.motm h2{margin:0;font-size:24px}
+.motm .small{font-size:13px;color:var(--mut)}.motm .cta{padding:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 10px;font-size:14px;color:var(--mut)}.bar b{color:var(--ink);font-size:18px}
+.bar select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card[hidden]{display:none}.card .h{display:flex;gap:12px;align-items:center}.card .nm{font:800 18px system-ui;margin:0}.card .pos{font-size:12px;color:var(--mut)}
+.bonus{font-weight:700;margin:0;min-height:2.6em}.muted{color:var(--mut);font-weight:400;font-style:italic;font-size:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}.kv div{background:var(--bg);border-radius:10px;padding:6px 10px}.kv small{display:block;color:var(--mut)}
+.pm{background:var(--soft);color:#3c6b5b}
+.logo-m{filter:saturate(.7)}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:auto}.cta:hover{background:var(--acc2)}
+.rev{font-size:13px;text-align:center}.newtag{font-size:11px;font-weight:800;background:var(--hi);color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px}
+.showmore{display:block;margin:16px auto 0;font:700 15px system-ui;border:1.5px solid var(--ink);color:var(--ink);background:var(--card);border-radius:12px;padding:10px 22px;cursor:pointer}
+.none{text-align:center;color:var(--mut);padding:30px}
+h2{font:800 27px/1.2 system-ui;letter-spacing:-.01em;margin:50px 0 14px}
+.best{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.bk h3{margin:0 0 8px;font-size:17px}
+.bk ol{margin:0 0 8px;padding-left:20px}.bk li{margin:4px 0}.bk li small{color:var(--mut)}.bk>a{font-weight:700;font-size:14px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 24px 20px;margin-top:20px}
+details{background:var(--bg)}.azjump a{background:var(--bg);color:var(--ink)}
+footer{background:#2f3542;color:#d6d9e0;margin-top:50px}footer a{color:#b9dccd}
+@media (max-width:900px){.herowrap{grid-template-columns:1fr}.cards,.best{grid-template-columns:1fr 1fr}}@media (max-width:600px){.cards,.best{grid-template-columns:1fr}}
+"""
+
+
+def build_d():
+    m = CASINOS[8]
+    motm = (f'<aside class="motm"><span class="lbl">Månadens casino · {MONTH}</span><div class="h">{mono(m)}<h2>{e(m["name"])}</h2></div>'
+            f'{bonus_html(m)}<div>{chips(m)}</div><div class="small">Uttag: {e(m["uttag"])} · Min. insättning {m["mindep"]} kr</div>'
+            f'{cta(m)}<p class="rgl">Reklamlänk · 18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · Regler och villkor gäller</p></aside>')
+    h = build_b(css=CSS_D, letter="D", title="Förslag D – Hitta rätt casino + Månadens casino | GoToCasino.se", motm="")
+    # Lägg hero och Månadens casino bredvid varandra
+    start = h.index('<section class="hero">')
+    end = h.index('</section>', start) + len('</section>')
+    return h[:start] + '<div class="herowrap">' + h[start:end] + motm + '</div>' + h[end:]
+
+
 # ---------------------------------------------------------------- Översikt
 def build_index():
     css = CSS_COMMON + '''body{background:#f6f8fc;color:#14213d;font:16px/1.6 system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 20px}
@@ -488,6 +542,7 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 <div class="cards">
 <a href="/forslag/a/"><b>A – Topplista med flikar</b><span>Nuvarande gröna stil. Flikar överst, kort per casino, stor knapp. Fast knapp i mobilen. Likt Casinofeber/Bonushajen, beprövat.</span></a>
 <a href="/forslag/b/"><b>B – Hitta rätt casino</b><span>Ljus och ren stil. Besökaren klickar i det som är viktigt (Swish, snabba uttag …) och ser bara de som passar. Topp 3 per kategori.</span></a>
+<a href="/forslag/d/" style="grid-column:1/-1;border-color:#3f8f75"><b>D – B + Månadens casino (nytt 15 dec)</b><span>Filtren från B, "Månadens casino" från C och mjukare, varmare färger.</span></a>
 <a href="/forslag/c/"><b>C – Jämförelsetabell</b><span>Mörk, datatung. Sorterbar tabell med sökning, "Månadens casino" och sökvolym per casino. Visar flest casinon på minst yta.</span></a></div>
 <h2>Föreslagna sidor (en per sökord)</h2><table><tr><th>Sida</th><th>Adress</th><th>Sökningar/mån</th><th>Status</th></tr>{rows}</table>
 <p style="font-size:14px;color:#5b6785">Bonusar, uttagstider och betalmetoder i förslagen är exempeldata från andra jämförelsesajter och ska kontrolleras mot varje casinos villkor innan något går live. Knapparna "Till casinot" pekar på platshållare tills affiliatelänkarna är godkända.</p></div>{FOOT}'''
@@ -496,7 +551,7 @@ footer{background:#14213d;color:#c9d3ea}footer a{color:#9cc2ff}@media(max-width:
 
 if __name__ == "__main__":
     out = {"forslag/index.html": build_index(), "forslag/a/index.html": build_a(),
-           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c()}
+           "forslag/b/index.html": build_b(), "forslag/c/index.html": build_c(), "forslag/d/index.html": build_d()}
     for p, s in out.items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
