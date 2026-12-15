@@ -10,6 +10,7 @@ REVIEWS = {n.lower(): p for n, p in [
     ("1x2", "/recensioner/1x2/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("Otto Casino", "/recensioner/otto-casino/"),
     ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Svajpa", "/recensioner/svajpa/"),
     ("Paf", "/recensioner/paf/"), ("Hajper", "/recensioner/hajper/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Snabbare", "/recensioner/snabbare/"),
+    ("Unibet", "/recensioner/unibet/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Expekt", "/recensioner/expekt/"), ("ComeOn", "/recensioner/comeon/"), ("Cherry Casino", "/recensioner/cherry-casino/"),
 ]}
 
 CSS = ('<style>.azjump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.azjump a{padding:4px 9px;border-radius:8px;'

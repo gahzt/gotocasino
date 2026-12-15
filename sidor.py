@@ -1,8 +1,9 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import re
-import common, reviews, free_spins, uttag, omsattning, alla_casinon
+import common, reviews, reviews2, free_spins, uttag, omsattning, alla_casinon
 
 PAGES = {
+    **reviews2.builders(),
     "/free-spins/": free_spins.build,
     "/casino-med-snabba-uttag/": uttag.build,
     "/casino-utan-omsattningskrav/": omsattning.build,
