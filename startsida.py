@@ -71,15 +71,45 @@ for c in f.CASINOS:
         c.update(v)
 
 
+# Antal spel: bara uppgifter som casinot själv anger på sin sajt (kontrollerat 15 dec 2026)
+GAMES = {
+    "Otto Casino": "Över 2 500 spel", "Speedy Casino": "Drygt 7 000 slots", "Mr Vegas": "Över 4 500 spel",
+    "Expekt": "Över 2 000 casinospel", "Casinostugan": "Närmare 5 000 slots och bordsspel", "Jalla Casino": "Över 3 000 spel",
+}
+
+# Trend: placering förra månaden jämfört med nu. rank_history.json sparar varje månads placeringar.
+import os
+HIST_FILE = "rank_history.json"
+hist = json.load(open(HIST_FILE, encoding="utf-8")) if os.path.exists(HIST_FILE) else {}
+hist[MONTH] = {c["name"]: c["pop"] for c in f.CASINOS if c["vol"]}
+json.dump(hist, open(HIST_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+_months = list(hist)
+PREV = hist[_months[_months.index(MONTH) - 1]] if _months.index(MONTH) > 0 else {}
+
+
+def trend(c):
+    if not PREV or not c["vol"]:
+        return ""
+    old = PREV.get(c["name"])
+    if old is None:
+        return ' <span class="tr" title="Ny på listan">Ny</span>'
+    d = old - c["pop"]
+    if d > 0:
+        return f' <span class="tr up" title="Upp {d} placeringar sedan förra månaden">↑ {d}</span>'
+    if d < 0:
+        return f' <span class="tr dn" title="Ned {-d} placeringar sedan förra månaden">↓ {-d}</span>'
+    return ' <span class="tr" title="Samma placering som förra månaden">→</span>'
+
+
 def live_card(c):
     attrs = " ".join(f'data-{k}="{1 if v else 0}"' for k, v in [
         ("swish", c["swish"]), ("fast", c["uttag_min"] <= 15), ("nowager", c["nowager"]), ("fs", c["fs"]),
         ("new", c["new"]), ("nokonto", c["nokonto"]), ("low", False), ("big", bool(c["bonus_kr"]))])
-    rank = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>'
+    rank = (f'<span title="Baserat på hur många som googlar casinots namn i Sverige (Semrush, {MONTH})">#{c["pop"]} mest googlade i Sverige*</span>' + trend(c)
             if c["vol"] else "Nytt casino 2026")
-    lic = LIC.get(c["name"])
-    lic_txt = f"Svensk licens t.o.m. {lic[1]}" if lic else "Svensk licens (Spelinspektionen)"
-    bullets = [rank, lic_txt]
+    bullets = [rank]
+    if c["name"] in GAMES:
+        bullets.append(e(GAMES[c["name"]]))
     if c["pays"]:
         bullets.append(e(c["pays"]))
     if c["nokonto"]:
@@ -146,6 +176,7 @@ h = h.replace("<strong>Reklam:</strong> annonslänkar förekommer. Vi kan få er
               "<strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. Det påverkar inte rangordningen. 18+.", 1)
 h = h.replace("</style>", ".bar h1 .hc{font-weight:600}.lr .of .tm{display:block;font:400 12px/1.4 system-ui;color:var(--mut);margin-top:6px}</style>", 1)
 
+h = h.replace("</style>", ".tr{font-weight:700;margin-left:6px;opacity:.85}.tr.up{color:#4ade80}.tr.dn{color:#f87171}</style>", 1)
 # Alla casinon visas direkt (ingen "Visa fler"-knapp)
 h = h.replace('<button class="showmore" id="more" type="button">Visa fler casinon</button>', '')
 h = h.replace("let lim=9;", "let lim=1e9;").replace("lim=9;upd();", "upd();")
