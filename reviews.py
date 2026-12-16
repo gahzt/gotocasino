@@ -152,7 +152,7 @@ def speedy():
 
 # --- Recensioner 15 dec 2026 (uppgifter från casinonas egna sidor och hjälpcenter) ---
 
-def _review(slug, name, title_tail, desc, body, faq):
+def _review(slug, name, title_tail, desc, body, faq, date="15 december 2026"):
     path = f"/recensioner/{slug}/"
     return page(
         path,
@@ -160,7 +160,7 @@ def _review(slug, name, title_tail, desc, body, faq):
         desc,
         f"{name} recension 2026",
         f"{name} recension",
-        "Uppdaterad 15 december 2026 · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
+        f"Uppdaterad {date} · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
         body, faq,
         crumbs=[("Start", "/"), ("Recensioner", "/#utforska"), (name, path)])
 
