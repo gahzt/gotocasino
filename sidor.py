@@ -68,3 +68,7 @@ for p in STATIC:
 common.write(".", "/recensioner/", recensioner.build([p for p in PAGES if p.startswith("/recensioner/")]))
 
 print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")
+
+# Sist: Open Graph, X-kort, Article-schema och titellängd på alla sidor i sitemap.xml.
+import seo
+seo.run()
