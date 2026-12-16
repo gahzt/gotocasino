@@ -55,7 +55,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>
-<div class="ad"><div class="wrap"><strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. <a href="/#metod">Så rankar vi</a></div></div>
+<div class="ad"><div class="wrap"><strong>Reklam:</strong> <span class="adl">Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem.</span><span class="ads" style="display:none">Annonslänkar · 18+ ·</span> <a href="/#metod">Så rankar vi</a></div></div>
 <div class="wrap"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>
 {NAV}</header>
 <main class="text">
