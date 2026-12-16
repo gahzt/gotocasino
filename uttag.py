@@ -1,8 +1,12 @@
 from common import page
+import listor
 
 BODY = '''
 <p>Ett snabbt uttag avgörs sällan av casinot ensamt. Betalmetoden, om ditt konto är verifierat och om du har en aktiv bonus väger ofta tyngre. Här går vi igenom vad som faktiskt styr uttagstiden på svenska licensierade casinon, vad de nya reglerna från 2026 betyder för dina betalningar och hur du ser till att pengarna kommer fram så snabbt som möjligt.</p>
 
+<h2>Casinon med snabba uttag</h2>
+<p>Här är casinona med svensk licens där vi har hittat en uttagstid i casinots egna villkor, snabbast först. Alla har licens från Spelinspektionen.</p>
+''' + listor.uttag() + '''
 <h2>Snabbast uttag: välj rätt betalmetod</h2>
 <ul class="plain">
 <li><strong>Trustly och andra bankbetalningar.</strong> Pengarna går direkt till ditt bankkonto. När casinot har godkänt uttaget kommer det ofta fram inom några minuter, även på kvällar och helger.</li>
@@ -24,15 +28,6 @@ BODY = '''
 <p><strong>Manuell granskning.</strong> Vissa casinon godkänner uttag automatiskt dygnet runt, andra granskar dem manuellt under kontorstid. Det är ofta den största skillnaden mellan olika casinon.</p>
 <p><strong>Avgifter och lägsta belopp.</strong> Vissa casinon förbehåller sig rätten att dra transaktionsavgifter eller har ett lägsta uttagsbelopp. Det står i villkoren, inte alltid i kassan.</p>
 
-<h2>Uttag hos casinon vi har granskat</h2>
-<div class="tablewrap"><table class="facts">
-<thead><tr><th scope="col">Casino</th><th scope="col">Uttagsmetoder</th><th scope="col">Uttagstid enligt casinot</th><th scope="col">Inloggning</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="/recensioner/otto-casino/">Otto Casino</a></th><td>Swish, Trustly</td><td>Några minuter</td><td>BankID, utan registrering</td></tr>
-<tr><th scope="row"><a href="/recensioner/speedy-casino/">Speedy Casino</a></th><td>Till registrerad metod, t.ex. Swish eller Trustly</td><td>Ingen exakt tid anges</td><td>Mobilt BankID</td></tr>
-</tbody></table></div>
-<p class="note">Uppgifterna är hämtade från casinonas egna webbplatser och villkor 6 december 2026. Uttagstiden räknas från att casinot har godkänt uttaget, och första uttaget kan ta längre tid. Fler casinon läggs till efter hand.</p>
-
 <h2>Checklista för snabbast möjliga uttag</h2>
 <ol>
 <li>Välj ett casino med svensk licens. Kontrollera licensen i <a href="https://www.spelinspektionen.se/licensregister/">Spelinspektionens licensregister</a>.</li>
@@ -41,9 +36,6 @@ BODY = '''
 <li>Tacka nej till bonusar med omsättningskrav om du vill kunna ta ut när som helst.</li>
 <li>Läs casinots villkor om uttagsgränser, avgifter och handläggningstid innan du sätter in.</li>
 </ol>
-
-<h2>Casinon med svensk licens att jämföra</h2>
-<p>Alla casinon på vår <a href="/#topplista">topplista över de populäraste casinona i Sverige</a> har svensk licens, kontrollerad mot Spelinspektionens register. Vi lägger till uppgifter om uttagsmetoder och handläggningstid för varje casino när vi har hämtat dem från casinonas egna villkor.</p>
 
 <h2>Undvik casinon utan svensk licens</h2>
 <p>Sajter utan svensk licens marknadsför sig ofta med extra snabba uttag. Men utan svensk licens omfattas du inte av Spelpaus, svensk konsumentlagstiftning eller Spelinspektionens tillsyn, och vinsterna kan vara skattepliktiga. Det är också hos dem som indragna eller frysta uttag är vanligast.</p>
@@ -70,9 +62,9 @@ FAQ = [
 def build():
     return page(
         "/casino-med-snabba-uttag/",
-        "Casino med snabba uttag 2026 – så får du ut pengarna snabbt | GoToCasino.se",
-        "Så fungerar snabba uttag på casinon med svensk licens: vilka betalmetoder som går snabbast, vad som bromsar ett uttag, nya kortregler 2026 och uttag hos Otto och Speedy.",
-        "Casino med snabba uttag 2026",
+        "Casino med snabba uttag 2027 – så får du ut pengarna snabbt | GoToCasino.se",
+        "Så fungerar snabba uttag på casinon med svensk licens: vilka betalmetoder som går snabbast, vad som bromsar ett uttag, nya kortregler och uttagstider hos casinon med svensk licens.",
+        "Casino med snabba uttag 2027",
         "Casino med snabba uttag",
-        "Uppdaterad 6 december 2026 · Gäller casinon med svensk licens",
+        "Uppdaterad 16 december 2026 · Gäller casinon med svensk licens",
         BODY, FAQ)

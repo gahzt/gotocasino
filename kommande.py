@@ -66,9 +66,9 @@ FAQ = [
 def build():
     return page(
         "/kommande-casinon/",
-        "Kommande casinon 2026–2027 – nya licenser som snart öppnar | GoToCasino.se",
+        "Kommande casinon 2027 – nya licenser som snart öppnar | GoToCasino.se",
         "Kommande casinon med svensk licens: Casinolinjen, CasinoFruit, One Casino och Los Vegas har fått licens men inte öppnat. Vi bevakar registret.",
-        "Kommande casinon 2026–2027",
+        "Kommande casinon 2027",
         "Kommande casinon",
         "Uppdaterad 16 december 2026 · Kontrollerat mot Spelinspektionens licensregister",
         BODY, FAQ,

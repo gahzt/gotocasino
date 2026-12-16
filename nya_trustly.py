@@ -70,10 +70,10 @@ NYA_FAQ = [
 def build_nya():
     return page(
         "/nya-casinon/",
-        "Nya casinon 2026 – med svensk licens och granskade villkor | GoToCasino.se",
-        "Nya casinon 2026 med svensk licens: Lodur, Mega Riches, Jubla, BetMGM, Golden Bull och fler. Vi har läst villkoren och kontrollerat licensen.",
-        "Nya casinon 2026",
-        "Nya casinon 2026",
+        "Nya casinon 2027 – med svensk licens och granskade villkor | GoToCasino.se",
+        "Nya casinon 2027 med svensk licens: Lodur, Mega Riches, Jubla, BetMGM, Golden Bull och fler. Vi har läst villkoren och kontrollerat licensen.",
+        "Nya casinon 2027",
+        "Nya casinon 2027",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
         NYA_BODY, NYA_FAQ,
         crumbs=[("Start", "/"), ("Nya casinon", "/nya-casinon/")])
@@ -156,9 +156,9 @@ TRUSTLY_FAQ = [
 def build_trustly():
     return page(
         "/casino-med-trustly/",
-        "Casino med Trustly 2026 – insättning och uttag via banken | GoToCasino.se",
+        "Casino med Trustly 2027 – insättning och uttag via banken | GoToCasino.se",
         "Casino med Trustly: casinon med svensk licens som tar Trustly, hur insättning och uttag fungerar och skillnaden mot Swish. Kontrollerat december 2026.",
-        "Casino med Trustly 2026",
+        "Casino med Trustly 2027",
         "Casino med Trustly",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
         TRUSTLY_BODY, TRUSTLY_FAQ,
