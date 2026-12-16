@@ -75,7 +75,7 @@ R["lucky-casino"] = ("Lucky Casino", "utan bonus, uttag och licens",
   ("När har Lucky Casinos kundtjänst öppet?", "Kundtjänsten är öppen dygnet runt via chatt och e-post.")])
 
 R["expekt"] = ("Expekt", "bonus, uttag och licens",
- "Expekt recension: svensk licens till 2028, 100 % upp till 3 000 kr + 100 free spins efter 20x omsättning av insättningen, uttag inom minuter med Swish och Trustly.",
+ "Expekt recension: licens till 2028, 100 % upp till 3 000 kr + 100 free spins (20x omsättning av insättningen), uttag inom minuter med Swish och Trustly.",
  body("Expekt har både casino och betting och ingår i LeoVegas-koncernen. Välkomstbonusen fungerar annorlunda än hos de flesta: du omsätter först din insättning och får sedan bonusen.",
   [("Licenshavare", "LeoEx Ltd (C103737, Malta)"), ("Svensk licens", "Ja, nr 23Si807, giltig t.o.m. 4 december 2028"),
    ("Välkomsterbjudande", "100 % upp till 3 000 kr + 100 free spins, efter 20x omsättning av insättningen"),

@@ -170,8 +170,8 @@ ITEMLIST = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Mes
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": [{"@type": "ListItem", "position": c["pop"], "name": c["name"]} for c in f.CASINOS if c["vol"]][:23]}
 title = f"Svenska casinon {MONTH} – jämför alla med licens | GoToCasino.se"
-desc = (f"Jämför svenska casinon med licens från Spelinspektionen. Filtrera på Swish, snabba uttag, free spins och nya casinon. "
-        f"Rangordnat efter hur många som googlar casinot i Sverige. Uppdaterad {UPDATED}.")
+desc = (f"Jämför svenska casinon med licens. Filtrera på Swish, snabba uttag och free spins. "
+        f"Rangordnat efter hur många som googlar dem. Uppdaterad {UPDATED}.")
 head_extra = (f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="https://gotocasino.se/">\n'
               f'<meta property="og:title" content="Svenska casinon {MONTH}"><meta property="og:description" content="{e(desc)}">'
               f'<meta property="og:url" content="https://gotocasino.se/"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">\n'

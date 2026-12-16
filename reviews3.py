@@ -73,7 +73,7 @@ R["spelklubben"] = ("Spelklubben", "bonus, licens och villkor",
   ("Hur fungerar Spelklubbens välkomstbonus?", "Du omsätter din första insättning 15 gånger inom 60 dagar och får sedan 100 procent av insättningen i bonus, högst 5 000 kr. Minsta insättning 100 kr och du måste vara 25 år. Kontrollera aktuella villkor hos Spelklubben.")])
 
 R["kungaslottet"] = ("Kungaslottet", "bonus, licens och villkor",
- "Kungaslottet recension: svensk licens till 2028, 150 free spins (35x på vinster) och en bonus på 20 000 kr som betalas ut 25 kr i taget. Vi räknar på vad den är värd.",
+ "Kungaslottet recension: licens till 2028, 150 free spins (35x på vinster) och en bonus på 20 000 kr som betalas ut 25 kr i taget. Vi räknar på värdet.",
  body("Kungaslottet hör till samma grupp som Videoslots och Mr Vegas och har casino, live casino och betting. Välkomstbonusen marknadsförs som 20 000 kr, men den fungerar helt annorlunda än en vanlig insättningsbonus.",
   [("Licenshavare", "Kungaslottet Limited (C104392, Malta)"), ("Svensk licens", "Ja, nr 23Si1998, giltig 5 december 2023 – 4 december 2028"),
    ("Free spins", "150 på Deeper Money Bass, vinsterna omsätts 35 gånger inom 60 dagar"),
@@ -105,7 +105,7 @@ R["mega-riches"] = ("Mega Riches", "bonus, licens och villkor",
   ("Hur fungerar Mega Riches välkomstbonus?", "Du får 150 free spins fördelade över fem veckor och en insättningsbonus på upp till 25 000 kr som betalas ut 25 kr i taget, med 125x omsättningskrav per steg. Kontrollera aktuella villkor hos Mega Riches.")])
 
 R["betmgm"] = ("BetMGM", "bonus, licens och villkor",
- "BetMGM recension: svensk licens sedan oktober 2024, 100 % upp till 4 000 kr + 200 free spins på Pirots 5 efter 20x omsättning av insättningen. Swish och Trustly.",
+ "BetMGM recension: svensk licens sedan oktober 2024, 100 % upp till 4 000 kr + 200 free spins på Pirots 5 efter 20x omsättning av insättningen.",
  body("BetMGM är det amerikanska spelvarumärket MGM:s casino i Sverige och drivs av MGMNordic Ltd, en del av LeoVegas-koncernen. Det finns casino, live casino och sport, och välkomstbonusen fungerar som hos GoGo och Expekt.",
   [("Licenshavare", "MGMNordic Ltd (Malta)"), ("Svensk licens", "Ja, nr 24Si1633, giltig 16 oktober 2024 – 15 oktober 2029"),
    ("Välkomsterbjudande casino", "100 % upp till 4 000 kr + 200 free spins på Pirots 5, efter 20x omsättning av insättningen"),
