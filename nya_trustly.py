@@ -108,7 +108,7 @@ def rika_kort(rows):
             f'<li class="nk" id="{rev.strip("/").split("/")[-1]}">' +
             (f'<span class="nk-et">★ {e(NYA_ETIKETT[name])}</span>' if name in NYA_ETIKETT else '') +
             f'<div class="nk-top"><div class="nk-lg" aria-hidden="true">{e(ini)}</div>'
-            f'<div class="nk-inf"><h3>{e(name)} <span class="nytt">{e(NYA_AR.get(name, "Nytt"))}</span></h3><p class="nk-lic">{e(lic)} · Svensk licens</p>'
+            f'<div class="nk-inf"><h3>{e(name)} <span class="nytt">{e(NYA_AR.get(name, "Nytt"))}</span></h3><p class="nk-lic">{e(lic)}<span class="nk-sv"> · Svensk licens</span></p>'
             f'<ul class="nk-ck">{pts}</ul></div>'
             f'<div class="nk-of"><p class="nk-bon">{e(offer)}</p><p class="nk-tm">{e(terms)}</p>'
             f'<a class="nk-cta" href="{e(url)}" rel="nofollow noopener" target="_blank">Till {e(name)} <b>→</b></a>'
@@ -159,6 +159,7 @@ main.text{padding-top:4px}main.text .meta{margin:4px 0}main.text h1{font-size:26
 .nk-inf h3{font-size:18px}.nk-lic{font-size:12px;margin:2px 0 4px}.nk-ck{font-size:13px;line-height:1.5}.nk-ck li:nth-child(n+3){display:none}
 .nk-bon{font-size:17px}.nk-tm{font-size:11px;margin:3px 0 8px}.nk-cta{padding:10px 14px;font-size:16px}.nk-rev{font-size:13px;margin-top:5px}
 .nk-rg{margin-top:8px;padding-top:6px;font-size:11px}
+.nyhero{background:none;border:0;padding:0;margin:8px 0 6px}.nyhero p{display:none}.nyfakta{margin:0;padding:0}.nyfakta .nf-lic{display:none}.nk-sv{display:none}
 }
 </style>"""
 
@@ -168,7 +169,7 @@ NEW_NAMES = {n for n, *_ in NYA}
 NYA_BODY = f'''
 {NK_CSS}
 <div class="nyhero"><p>Här är de nyare casinona med svensk licens som vi har granskat. Vi har läst varje casinos egen sajt och bonusvillkor, och kontrollerat licensen hos Spelinspektionen.</p>
-<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li>✓ Alla med svensk licens</li><li>✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
+<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li class="nf-lic">✓ Alla med svensk licens</li><li class="nf-lic">✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
 
 {rika_kort(NYA)}
 <p class="note">Sorterade efter hur ny licensen är. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
