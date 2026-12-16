@@ -72,3 +72,7 @@ print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")
 # Sist: Open Graph, X-kort, Article-schema och titellängd på alla sidor i sitemap.xml.
 import seo
 seo.run()
+
+# Allra sist: casinolänkar via /go/ för klickmätning.
+import golinks
+golinks.run()

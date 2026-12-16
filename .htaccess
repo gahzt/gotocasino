@@ -3,8 +3,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.gotocasino\.se$ [NC]
 RewriteRule ^(.*)$ https://gotocasino.se/$1 [R=301,L]
 
+# Klickmätning: /go/<casino>/ -> go.php (loggar och skickar vidare)
+RewriteRule ^go/([a-z0-9-]+)/?$ go.php?c=$1 [QSA,L]
+
 # Byggfiler ska inte gå att läsa på sajten
-<FilesMatch "^(template\.html|README\.md)$|\.(py|json)$">
+<FilesMatch "^(template\.html|README\.md|go-links\.php)$|\.(py|json)$">
   Require all denied
 </FilesMatch>
 ErrorDocument 404 /index.html
