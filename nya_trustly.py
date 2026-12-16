@@ -43,6 +43,8 @@ NYA_BODY = f'''
 {cards(NYA)}
 <p class="note">Kontrollerat mot casinonas egna sidor och Spelinspektionens licensregister 16 december 2026. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
 
+<p>Vill du veta vilka casinon som har fått licens men inte öppnat än? Se <a href="/kommande-casinon/">kommande casinon</a>.</p>
+
 <h2>Vad ska man tänka på med ett nytt casino?</h2>
 <ul class="plain">
 <li><strong>Kontrollera licensen.</strong> Ett nytt casino ska ha svensk licens och visa licensnummer och bolag längst ner på sidan. Du kan själv söka på webbadressen i Spelinspektionens licensregister.</li>
