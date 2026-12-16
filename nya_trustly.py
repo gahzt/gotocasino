@@ -159,6 +159,17 @@ NYA_BODY = f'''
 {rika_kort(NYA)}
 <p class="note">Sorterade efter hur ny licensen är. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
 
+<h2 id="snabbguide">Nya casinon efter vad du letar efter</h2>
+<p>Snabb sortering av de nya casinona ovan. Uppgifterna kommer från casinonas egna sajter och villkor, kontrollerade i december 2026.</p>
+<h3 id="swish">Nya casinon med Swish</h3>
+<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a>. Snurr, Körba och Svajpa betalar dessutom ut direkt med Swish. Fler casinon med Swish finns i guiden <a href="/casino-med-swish/">casino med Swish</a>.</p>
+<h3 id="utan-bonus">Nya casinon utan bonus och omsättningskrav</h3>
+<p><a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a> har ingen välkomstbonus. Det du sätter in kan du ta ut när du vill. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<h3 id="bankid">Nya casinon med BankID</h3>
+<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a> och <a href="/recensioner/snurr-casino/">Snurr Casino</a> visar inloggning med BankID på sin sajt.</p>
+<h3 id="med-bonus">Nya casinon med välkomstbonus</h3>
+<p><a href="/recensioner/reviant/">Reviant</a> (300 % upp till 750 kr + 25 free spins, 20x, bara över 25 år), <a href="/recensioner/lodur/">Lodur</a> (100 % upp till 2 500 kr, 20x på bonus plus insättning) och <a href="/recensioner/mega-riches/">Mega Riches</a> (150 free spins över fem veckor). Räkna alltid ut vad omsättningskravet kostar innan du tackar ja.</p>
+
 <h2>Öppnade 2023–2024</h2>
 <p>De här casinona är inte helt nya längre, men få jämförelsesajter har granskat dem.</p>
 {cards(ALDRE)}
@@ -182,6 +193,10 @@ NYA_FAQ = [
      "Bland de casinon vi har granskat är Reviant nyast, med licens från 2 april 2026. Lodur, Mega Riches, Jubla och Snurr Casino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
     ("Är nya casinon säkra?",
      "Ett nytt casino med svensk licens följer samma regler som de stora: Spelpaus, insättningsgränser och skattefria vinster. Kontrollera alltid licensen i Spelinspektionens register innan du spelar."),
+    ("Vilka nya casinon har Swish?",
+     "Reviant, Lodur, Jubla, Snurr Casino, Körba och Svajpa har Swish enligt sina egna sajter. Snurr, Körba och Svajpa betalar också ut direkt med Swish."),
+    ("Finns det nya casinon utan bonus?",
+     "Ja. Jubla, Snurr Casino, Körba och Svajpa har ingen välkomstbonus och därmed inga omsättningskrav."),
     ("Har nya casinon bättre bonusar?",
      "Inte alltid. Stora belopp kan ha höga krav. Kungaslottets bonus på 20 000 kr kräver till exempel 2,5 miljoner kr i insatser. Jubla och One Rush har ingen bonus alls."),
 ]
