@@ -86,9 +86,9 @@ FAQ = [
 def build():
     return page(
         "/casino-utan-omsattningskrav/",
-        "Casino utan omsättningskrav 2026 – spela utan bonusvillkor | GoToCasino.se",
+        "Casino utan omsättningskrav 2027 – spela utan bonusvillkor | GoToCasino.se",
         "Casino utan omsättningskrav: casinon med svensk licens utan bonusvillkor, vad omsättningskrav kostar dig och tre sätt att spela och ta ut pengar fritt.",
-        "Casino utan omsättningskrav 2026",
+        "Casino utan omsättningskrav 2027",
         "Casino utan omsättningskrav",
         "Uppdaterad 15 december 2026 · Bara casinon med svensk licens",
         BODY, FAQ,

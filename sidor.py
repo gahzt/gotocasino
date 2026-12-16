@@ -1,6 +1,6 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import re
-import recensioner, common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon
+import listor, recensioner, common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon
 
 PAGES = {
     **reviews2.builders(),
@@ -28,6 +28,23 @@ PAGES = {
 STATIC = ["casino-med-swish/index.html", "casino-med-apple-pay/index.html", "live-casino/index.html",
           "kontakt.html", "integritetspolicy.html"]
 
+# Casinolistor överst på de handskrivna guidesidorna (data i fakta.py, byggs av listor.py).
+UPDATED = "16 december 2026"
+LISTS = {
+    "casino-med-swish/index.html": ("swish", "Casinon med Swish att jämföra", "Casinon med Swish",
+        "Här är casinona med svensk licens som visar Swish på sin sajt. De som enligt villkoren betalar ut direkt med Swish står först."),
+    "casino-med-apple-pay/index.html": ("applepay", "Casinon med svensk licens att jämföra", "Casinon med Apple Pay",
+        "Här är casinona med svensk licens som visar Apple Pay som betalmetod på sin sajt."),
+    "live-casino/index.html": ("live", "Jämför casinon med svensk licens", "Casinon med live casino",
+        "Här är casinona med svensk licens som erbjuder live casino enligt sin egen sajt. Vill du också veta hur snabbt du får ut pengarna, läs vår guide om <a href=\"/casino-med-snabba-uttag/\">casino med snabba uttag</a>."),
+}
+# Årtal i titlar och rubriker (byt inför nytt år).
+YEAR = {
+    "casino-med-swish/index.html": [("Casino med Swish 2026", "Casino med Swish 2027")],
+    "casino-med-apple-pay/index.html": [("Casino med Apple Pay 2026", "Casino med Apple Pay 2027")],
+    "live-casino/index.html": [("Live casino 2026", "Live casino 2027")],
+}
+
 for path, fn in PAGES.items():
     common.write(".", path, fn())
 
@@ -37,6 +54,12 @@ for p in STATIC:
     s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
     s = common.add_footlinks(s)
+    if p in LISTS:
+        key, old, new, intro = LISTS[p]
+        s = listor.inject(s, key, old, new, intro)
+        s = re.sub(r'<p class="meta">Uppdaterad [^·<]*·', f'<p class="meta">Uppdaterad {UPDATED} ·', s, count=1)
+    for a, b in YEAR.get(p, []):
+        s = s.replace(a, b)
     open(p, "w", encoding="utf-8").write(s)
 
 # Översikt över alla recensioner (/recensioner/), byggs av recensionerna ovan.
