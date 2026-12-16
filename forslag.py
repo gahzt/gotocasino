@@ -176,7 +176,7 @@ FOOT = '''<footer><div class="fw">
 '''
 
 MENU = [
-    ("Casinon", [("Topplista " + MONTH, "#topplista"), ("Nya casinon 2026", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
+    ("Casinon", [("Topplista " + MONTH, "#topplista"), ("Nya casinon 2027", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
                  ("Utan konto (BankID)", "/casino-utan-konto/"), ("Låg insättning", "/casino-lag-insattning/"), ("Mobilcasino", "/mobilcasino/"), ("Alla casinon A–Ö", "#a-o")]),
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),

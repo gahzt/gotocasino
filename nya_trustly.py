@@ -35,6 +35,25 @@ NYA = [
      "Licens till 2 oktober 2028. Casino och betting med Swish, Trustly och Zimpler. Ingen välkomstbonus. Åldersgräns 21 år."),
 ]
 
+# Kort version för startsidans sektion "Nya casinon" (de sex första i NYA).
+# (namn, licensrad, erbjudande, villkor) – samma kontrollerade uppgifter som ovan.
+NYA_START = {
+    "Lodur": ("Licens till 17 dec 2030", "100 % upp till 2 500 kr",
+              "20x omsättning på bonus + insättning. Över 5 600 spel."),
+    "Mega Riches": ("Licens sedan 1 apr 2025", "150 free spins över fem veckor",
+                    "Bonusen betalas ut 25 kr i taget och kräver höga insatser. Läs villkoren."),
+    "Jubla": ("Licens till 3 mar 2030", "Ingen välkomstbonus",
+              "BankID, Swish och Trustly utan avgifter. Från 21 år."),
+    "Snurr Casino": ("Licens sedan 1 mar 2025", "Ingen bonus – inga omsättningskrav",
+                     "BankID-inloggning och uttag direkt med Swish."),
+    "BetMGM": ("Licens sedan 16 okt 2024", "100 % upp till 4 000 kr + 200 free spins",
+               "Bonusen fås efter 20x omsättning av insättningen."),
+    "Golden Bull": ("Licens sedan 1 sep 2024", "100 % upp till 500 kr",
+                    "30x omsättningskrav. Swish, Trustly och PayPal."),
+}
+NEW_NAMES = {n for n, *_ in NYA}
+
+
 NYA_BODY = f'''
 <p>Här listar vi nyare casinon med svensk licens från Spelinspektionen. Vi har själva läst varje casinos sajt och bonusvillkor, och kontrollerat licensen mot Spelinspektionens register. Casinon utan svensk licens tar vi aldrig med.</p>
 
