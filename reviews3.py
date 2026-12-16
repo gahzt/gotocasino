@@ -1,0 +1,125 @@
+# Recensioner, omgång 4 (16 dec 2026): nyare casinon med svensk licens som få sajter har granskat.
+# Fakta från casinonas egna sidor, lästa via webbläsare i Sverige 16 december 2026.
+from reviews import _review
+from reviews2 import body, SPELPAUS
+
+R = {}
+
+R["golden-bull"] = ("Golden Bull", "bonus, licens och betalning",
+ "Golden Bull recension: Paf-ägt casino med svensk licens till 2029, BankID, Swish, Trustly och PayPal. Casinobonus 100 % upp till 500 kr med 30x omsättning.",
+ body("Golden Bull är en sammanslagning av Prank Casino, No Account Casino och No Account Betting och drivs i dag av Paf-koncernen, samma bolag som Körba. Du registrerar dig med BankID och väljer mellan casino- och sportbonus vid första insättningen.",
+  [("Licenshavare", "PAF New Tech Limited (C 108503, Malta)"), ("Svensk licens", "Ja, nr 24Si1125, giltig 1 september 2024 – 31 augusti 2029"),
+   ("Välkomsterbjudande casino", "100 % upp till 500 kr, 30x omsättning på bonusen"),
+   ("Minsta insättning", "200 kr för bonusen"), ("Betalning", "Swish, Trustly, PayPal och banköverföring"),
+   ("Spel", "Casino, live casino och betting")],
+  "Hämtat från goldenbull.se och dess bonussida 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Golden Bull drivs av PAF New Tech Limited under svensk licens nr 24Si1125, som gäller till 31 augusti 2029. Golden Bull {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt Golden Bulls bonusvillkor:</p><ul class=\"plain\"><li><strong>Casino:</strong> 100 % upp till 500 kr på första insättningen. Omsättningskravet är 30 gånger bonusbeloppet inom 60 dagar.</li><li>Slots räknas till 100 %, live casino och bordsspel till 10 %.</li><li>Varje insats dras delvis från bonussaldot och delvis från dina egna pengar. Gör du ett uttag nollställs bonussaldot.</li><li>Högsta insats under bonusen är 50 kr. Minsta insättning är 200 kr.</li><li><strong>Sport:</strong> 100 % upp till 500 kr med 12x omsättning, lägsta odds 1,8.</li></ul><p><strong>Vår bedömning:</strong> En liten bonus med medelhögt krav. Full bonus på 500 kr ska spelas om för 15 000 kr, vilket med 96 % återbetalning ger en förväntad förlust på ungefär 600 kr. Vill du kunna ta ut fritt är det bättre att avstå.</p>"),
+   ("Insättning och uttag", "<p>Golden Bull tar emot Swish, Trustly, PayPal och banköverföring. Sajten anger ingen uttagstid, så kontrollera den i kassan.</p>")],
+  ["Svensk licens till 2029 och ägs av Paf", "Registrering med BankID", "Swish, Trustly och PayPal", "Både casino och betting"],
+  ["Bonusen kräver 30x omsättning", "Uttag under bonus nollställer bonussaldot", "Ingen uttagstid angiven"],
+  "Golden Bull passar dig som vill ha ett enkelt casino och betting hos ett etablerat bolag. Bonusen är liten, så välj casinot för betalningarna snarare än för erbjudandet."),
+ [("Har Golden Bull svensk licens?", "Ja. Golden Bull drivs av PAF New Tech Limited med svensk licens nr 24Si1125, giltig till 31 augusti 2029."),
+  ("Vilken välkomstbonus har Golden Bull?", "På casino 100 procent upp till 500 kr med 30x omsättning på bonusen inom 60 dagar. Minsta insättning 200 kr. Kontrollera aktuella villkor hos Golden Bull."),
+  ("Vem äger Golden Bull?", "Golden Bull drivs av PAF New Tech Limited, ett bolag i Paf-koncernen. Golden Bull är en sammanslagning av Prank Casino, No Account Casino och No Account Betting.")])
+
+R["jubla"] = ("Jubla", "licens, uttag och åldersgräns",
+ "Jubla recension: casino och betting med svensk licens till 2030, BankID, Swish och Trustly, inga avgifter. Åldersgräns 21 år. Ingen välkomstbonus hittad.",
+ body("Jubla är ett nyare casino och spelbolag med casino, live casino och odds. Du registrerar dig med BankID och betalar med Swish eller Trustly. Jubla släpper bara in spelare som är 21 år eller äldre.",
+  [("Licenshavare", "CoinToss Limited (C110426, Malta)"), ("Svensk licens", "Ja, giltig t.o.m. 3 mars 2030"),
+   ("Åldersgräns", "21 år"), ("Välkomsterbjudande", "Inget som vi har hittat på sajten"),
+   ("Betalning", "Swish och Trustly, inga avgifter enligt Jubla"), ("Spel", "Casino, live casino och betting")],
+  "Hämtat från jubla.se, dess villkor och FAQ 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Jubla drivs av CoinToss Limited på Malta under svensk licens för onlinespel och vadslagning, giltig till 3 mars 2030. Jubla {SPELPAUS} Åldersgränsen är 21 år, högre än lagens 18 år.</p>"),
+   ("Bonus", "<p>Vi har inte hittat något välkomsterbjudande på Jublas sajt. Det betyder också att det inte finns några omsättningskrav på dina pengar.</p>"),
+   ("Insättning och uttag", "<p>Enligt Jublas FAQ kan Swish användas för både insättning och uttag, och Jubla tar inga avgifter. Uttag behandlas direkt om Jubla har de uppgifter som behövs, och sedan beror tiden på din bank. Eftersom du loggar in med BankID behöver du normalt inte skicka in ID-handlingar före uttag.</p>")],
+  ["Svensk licens till 2030", "Inga avgifter för insättning och uttag", "Normalt ingen extra verifiering före uttag", "Inga bonusvillkor att hålla koll på"],
+  ["Ingen välkomstbonus", "Åldersgräns 21 år", "Ingen exakt uttagstid angiven"],
+  "Jubla passar dig över 21 som vill spela utan bonusvillkor och ta ut med Swish. Jämför gärna med <a href=\"/casino-utan-omsattningskrav/\">andra casinon utan omsättningskrav</a>."),
+ [("Har Jubla svensk licens?", "Ja. Jubla drivs av CoinToss Limited med svensk licens från Spelinspektionen, giltig till 3 mars 2030."),
+  ("Vilken åldersgräns har Jubla?", "21 år. Jubla tillåter inte spelare under 21 år."),
+  ("Kan jag ta ut med Swish hos Jubla?", "Ja. Enligt Jubla kan Swish användas för både insättning och uttag, utan avgifter.")])
+
+R["one-rush"] = ("One Rush", "licens, betalning och åldersgräns",
+ "One Rush recension: casino och betting med svensk licens till 2028, BankID, Swish, Trustly och Zimpler. Åldersgräns 21 år. Ingen välkomstbonus hittad.",
+ body("One Rush (Onerush) är ett nyare casino med slots, live casino och odds. Du registrerar dig med BankID och betalar med Swish, Trustly eller Zimpler. Precis som systersajten Jubla har One Rush en åldersgräns på 21 år.",
+  [("Licenshavare", "Buccone Trading Limited (C81966, Malta)"), ("Svensk licens", "Ja, giltig t.o.m. 2 oktober 2028"),
+   ("Åldersgräns", "21 år"), ("Välkomsterbjudande", "Inget som vi har hittat på sajten"),
+   ("Betalning", "Swish, Trustly och Zimpler"), ("Spel", "Casino, live casino och betting")],
+  "Hämtat från onerush.com 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>One Rush drivs av Buccone Trading Limited på Malta under svensk licens för onlinespel och vadslagning, giltig till 2 oktober 2028. One Rush {SPELPAUS} Åldersgränsen är 21 år.</p>"),
+   ("Bonus", "<p>Vi har inte hittat något välkomsterbjudande på One Rushs sajt, och därmed inga omsättningskrav.</p>"),
+   ("Insättning och uttag", "<p>Du kan sätta in och ta ut med Swish, Trustly och Zimpler. One Rush anger ingen exakt uttagstid, så kontrollera den i kassan.</p>")],
+  ["Svensk licens till 2028", "Swish, Trustly och Zimpler", "Registrering med BankID", "Inga bonusvillkor"],
+  ["Ingen välkomstbonus", "Åldersgräns 21 år", "Ingen uttagstid angiven"],
+  "One Rush passar dig över 21 som vill ha casino och odds på samma ställe utan bonusvillkor."),
+ [("Har One Rush svensk licens?", "Ja. One Rush drivs av Buccone Trading Limited med svensk licens från Spelinspektionen, giltig till 2 oktober 2028."),
+  ("Vilka betalmetoder har One Rush?", "Swish, Trustly och Zimpler, enligt One Rushs egen sajt."),
+  ("Vilken åldersgräns har One Rush?", "21 år.")])
+
+R["spelklubben"] = ("Spelklubben", "bonus, licens och villkor",
+ "Spelklubben recension: svensk licens till 2028, 100 % upp till 5 000 kr efter 15x omsättning av insättningen. Bonusen kräver att du är 25 år.",
+ body("Spelklubben är ett svenskt casino med casino, live casino och betting. Välkomstbonusen fungerar som hos GoGo och BetMGM: du omsätter först din insättning och får sedan bonusen.",
+  [("Licenshavare", "SverigeCasino Ltd (C71071, Malta)"), ("Svensk licens", "Ja, nr 22Si2332, giltig t.o.m. 7 mars 2028"),
+   ("Välkomsterbjudande", "100 % upp till 5 000 kr, efter 15x omsättning av insättningen"),
+   ("Minsta insättning", "100 kr"), ("Åldersgräns för bonus", "25 år"), ("Spel", "Casino, live casino och betting")],
+  "Hämtat från spelklubben.se och dess bonussida 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Spelklubben drivs av SverigeCasino Ltd på Malta under svensk licens nr 22Si2332, som gäller till 7 mars 2028. Spelklubben {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt Spelklubbens villkor:</p><ul class=\"plain\"><li>Gäller nya spelare som är 25 år eller äldre. Minsta insättning är 100 kr.</li><li>Du omsätter din insättning 15 gånger inom 60 dagar. Sedan betalas en bonus på 100 % av insättningen ut, högst 5 000 kr.</li><li>Slots och skraplotter räknas till 100 %, live casino till 20 %. Bordsspel, videopoker och jackpottslots räknas inte.</li><li>Högsta insats under bonusen är 50 kr per spelomgång.</li></ul><p><strong>Vår bedömning:</strong> Du spelar med egna pengar, så bonusen låser inte dina medel. Men för full bonus ska 5 000 kr omsättas 15 gånger, alltså 75 000 kr, vilket med 96 % återbetalning ger en förväntad förlust på ungefär 3 000 kr.</p>")],
+  ["Svensk licens till 2028", "Du spelar med egna pengar under omsättningen", "Live casino räknas till 20 %"],
+  ["Full bonus kräver 75 000 kr i omsättning", "Bonusen bara för dig över 25 år", "Betalmetoder och uttagstid har vi inte kunnat kontrollera"],
+  "Spelklubben passar dig som spelar mycket slots och vill ha en stor bonus på egna pengar. Spelar du för mindre belopp är bonusen sällan värd kravet."),
+ [("Har Spelklubben svensk licens?", "Ja. Spelklubben drivs av SverigeCasino Ltd med svensk licens nr 22Si2332, giltig till 7 mars 2028."),
+  ("Hur fungerar Spelklubbens välkomstbonus?", "Du omsätter din första insättning 15 gånger inom 60 dagar och får sedan 100 procent av insättningen i bonus, högst 5 000 kr. Minsta insättning 100 kr och du måste vara 25 år. Kontrollera aktuella villkor hos Spelklubben.")])
+
+R["kungaslottet"] = ("Kungaslottet", "bonus, licens och villkor",
+ "Kungaslottet recension: svensk licens till 2028, 150 free spins (35x på vinster) och en bonus på 20 000 kr som betalas ut 25 kr i taget. Vi räknar på vad den är värd.",
+ body("Kungaslottet hör till samma grupp som Videoslots och Mr Vegas och har casino, live casino och betting. Välkomstbonusen marknadsförs som 20 000 kr, men den fungerar helt annorlunda än en vanlig insättningsbonus.",
+  [("Licenshavare", "Kungaslottet Limited (C104392, Malta)"), ("Svensk licens", "Ja, nr 23Si1998, giltig 5 december 2023 – 4 december 2028"),
+   ("Free spins", "150 på Deeper Money Bass, vinsterna omsätts 35 gånger inom 60 dagar"),
+   ("Insättningsbonus", "Upp till 20 000 kr, betalas ut 25 kr per 3 125 kr i insatser"),
+   ("Minsta insättning", "100 kr"), ("Spel", "Casino, live casino och betting")],
+  "Hämtat från kungaslottet.se och dess bonussida 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Kungaslottet drivs av Kungaslottet Limited på Malta under svensk licens nr 23Si1998, som gäller till 4 december 2028. Kungaslottet {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt Kungaslottets villkor:</p><ul class=\"plain\"><li>150 free spins på Deeper Money Bass vid första insättningen på minst 100 kr. Vinsterna ska omsättas 35 gånger i slots inom 60 dagar.</li><li>Insättningsbonusen på upp till 20 000 kr betalas ut i etapper om 25 kr. Varje etapp kräver 3 125 kr i insatser på ett spel med 96 % RTP.</li><li>Totalt krävs 125 gånger bonusen, alltså 2,5 miljoner kr i insatser för hela beloppet.</li><li>Utbetalda etapper och vinster kan tas ut när som helst, och bonusen finns kvar efter uttag.</li></ul><p><strong>Vår bedömning:</strong> Bonusen är i praktiken en återbetalning på 0,8 procent av det du satsar (25 kr per 3 125 kr). Med 96 % RTP förlorar du i snitt 125 kr per 3 125 kr, så bonusen täcker bara en femtedel av förlusten. Räkna inte med 20 000 kr. Det bra är att bonusen aldrig låser dina pengar.</p>")],
+  ["Svensk licens till 2028", "Bonusen låser aldrig dina pengar", "Uttag möjliga under hela bonustiden", "150 free spins vid första insättningen"],
+  ["20 000 kr kräver 2,5 miljoner kr i insatser", "35x omsättning på free spins-vinster", "Betalmetoder och uttagstid har vi inte kunnat kontrollera"],
+  "Kungaslottet passar dig som spelar ofta och vill ha en liten återbetalning utan låsta pengar. Se bonusen som en rabatt, inte som 20 000 kr."),
+ [("Har Kungaslottet svensk licens?", "Ja. Kungaslottet drivs av Kungaslottet Limited med svensk licens nr 23Si1998, giltig till 4 december 2028."),
+  ("Hur fungerar Kungaslottets bonus på 20 000 kr?", "Den betalas ut i etapper om 25 kr. Varje etapp kräver 3 125 kr i insatser, och hela bonusen kräver 125 gånger beloppet, alltså 2,5 miljoner kr. Utbetalda etapper kan tas ut direkt. Kontrollera aktuella villkor hos Kungaslottet.")])
+
+R["mega-riches"] = ("Mega Riches", "bonus, licens och villkor",
+ "Mega Riches recension: nytt casino med svensk licens från april 2025, 150 free spins över fem veckor och en bonus på 25 000 kr som betalas ut 25 kr i taget.",
+ body("Mega Riches fick svensk licens i april 2025 och hör till samma grupp som Kungaslottet, Videoslots och Mr Vegas. Bonusen är byggd på samma sätt som hos Kungaslottet.",
+  [("Licenshavare", "Megariches Ltd (C106864, Malta)"), ("Svensk licens", "Ja, nr 24Si2361, giltig 1 april 2025 – 31 mars 2030"),
+   ("Free spins", "150 på Ancient Fortunes Poseidon Megaways, 25 direkt och 25 i veckan i fem veckor"),
+   ("Insättningsbonus", "Upp till 25 000 kr, betalas ut 25 kr per etapp med 125x krav"),
+   ("Minsta insättning", "100 kr"), ("Spel", "Casino, live casino, jackpottar och sport")],
+  "Hämtat från megariches.com och dess bonussida 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Mega Riches drivs av Megariches Ltd på Malta under svensk licens nr 24Si2361, utfärdad 1 april 2025 och giltig till 31 mars 2030. Mega Riches {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt Mega Riches villkor:</p><ul class=\"plain\"><li>150 free spins på Ancient Fortunes Poseidon Megaways: 25 direkt och sedan 25 varje onsdag i fem veckor. Vinsterna ska omsättas 35 gånger inom 60 dagar.</li><li>Insättningsbonusen på upp till 25 000 kr frigörs 25 kr i taget. Varje steg har 125x omsättningskrav, och bonusen kan vara aktiv i upp till fem år.</li><li>Bonusen förverkas inte vid uttag.</li><li>Minsta första insättning är 100 kr.</li></ul><p><strong>Vår bedömning:</strong> Som hos Kungaslottet är bonusen i praktiken en återbetalning på under en procent av dina insatser. Hela beloppet kräver över 3 miljoner kr i insatser. Det är ingen fälla, eftersom dina pengar aldrig låses, men 25 000 kr är ett teoretiskt tak.</p>")],
+  ["Ny svensk licens till 2030", "Bonusen låser aldrig dina pengar", "Free spins fördelade över fem veckor"],
+  ["Full bonus kräver över 3 miljoner kr i insatser", "35x omsättning på free spins-vinster", "Betalmetoder och uttagstid har vi inte kunnat kontrollera"],
+  "Mega Riches passar dig som gillar jackpottspel och vill ha en liten återbetalning utan låsta pengar. Läs bonusen som en rabatt på dina insatser."),
+ [("Har Mega Riches svensk licens?", "Ja. Mega Riches drivs av Megariches Ltd med svensk licens nr 24Si2361, giltig 1 april 2025 till 31 mars 2030."),
+  ("Hur fungerar Mega Riches välkomstbonus?", "Du får 150 free spins fördelade över fem veckor och en insättningsbonus på upp till 25 000 kr som betalas ut 25 kr i taget, med 125x omsättningskrav per steg. Kontrollera aktuella villkor hos Mega Riches.")])
+
+R["betmgm"] = ("BetMGM", "bonus, licens och villkor",
+ "BetMGM recension: svensk licens sedan oktober 2024, 100 % upp till 4 000 kr + 200 free spins på Pirots 5 efter 20x omsättning av insättningen. Swish och Trustly.",
+ body("BetMGM är det amerikanska spelvarumärket MGM:s casino i Sverige och drivs av MGMNordic Ltd, en del av LeoVegas-koncernen. Det finns casino, live casino och sport, och välkomstbonusen fungerar som hos GoGo och Expekt.",
+  [("Licenshavare", "MGMNordic Ltd (Malta)"), ("Svensk licens", "Ja, nr 24Si1633, giltig 16 oktober 2024 – 15 oktober 2029"),
+   ("Välkomsterbjudande casino", "100 % upp till 4 000 kr + 200 free spins på Pirots 5, efter 20x omsättning av insättningen"),
+   ("Minsta insättning", "100 kr"), ("Betalning", "Swish och Trustly"), ("Spel", "Casino, live casino och sport")],
+  "Hämtat från betmgm.se och dess bonussida 16 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>BetMGM drivs av MGMNordic Ltd under svensk licens nr 24Si1633, som gäller till 15 oktober 2029. BetMGM {SPELPAUS}</p>"),
+   ("Välkomstbonusen", "<p>Enligt BetMGMs villkor:</p><ul class=\"plain\"><li>Gör en första insättning på minst 100 kr och omsätt den 20 gånger inom 60 dagar.</li><li>Sedan hämtar du 100 % av insättningen i bonus, högst 4 000 kr, plus 200 free spins på Pirots 5. Free spins är omsättningsfria.</li><li>Slots räknas till 100 % utom en lista undantagna spel. Livespel, crash-spel och bingo räknas inte. Bordsspel och videopoker räknas till 10 %.</li></ul><p><strong>Vår bedömning:</strong> Du spelar med egna pengar och kan ta ut när du vill. Free spins utan omsättningskrav är ett plus. För full bonus ska 4 000 kr omsättas 20 gånger, alltså 80 000 kr, vilket med 96 % återbetalning ger en förväntad förlust på ungefär 3 200 kr. Spelar du mest live casino räknas inget alls.</p>"),
+   ("Insättning och uttag", "<p>BetMGM erbjuder Swish och Trustly. Uttagstid anges inte på sidorna vi har läst.</p>")],
+  ["Svensk licens till 2029", "Free spins utan omsättningskrav", "Du spelar med egna pengar under omsättningen", "Swish och Trustly"],
+  ["Full bonus kräver 80 000 kr i omsättning", "Livespel räknas inte", "Ingen uttagstid angiven"],
+  "BetMGM passar dig som spelar slots och vill ha ett stort varumärke med både casino och sport. Ta free spins, men räkna med att full bonus kräver mycket spel."),
+ [("Har BetMGM svensk licens?", "Ja. BetMGM drivs av MGMNordic Ltd med svensk licens nr 24Si1633, giltig 16 oktober 2024 till 15 oktober 2029."),
+  ("Hur fungerar BetMGMs välkomstbonus?", "Du omsätter din första insättning 20 gånger inom 60 dagar och får sedan 100 procent i bonus, högst 4 000 kr, plus 200 free spins på Pirots 5 utan omsättningskrav. Minsta insättning 100 kr. Kontrollera aktuella villkor hos BetMGM.")])
+
+
+def builders():
+    return {f"/recensioner/{slug}/": (lambda s=slug: _review(s, R[s][0], R[s][1], R[s][2], R[s][3], R[s][4], "16 december 2026")) for slug in R}
