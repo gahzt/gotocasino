@@ -1,6 +1,6 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import re
-import common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon
+import recensioner, common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon
 
 PAGES = {
     **reviews2.builders(),
@@ -36,6 +36,10 @@ for p in STATIC:
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
     s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
+    s = common.add_footlinks(s)
     open(p, "w", encoding="utf-8").write(s)
+
+# Översikt över alla recensioner (/recensioner/), byggs av recensionerna ovan.
+common.write(".", "/recensioner/", recensioner.build([p for p in PAGES if p.startswith("/recensioner/")]))
 
 print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")

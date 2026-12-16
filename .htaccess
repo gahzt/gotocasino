@@ -1,4 +1,10 @@
-<FilesMatch "^(build\.py|template\.html|README\.md)$">
+# www -> utan www (en enda adress för Google). http -> https sköts redan av Hostinger.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.gotocasino\.se$ [NC]
+RewriteRule ^(.*)$ https://gotocasino.se/$1 [R=301,L]
+
+# Byggfiler ska inte gå att läsa på sajten
+<FilesMatch "^(template\.html|README\.md)$|\.(py|json)$">
   Require all denied
 </FilesMatch>
 ErrorDocument 404 /index.html

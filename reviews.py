@@ -135,7 +135,7 @@ def otto():
         "Otto Casino recension",
         "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
         OTTO_BODY, OTTO_FAQ,
-        crumbs=[("Start", "/"), ("Recensioner", "/#recensioner"), ("Otto Casino", "/recensioner/otto-casino/")])
+        crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), ("Otto Casino", "/recensioner/otto-casino/")])
 
 
 def speedy():
@@ -147,7 +147,7 @@ def speedy():
         "Speedy Casino recension",
         "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
         SPEEDY_BODY, SPEEDY_FAQ,
-        crumbs=[("Start", "/"), ("Recensioner", "/#recensioner"), ("Speedy Casino", "/recensioner/speedy-casino/")])
+        crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), ("Speedy Casino", "/recensioner/speedy-casino/")])
 
 
 # --- Recensioner 15 dec 2026 (uppgifter från casinonas egna sidor och hjälpcenter) ---
@@ -162,7 +162,7 @@ def _review(slug, name, title_tail, desc, body, faq, date="15 december 2026"):
         f"{name} recension",
         f"Uppdaterad {date} · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
         body, faq,
-        crumbs=[("Start", "/"), ("Recensioner", "/#utforska"), (name, path)])
+        crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), (name, path)])
 
 
 SNURR_BODY = f'''

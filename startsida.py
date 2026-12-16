@@ -301,5 +301,7 @@ h = h.replace("let lim=9;", "let lim=1e9;").replace("lim=9;upd();", "upd();")
 h = h.replace("document.getElementById('more').hidden=n<=lim;", "")
 h = h.replace("document.getElementById('more').addEventListener('click',()=>{lim+=9;upd();});", "")
 assert "'more'" not in h and "showmore\" id" not in h
+import common
+h = common.add_footlinks(h)
 open("index.html", "w", encoding="utf-8").write(h)
 print("index.html byggd,", len(h), "tecken; filter:", counts)
