@@ -221,3 +221,7 @@ import common
 h = common.add_footlinks(h)
 open("index.html", "w", encoding="utf-8").write(h)
 print("index.html byggd,", len(h), "tecken; filter:", counts)
+
+# Casinolänkar via /go/ för klickmätning (idempotent).
+import golinks
+golinks.run()
