@@ -114,7 +114,7 @@ def live_card(c):
 # Sektion "Nya casinon" överst (Mannes beslut 16 dec: nya casinon ovanför topplistan)
 def nya_sektion():
     out = []
-    for name, rev, url, _ in NYA:
+    for name, rev, url, _ in NYA[:6]:
         if name not in NYA_START:
             continue
         lic, offer, terms = NYA_START[name]
