@@ -85,9 +85,9 @@ FAQ = [
 def build():
     return page(
         "/free-spins/",
-        "Free spins 2026 – utan insättning och omsättningskrav | GoToCasino.se",
+        "Free spins 2027 – utan insättning och omsättningskrav | GoToCasino.se",
         "Så fungerar free spins på casinon med svensk licens: free spins utan insättning, utan omsättningskrav och vid insättning – och hur du räknar ut vad erbjudandet är värt.",
-        "Free spins 2026 – utan insättning och omsättningskrav",
+        "Free spins 2027 – utan insättning och omsättningskrav",
         "Free spins",
         "Uppdaterad 6 december 2026 · Gäller casinon med svensk licens",
         BODY, FAQ)

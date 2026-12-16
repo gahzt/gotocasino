@@ -35,9 +35,9 @@ def build(paths):
     ]
     return page(
         "/recensioner/",
-        "Casino recensioner 2026 – alla svenska casinon vi testat | GoToCasino.se",
+        "Casino recensioner 2027 – alla svenska casinon vi testat | GoToCasino.se",
         f"Alla våra {len(items)} recensioner av casinon med svensk licens: licens, uttag, betalningar och bonusvillkor kontrollerade mot casinots egna sidor.",
-        "Casino recensioner 2026",
+        "Casino recensioner 2027",
         "Casino recensioner",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
         body, faq,
