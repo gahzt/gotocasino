@@ -11,15 +11,17 @@ FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/"
              '<a href="/casino-med-trustly/">Casino med Trustly</a> · <a href="/casino-med-swish/">Casino med Swish</a> · '
              '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
              '<a href="/casino-utan-omsattningskrav/">Utan omsättningskrav</a> · <a href="/free-spins/">Free spins</a> · '
-             '<a href="/live-casino/">Live casino</a></p>')
-FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a> · '
+             '<a href="/live-casino/">Live casino</a> · <a href="/casino-skatt/">Casino och skatt</a></p>')
+FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/kontakt.html">Kontakt</a> · '
             '<a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p>')
 
 
 def add_footlinks(h):
     """Sätter guidelänkarna och en enhetlig sista rad i sidfoten. Kan köras flera gånger."""
     if 'class="flinks"' in h:
-        return h
+        # Byt ut en äldre version av guidelänkarna och sista raden mot den aktuella.
+        return re.sub(r'<p class="flinks">.*?</p>\n<p><a href="/alla-casinon/">.*?© 2026 GoToCasino\.se</p>',
+                      lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1, flags=re.S)
     h2 = re.sub(r'<p>(<a href="/alla-casinon/">Alla casinon A–Ö</a> · )?<a href="/kontakt\.html">Kontakt</a> · '
                 r'<a href="/integritetspolicy\.html">Integritetspolicy</a> · © 2026 GoToCasino\.se</p>',
                 lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1)
