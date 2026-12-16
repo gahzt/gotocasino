@@ -146,6 +146,20 @@ main.text{max-width:none}
 .nk-rg{margin:14px 0 0;padding-top:10px;border-top:1px solid #2b3347;font-size:12px;color:#b4bccf}
 .nk-rg a{color:inherit}
 @media (max-width:760px){.nk-top{grid-template-columns:60px 1fr}.nk-lg{width:60px;height:60px;font-size:22px}.nk-of{grid-column:1/-1}.nk-inf h3{font-size:20px}}
+@media (max-width:600px){
+.ad{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 0}.ad .adl{display:none}.ad .ads{display:inline!important}
+header{flex-wrap:nowrap;gap:10px;padding:8px 0 0}.logo{font-size:18px;flex-shrink:0}
+.hdr-r{display:flex;gap:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r::-webkit-scrollbar{display:none}.hdr-r a:first-child{padding:5px 11px!important}
+main.text{padding-top:4px}main.text .meta{margin:4px 0}main.text h1{font-size:26px;margin:6px 0 2px}
+.nyhero{padding:10px 12px;margin:8px 0 10px;border-radius:12px}.nyhero p{font-size:13px;line-height:1.45;margin:0 0 8px}
+.nyfakta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -12px;padding:0 12px}.nyfakta::-webkit-scrollbar{display:none}
+.nyfakta li{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:4px 10px}
+.nks{margin-top:18px;gap:18px}.nk{padding:20px 12px 10px;border-radius:12px}
+.nk-top{grid-template-columns:44px 1fr;gap:8px 10px;align-items:start}.nk-lg{width:44px;height:44px;font-size:18px;border-radius:10px}
+.nk-inf h3{font-size:18px}.nk-lic{font-size:12px;margin:2px 0 4px}.nk-ck{font-size:13px;line-height:1.5}.nk-ck li:nth-child(n+3){display:none}
+.nk-bon{font-size:17px}.nk-tm{font-size:11px;margin:3px 0 8px}.nk-cta{padding:10px 14px;font-size:16px}.nk-rev{font-size:13px;margin-top:5px}
+.nk-rg{margin-top:8px;padding-top:6px;font-size:11px}
+}
 </style>"""
 
 NEW_NAMES = {n for n, *_ in NYA}
