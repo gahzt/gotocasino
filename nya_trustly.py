@@ -17,6 +17,8 @@ def cards(rows):
 # ---------- Nya casinon ----------
 # Sorterade efter när licensen går ut (senast först). Svenska licenser gäller i högst fem år.
 NYA = [
+    ("Reviant", "/recensioner/reviant/", "https://www.reviant.com/",
+     "Licens nr 26Si303 från 2 april 2026. 300 % upp till 750 kr + 25 free spins med 20x omsättning, bara för spelare över 25 år."),
     ("Lodur", "/recensioner/lodur/", "https://www.lodur.se/",
      "Licens nr 25Si2007 till 17 december 2030. Nordiskt tema och över 5 600 spel. 100 % upp till 2 500 kr med 20x omsättning på bonus plus insättning."),
     ("Mega Riches", "/recensioner/mega-riches/", "https://www.megariches.com/",
@@ -25,6 +27,14 @@ NYA = [
      "Licens till 3 mars 2030. Casino och betting med BankID, Swish och Trustly. Ingen välkomstbonus och inga avgifter. Åldersgräns 21 år."),
     ("Snurr Casino", "/recensioner/snurr-casino/", "https://www.snurrcasino.se/",
      "Licens nr 24Si2150 från 1 mars 2025. Ingen bonus alls, BankID-inloggning och uttag direkt med Swish."),
+    ("Körba", "/recensioner/korba/", "https://körba.se/",
+     "Ny sajt från Paf på Pafs licens. Ingen välkomstbonus, Swish och Trustly och uttag med Swish direkt."),
+    ("Svajpa", "/recensioner/svajpa/", "https://www.svajpa.se/",
+     "Ny sajt från Paf på Pafs licens. Ingen välkomstbonus, Swish, Trustly, Apple Pay och kort, uttag med Swish direkt."),
+]
+
+# Casinon som öppnade 2023–2024. Visas längre ner, utan Nytt-etikett (Manne 16 dec: känns inte nya).
+ALDRE = [
     ("BetMGM", "/recensioner/betmgm/", "https://www.betmgm.se/",
      "Licens nr 24Si1633 från 16 oktober 2024. 100 % upp till 4 000 kr + 200 free spins efter 20x omsättning av insättningen."),
     ("Golden Bull", "/recensioner/golden-bull/", "https://www.goldenbull.se/",
@@ -35,13 +45,123 @@ NYA = [
      "Licens till 2 oktober 2028. Casino och betting med Swish, Trustly och Zimpler. Ingen välkomstbonus. Åldersgräns 21 år."),
 ]
 
-NYA_BODY = f'''
-<p>Här listar vi nyare casinon med svensk licens från Spelinspektionen. Vi har själva läst varje casinos sajt och bonusvillkor, och kontrollerat licensen mot Spelinspektionens register. Casinon utan svensk licens tar vi aldrig med.</p>
+# Kort version för startsidans sektion "Nya casinon" (de sex första i NYA).
+# (namn, licensrad, erbjudande, villkor) – samma kontrollerade uppgifter som ovan.
+NYA_START = {
+    "Reviant": ("Licens sedan 2 apr 2026", "300 % upp till 750 kr + 25 free spins",
+                "20x omsättning, maxinsats 30 kr, 60 dagar. Bonusen bara för spelare över 25 år."),
+    "Körba": ("Ny sajt från Paf", "Ingen bonus – inga omsättningskrav",
+              "Uttag med Swish direkt, Trustly oftast samma dag."),
+    "Svajpa": ("Ny sajt från Paf", "Ingen bonus – inga omsättningskrav",
+               "Minsta insättning 100 kr, minsta uttag 200 kr."),
+    "Lodur": ("Licens till 17 dec 2030", "100 % upp till 2 500 kr",
+              "20x omsättning på bonus + insättning. Minsta insättning 100 kr."),
+    "Mega Riches": ("Licens sedan 1 apr 2025", "150 free spins över fem veckor",
+                    "Bonusen betalas ut 25 kr i taget och kräver höga insatser. Läs villkoren."),
+    "Jubla": ("Licens till 3 mar 2030", "Ingen välkomstbonus",
+              "BankID, Swish och Trustly utan avgifter. Från 21 år."),
+    "Snurr Casino": ("Licens sedan 1 mar 2025", "Ingen bonus – inga omsättningskrav",
+                     "BankID-inloggning och uttag direkt med Swish."),
+    "BetMGM": ("Licens sedan 16 okt 2024", "100 % upp till 4 000 kr + 200 free spins",
+               "Bonusen fås efter 20x omsättning av insättningen."),
+    "Golden Bull": ("Licens sedan 1 sep 2024", "100 % upp till 500 kr",
+                    "30x omsättningskrav. Swish, Trustly och PayPal."),
+    "Kungaslottet": ("Licens sedan 5 dec 2023", "150 free spins",
+                     "Vinsterna omsätts 35x inom 60 dagar. Bonusen upp till 20 000 kr betalas ut 25 kr per 3 125 kr i insatser."),
+    "One Rush": ("Licens till 2 okt 2028", "Ingen välkomstbonus",
+                 "Inga bonusvillkor att uppfylla. Från 21 år."),
+}
 
-<h2>Nya casinon med svensk licens</h2>
-<p>En svensk spellicens gäller i högst fem år. Därför sorterar vi efter när licensen går ut: ju senare, desto nyare är licensen oftast.</p>
-{cards(NYA)}
-<p class="note">Kontrollerat mot casinonas egna sidor och Spelinspektionens licensregister 16 december 2026. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
+# Punkter på /nya-casinon/ (från våra recensioner, lästa på casinonas egna sidor 15–16 dec 2026).
+NYA_PUNKTER = {
+    "Reviant": ["BankID, Swish och Trustly", "Casino, live casino och betting", "Kundtjänst via chatt, e-post och telefon"],
+    "Körba": ["Swish och Trustly", "Uttag direkt med Swish", "Slots och live casino"],
+    "Svajpa": ["Swish, Trustly, Apple Pay och kort", "Uttag direkt med Swish", "Egen jackpott, Svajpa Jackpot"],
+    "Lodur": ["Över 5 600 spel, varav cirka 4 200 slots", "Swish och Zimpler", "Kundtjänst på telefon dygnet runt"],
+    "Mega Riches": ["Casino, live casino, jackpottar och sport", "Free spins på Ancient Fortunes Poseidon Megaways", "Minsta insättning 100 kr"],
+    "Jubla": ["BankID, Swish och Trustly", "Inga avgifter enligt Jubla", "Casino, live casino och betting"],
+    "Snurr Casino": ["Logga in med BankID", "Uttag direkt med Swish", "Egen jackpott i fyra nivåer"],
+    "BetMGM": ["200 free spins på Pirots 5", "Swish och Trustly", "Casino, live casino och sport"],
+    "Golden Bull": ["Drivs av Paf-koncernen", "Swish, Trustly och PayPal", "Casino, live casino och betting"],
+    "Kungaslottet": ["Free spins på Deeper Money Bass", "Minsta insättning 100 kr", "Casino, live casino och betting"],
+    "One Rush": ["Swish, Trustly och Zimpler", "Casino, live casino och betting", "Från 21 år"],
+}
+
+
+# Etikett per casino: bara sådant vi kan belägga (licensregistret, casinots egna sidor).
+NYA_ETIKETT = {"Reviant": "Nyast licens", "Lodur": "Över 5 600 spel", "Mega Riches": "Bonusen låser inte dina pengar",
+               "Jubla": "Inga avgifter", "Snurr Casino": "Direktuttag med Swish", "Körba": "Direktuttag med Swish",
+               "Svajpa": "Utan omsättningskrav"}
+NYA_AR = {"Reviant": "Nytt 2026", "Lodur": "Nytt 2025", "Mega Riches": "Nytt 2025", "Jubla": "Nytt 2025",
+          "Snurr Casino": "Nytt 2025", "Körba": "Ny sajt", "Svajpa": "Ny sajt"}
+
+
+def rika_kort(rows):
+    """Inbjudande kort för /nya-casinon/: namn, Nytt, licens, punkter, erbjudande, stor knapp."""
+    from html import escape as e
+    out = []
+    for i, (name, rev, url, _) in enumerate(rows, 1):
+        lic, offer, terms = NYA_START[name]
+        ini = "".join(w[0] for w in name.split()[:2]).upper()
+        pts = "".join(f"<li>{e(x)}</li>" for x in NYA_PUNKTER[name])
+        out.append(
+            f'<li class="nk" id="{rev.strip("/").split("/")[-1]}">' +
+            (f'<span class="nk-et">★ {e(NYA_ETIKETT[name])}</span>' if name in NYA_ETIKETT else '') +
+            f'<div class="nk-top"><div class="nk-lg" aria-hidden="true">{e(ini)}</div>'
+            f'<div class="nk-inf"><h3>{e(name)} <span class="nytt">{e(NYA_AR.get(name, "Nytt"))}</span></h3><p class="nk-lic">{e(lic)} · Svensk licens</p>'
+            f'<ul class="nk-ck">{pts}</ul></div>'
+            f'<div class="nk-of"><p class="nk-bon">{e(offer)}</p><p class="nk-tm">{e(terms)}</p>'
+            f'<a class="nk-cta" href="{e(url)}" rel="nofollow noopener" target="_blank">Till {e(name)} <b>→</b></a>'
+            f'<a class="nk-rev" href="{rev}">Läs recensionen</a></div></div>'
+            f'<p class="nk-rg">18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · '
+            f'<a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p></li>')
+    return '<ol class="nks">' + "".join(out) + "</ol>"
+
+
+NK_CSS = """<style>
+main.text{max-width:none}
+.nytt{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;font:800 11px/1.5 system-ui;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle}
+.nyhero{background:linear-gradient(135deg,#1d2a4a,#141b2e);border:1px solid #2b3347;border-radius:16px;padding:18px 20px;margin:10px 0 18px}
+.nyhero p{margin:0 0 12px;font-size:16px}
+.nyfakta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.nyfakta li{background:#132a1e;border:1px solid #16a34a;color:#d9fbe5;border-radius:999px;padding:6px 12px;font:700 13px system-ui}
+.nyhopp{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.nyhopp a{background:#232c41;border:1px solid #3e4964;color:#fff;border-radius:10px;padding:8px 12px;font:700 14px system-ui;text-decoration:none}
+.nyhopp a:hover{border-color:#FF8A00}
+.nks{list-style:none;margin:16px 0;padding:0;display:grid;gap:24px;counter-reset:nk}
+.nk-et{position:absolute;top:-11px;left:16px;background:#facc15;color:#1a1100;font:800 12px/1 system-ui;padding:6px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nks{margin-top:22px}.nk{background:#1a2233;border:1px solid #2b3347;border-radius:16px;padding:18px;position:relative;scroll-margin-top:16px}
+.nk:hover{border-color:#5b6788}
+.nk-top{display:grid;grid-template-columns:84px 1fr 260px;gap:18px;align-items:center}
+.nk-lg{width:84px;height:84px;border-radius:16px;background:linear-gradient(135deg,#FF8A00,#c2410c);color:#1a1100;display:grid;place-items:center;font:900 30px system-ui}
+.nk-inf h3{margin:0;font-size:22px}
+.nk-lic{margin:4px 0 8px;color:#b4bccf;font-size:13px}
+.nk-ck{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
+.nk-ck li::before{content:"✓ ";color:#4ade80;font-weight:800}
+.nk-bon{margin:0;font:800 20px/1.25 system-ui;color:#fff}
+.nk-tm{margin:6px 0 10px;font-size:12px;line-height:1.45;color:#b4bccf}
+.nk-cta{display:block;text-align:center;background:#FF8A00;color:#1a1100 !important;font:800 17px system-ui;padding:13px 16px;border-radius:12px;text-decoration:none !important}
+.nk-cta:hover{background:#ffa133}
+.nk-rev{display:block;text-align:center;margin-top:8px;font-size:14px}
+.nk-rg{margin:14px 0 0;padding-top:10px;border-top:1px solid #2b3347;font-size:12px;color:#b4bccf}
+.nk-rg a{color:inherit}
+@media (max-width:760px){.nk-top{grid-template-columns:60px 1fr}.nk-lg{width:60px;height:60px;font-size:22px}.nk-of{grid-column:1/-1}.nk-inf h3{font-size:20px}}
+</style>"""
+
+NEW_NAMES = {n for n, *_ in NYA}
+
+
+NYA_BODY = f'''
+{NK_CSS}
+<div class="nyhero"><p>Här är de nyare casinona med svensk licens som vi har granskat. Vi har läst varje casinos egen sajt och bonusvillkor, och kontrollerat licensen hos Spelinspektionen.</p>
+<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li>✓ Alla med svensk licens</li><li>✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
+
+{rika_kort(NYA)}
+<p class="note">Sorterade efter hur ny licensen är. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
+
+<h2>Öppnade 2023–2024</h2>
+<p>De här casinona är inte helt nya längre, men få jämförelsesajter har granskat dem.</p>
+{cards(ALDRE)}
 
 <p>Vill du veta vilka casinon som har fått licens men inte öppnat än? Se <a href="/kommande-casinon/">kommande casinon</a>.</p>
 
@@ -59,7 +179,7 @@ NYA_BODY = f'''
 
 NYA_FAQ = [
     ("Vilka är de nyaste casinona i Sverige?",
-     "Bland de casinon vi har granskat har Lodur, Mega Riches, Jubla och Snurr Casino licenser som gäller till 2030. Mega Riches fick sin licens 1 april 2025 och Snurr 1 mars 2025. Alla har svensk licens från Spelinspektionen."),
+     "Bland de casinon vi har granskat är Reviant nyast, med licens från 2 april 2026. Lodur, Mega Riches, Jubla och Snurr Casino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
     ("Är nya casinon säkra?",
      "Ett nytt casino med svensk licens följer samma regler som de stora: Spelpaus, insättningsgränser och skattefria vinster. Kontrollera alltid licensen i Spelinspektionens register innan du spelar."),
     ("Har nya casinon bättre bonusar?",
@@ -71,7 +191,7 @@ def build_nya():
     return page(
         "/nya-casinon/",
         "Nya casinon 2027 – med svensk licens och granskade villkor | GoToCasino.se",
-        "Nya casinon 2027 med svensk licens: Lodur, Mega Riches, Jubla, BetMGM, Golden Bull och fler. Vi har läst villkoren och kontrollerat licensen.",
+        "Nya casinon 2027 med svensk licens: Reviant, Lodur, Mega Riches, Jubla, Snurr, Körba och Svajpa. Vi har läst villkoren och kontrollerat licensen.",
         "Nya casinon 2027",
         "Nya casinon 2027",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",

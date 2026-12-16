@@ -1,6 +1,6 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import re
-import listor, recensioner, common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon
+import listor, recensioner, common, reviews, reviews2, reviews3, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider
 import mest_googlade
 
 PAGES = {
@@ -13,6 +13,8 @@ PAGES = {
     "/casino-med-snabba-uttag/": uttag.build,
     "/casino-utan-omsattningskrav/": omsattning.build,
     "/alla-casinon/": alla_casinon.build,
+    "/om-oss/": guider.build_om,
+    "/casino-skatt/": guider.build_skatt,
     "/mest-googlade-casinon/": mest_googlade.build,
     "/recensioner/otto-casino/": reviews.otto,
     "/recensioner/speedy-casino/": reviews.speedy,

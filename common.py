@@ -2,7 +2,7 @@ import json, html, re
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
 
-NAV = '<div class="hdr-r"><a href="/#utforska">Alla kategorier</a><a href="/alla-casinon/">Casinon A–Ö</a></div>'
+NAV = '<div class="hdr-r"><a href="/#nya-casinon" style="background:#FF8A00;color:#1a1100;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">Nya casinon</a><a href="/#utforska">Alla kategorier</a><a href="/alla-casinon/">Casinon A–Ö</a></div>'
 
 
 # Länkar till alla guider i sidfoten på varje sida, så att Google hittar dem från alla sidor.
@@ -11,15 +11,17 @@ FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/"
              '<a href="/casino-med-trustly/">Casino med Trustly</a> · <a href="/casino-med-swish/">Casino med Swish</a> · '
              '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
              '<a href="/casino-utan-omsattningskrav/">Utan omsättningskrav</a> · <a href="/free-spins/">Free spins</a> · '
-             '<a href="/live-casino/">Live casino</a></p>')
-FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a> · '
+             '<a href="/live-casino/">Live casino</a> · <a href="/casino-skatt/">Casino och skatt</a></p>')
+FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/kontakt.html">Kontakt</a> · '
             '<a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p>')
 
 
 def add_footlinks(h):
     """Sätter guidelänkarna och en enhetlig sista rad i sidfoten. Kan köras flera gånger."""
     if 'class="flinks"' in h:
-        return h
+        # Byt ut en äldre version av guidelänkarna och sista raden mot den aktuella.
+        return re.sub(r'<p class="flinks">.*?</p>\n<p><a href="/alla-casinon/">.*?© 2026 GoToCasino\.se</p>',
+                      lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1, flags=re.S)
     h2 = re.sub(r'<p>(<a href="/alla-casinon/">Alla casinon A–Ö</a> · )?<a href="/kontakt\.html">Kontakt</a> · '
                 r'<a href="/integritetspolicy\.html">Integritetspolicy</a> · © 2026 GoToCasino\.se</p>',
                 lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1)

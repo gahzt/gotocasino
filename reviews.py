@@ -1,6 +1,6 @@
 from common import page
 
-LICREG = '<a href="https://www.spelinspektionen.se/licensregister/">Spelinspektionens licensregister</a>'
+LICREG = '<a href="https://www.spelinspektionen.se/licens-o-tillstand/licensregister/">Spelinspektionens licensregister</a>'
 
 OTTO_BODY = f'''
 <p>Otto Casino är ett casino med svensk licens där du loggar in med BankID och kan börja spela utan att fylla i något registreringsformulär. Här går vi igenom licens, välkomsterbjudande, betalningar och spelutbud, med uppgifter hämtade från Ottos egna sidor.</p>
