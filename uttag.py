@@ -30,7 +30,7 @@ BODY = '''
 
 <h2>Checklista för snabbast möjliga uttag</h2>
 <ol>
-<li>Välj ett casino med svensk licens. Kontrollera licensen i <a href="https://www.spelinspektionen.se/licensregister/">Spelinspektionens licensregister</a>.</li>
+<li>Välj ett casino med svensk licens. Kontrollera licensen i <a href="https://www.spelinspektionen.se/licens-o-tillstand/licensregister/">Spelinspektionens licensregister</a>.</li>
 <li>Sätt in och ta ut med samma snabba metod, helst Trustly eller Swish.</li>
 <li>Verifiera kontot direkt efter registreringen, inte när du vill ta ut pengar.</li>
 <li>Tacka nej till bonusar med omsättningskrav om du vill kunna ta ut när som helst.</li>

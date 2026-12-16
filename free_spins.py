@@ -45,7 +45,7 @@ BODY = '''
 
 <h2>Checklista innan du tackar ja</h2>
 <ol>
-<li>Kontrollera att casinot har svensk licens i <a href="https://www.spelinspektionen.se/licensregister/">Spelinspektionens licensregister</a>.</li>
+<li>Kontrollera att casinot har svensk licens i <a href="https://www.spelinspektionen.se/licens-o-tillstand/licensregister/">Spelinspektionens licensregister</a>.</li>
 <li>Läs omsättningskravet och vad det gäller: vinsten, bonusen eller även insättningen.</li>
 <li>Se hur länge erbjudandet gäller och hur länge du har på dig att omsätta.</li>
 <li>Kolla maxinsatsen medan bonusen är aktiv. Spelar du över den kan vinsterna strykas.</li>
