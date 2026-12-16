@@ -2,7 +2,7 @@ import json, html, re
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
 
-NAV = '<div class="hdr-r"><a href="/nya-casinon/" style="color:#e8ebf3;font-weight:700">Nya casinon</a><a href="/#utforska">Alla kategorier</a><a href="/alla-casinon/">Casinon A–Ö</a></div>'
+NAV = '<div class="hdr-r"><a href="/nya-casinon/" style="background:#FF8A00;color:#1a1100;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">Nya casinon</a><a href="/#utforska">Alla kategorier</a><a href="/alla-casinon/">Casinon A–Ö</a></div>'
 
 
 # Länkar till alla guider i sidfoten på varje sida, så att Google hittar dem från alla sidor.

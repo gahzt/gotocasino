@@ -126,15 +126,19 @@ def nya_sektion():
             f'<a class="rev" href="{rev}">Recension</a></div>'
             '<p class="rgl">18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · <a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p></li>')
     return ('<section class="nyas" id="nya-casinon"><div class="nyah"><h2>Nya casinon med svensk licens</h2>'
-            '<a href="/nya-casinon/">Se alla nya casinon →</a></div>'
+            '</div>'
             '<p class="nyai">Nyare casinon vi har granskat. Licensen kontrollerad hos Spelinspektionen och villkoren lästa 16 december 2026.</p>'
-            '<ul class="ncs">' + "".join(out) + '</ul></section>\n')
+            '<ul class="ncs">' + "".join(out) + '</ul>'
+            f'<a class="cta nyall" href="/nya-casinon/">Se alla {len(NYA)} nya casinon →</a></section>\n')
 
 
 NYA_CSS = (".nytt{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;"
            "font:800 11px/1.5 system-ui;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle}"
            ".nyas{margin:18px 0 8px}.nyah{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}"
-           ".nyah h2{margin:0;font:800 22px system-ui}.nyah a{color:var(--acc);font-weight:700;text-decoration:none}"
+           ".nyah h2{margin:0;font:800 24px system-ui}"
+           ".nyall{display:block;max-width:420px;margin:16px auto 0;text-align:center;padding:14px 20px;border-radius:12px;font:800 18px system-ui;text-decoration:none}"
+           ".nystrip{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#132a1e;border:2px solid #16a34a;"
+           "color:#fff;font:700 16px system-ui;text-decoration:none}.nystrip .nytt{margin:0}.nystrip b{margin-left:auto;color:#4ade80;font-size:20px}.nystrip:hover{background:#173723}"
            ".nyai{color:var(--mut);font-size:14px;margin:4px 0 12px}"
            ".ncs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}"
            ".nc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}"
@@ -152,7 +156,10 @@ f.MENU = [(t, i) for t, i in f.MENU if i]
 h = f.build_i()
 
 # Nya casinon överst, före filter och topplista
-h = h.replace('<section class="hero">', nya_sektion() + '<section class="hero">', 1)
+h = h.replace('<section class="sec" id="utforska">', nya_sektion() + '<section class="sec" id="utforska">', 1)
+# Tydlig genväg till nya casinon mellan filtren och topplistan
+h = h.replace('<div class="bar" id="topplista">', '<a class="nystrip" href="/nya-casinon/"><span class="nytt">Nytt</span> '
+              + f'{len(NYA)} nya casinon med svensk licens – se dem här <b>→</b></a>\n<div class="bar" id="topplista">', 1)
 h = h.replace("</style>", NYA_CSS + "</style>", 1)
 
 # Bort med förslagsbannern
@@ -202,7 +209,7 @@ h = re.sub(r'<section class="sec" id="a-o">.*?</section>', '', h, count=1, flags
 h = h.replace('href="#a-o"', 'href="/alla-casinon/"')
 # "Nya casinon" först i menyn
 h = h.replace('<div class="hdr-r"><a href="#utforska">', '<div class="hdr-r"><a class="hn" href="/nya-casinon/">Nya casinon</a><a href="#utforska">', 1)
-h = h.replace("</style>", ".hdr-r a.hn{color:var(--ink);font-weight:700}</style>", 1)
+h = h.replace("</style>", "header{padding-bottom:10px}.hdr-r a.hn{display:inline-block;background:var(--acc);color:#1a1100;font-weight:800;padding:7px 14px;border-radius:999px}.hdr-r a.hn:hover{background:var(--acc2);color:#1a1100}</style>", 1)
 h = h.replace('<a href="/kontakt.html">Kontakt</a>', '<a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a>', 1)
 # Alla casinon visas direkt (ingen "Visa fler"-knapp)
 h = h.replace('<button class="showmore" id="more" type="button">Visa fler casinon</button>', '')
