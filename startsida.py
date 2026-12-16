@@ -200,7 +200,8 @@ for k, n in counts.items():
 
 # Annonsrad + stjärnfotnot, kategorietiketter
 h = h.replace("<strong>Reklam:</strong> annonslänkar förekommer. Vi kan få ersättning, men det påverkar inte vilka casinon som visas. 18+.",
-              "<strong>Reklam:</strong> Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. Det påverkar inte rangordningen. 18+.", 1)
+              '<strong>Reklam:</strong> <span class="adl">Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem. Det påverkar inte rangordningen.</span>'
+              '<span class="ads">Annonslänkar, påverkar inte rangordningen.</span> 18+.', 1)
 h = h.replace("</style>", ".bar h1 .hc{font-weight:600}.lr .of .tm{display:block;font:400 12px/1.4 system-ui;color:var(--mut);margin-top:6px}</style>", 1)
 
 h = h.replace("</style>", ".tr{font-weight:700;margin-left:6px;opacity:.85}.tr.up{color:#4ade80}.tr.dn{color:#f87171}</style>", 1)
@@ -217,6 +218,28 @@ h = h.replace("let lim=9;", "let lim=1e9;").replace("lim=9;upd();", "upd();")
 h = h.replace("document.getElementById('more').hidden=n<=lim;", "")
 h = h.replace("document.getElementById('more').addEventListener('click',()=>{lim+=9;upd();});", "")
 assert "'more'" not in h and "showmore\" id" not in h
+# Mobil (Manne 16 dec): casinon ska synas på första skärmen. Bara under 600 px, datorn oförändrad.
+MOBIL_CSS = """.ads{display:none}
+@media (max-width:600px){
+.ad{padding:5px 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adl{display:none}.ads{display:inline}
+header{flex-wrap:nowrap;padding:8px 0 0;gap:10px}.logo{font-size:17px;flex-shrink:0}
+.hdr-r{display:flex;gap:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r::-webkit-scrollbar{display:none}
+.hdr-r a.hn{padding:5px 11px}
+.hero{padding:8px 0 0}.filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}
+.f{flex:0 0 auto;font:700 14px system-ui;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.nystrip{margin:8px 0 0;padding:8px 12px;font:700 14px/1.3 system-ui;border-width:1.5px}.nystrip .nytt{font-size:11px;padding:1px 7px;margin:0}
+.bar{margin:10px 0 8px;flex-wrap:nowrap}.bar h1{font-size:14px;margin:0}.bar label{font-size:13px;white-space:nowrap}.bar select{padding:4px 6px;font-size:13px}
+.cards{gap:8px}
+.card.lr{grid-template-columns:48px 1fr auto;grid-template-areas:"logo info cta" "offer offer offer" "foot foot foot";gap:4px 10px;padding:10px 12px 0;border-radius:12px}
+.lr .lg{height:44px;font-size:9px;border-radius:8px;padding:2px;line-height:1.1;overflow:hidden}
+.lr .inf h3{font-size:16px;margin:0 0 1px}.lr .ck{font-size:12px;line-height:1.4}.lr .ck li:nth-child(n+2){display:none}
+.lr .cw{gap:3px;align-items:stretch}.lr .cta{padding:9px 14px;text-align:center}.lr .cta small{font:800 15px system-ui;opacity:1}.lr .cta b{display:none}
+.lr .rev{font-size:11px;padding:3px;background:none;text-decoration:underline}.lr .rev.muted{display:none}
+.lr .of{font-size:15px;line-height:1.3}.lr .of.muted{font-size:12px}.lr .of .tm{font-size:11px;margin-top:2px}
+.lr .ft{margin:4px -12px 0;padding:5px 12px;font-size:11px;gap:2px 10px;border-radius:0 0 12px 12px}.lr .ft .rgl{font-size:11px}
+}
+"""
+h = h.replace("</style>", MOBIL_CSS + "</style>", 1)
 import common
 h = common.add_footlinks(h)
 open("index.html", "w", encoding="utf-8").write(h)
