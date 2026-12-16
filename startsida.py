@@ -133,6 +133,13 @@ for c in f.CASINOS:
              bonus="", fs=False, nowager=False, bonus_kr=None, bsort=1, terms="", pays="", checked="")
     if v:
         c.update(v)
+    # Sortering "Högst bonus": kronor först, sedan antal free spins, sedan lägst omsättningskrav.
+    if c["bonus_kr"]:
+        fs_n = re.search(r"(\d+) free spins", c["bonus"])
+        wagers = [int(x) for x in re.findall(r"(\d+)x", c["terms"])]
+        spins = int(fs_n.group(1)) if fs_n else 0
+        wager = min(max(wagers), 99) if wagers else 99
+        c["bsort"] = -(c["bonus_kr"] * 100000 + spins * 100 + (99 - wager))
 
 # Fakta från casinonas egna startsidor (kontrollerat i webbläsare 15 dec 2026):
 # betalmetoder (text/logotyper), BankID och utbud. Bara det som syns på sajten.
