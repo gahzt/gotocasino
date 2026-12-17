@@ -41,9 +41,9 @@ C = [
     ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
     ("ComeOn", 40500, True, False, "0–2 bankdagar", 2880, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, "/recensioner/comeon/"),
     ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, None),
-    ("Speedy Casino", 40500, True, False, "Några minuter", 10, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
+    ("Speedy Casino", 40500, True, False, "Direkt med Swish", 5, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
     ("Cherry Casino", 33100, True, False, "Okänt", 9999, 100, "100 % upp till 1 500 kr", False, False, None, "/recensioner/cherry-casino/"),
-    ("Svenska Spel Casino", 33100, True, False, "Nästan direkt", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, "/recensioner/svenska-spel-casino/"),
+    ("Svenska Spel Casino", 33100, True, False, "Direkt med Swish", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, "/recensioner/svenska-spel-casino/"),
     ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, None),
     ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, "/recensioner/gogo-casino/"),
     ("Jalla Casino", 27100, True, True, "Direkt med Swish", 5, 100, "100 free spins vid insättning av 200 kr", False, True, None, "/recensioner/jalla-casino/"),
@@ -53,10 +53,10 @@ C = [
     ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", "/recensioner/svajpa/"),
     ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", None),
     ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", "/recensioner/snurr-casino/"),
-    ("Reviant", 0, False, False, "Okänt", 9999, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", "/recensioner/reviant/"),
+    ("Reviant", 0, True, False, "0–2 bankdagar", 2880, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", "/recensioner/reviant/"),
     ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", None),
     ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", None),
-    ("Lodur", 0, True, False, "Okänt", 9999, 100, "", False, False, "jan 2026", "/recensioner/lodur/"),
+    ("Lodur", 0, True, False, "Minuter med Swish", 15, 100, "", False, False, "jan 2026", "/recensioner/lodur/"),
 ]
 KEYS = ["name", "vol", "swish", "nokonto", "uttag", "uttag_min", "mindep", "bonus", "nowager", "fs", "new", "review"]
 CASINOS = [dict(zip(KEYS, c)) for c in C]

@@ -67,20 +67,21 @@ OTTO_FAQ = [
 ]
 
 SPEEDY_BODY = f'''
-<p>Speedy Casino är ett casino med svensk licens som ingår i Paf-koncernen. Du skapar konto med mobilt BankID och sätter in med bland annat Swish och Trustly. Här går vi igenom licens, välkomstbonus, betalningar och spelutbud, med uppgifter hämtade från Speedys egna sidor.</p>
+<p>Speedy Casino är ett casino med svensk licens som ingår i Paf-koncernen. Du skapar konto med mobilt BankID och sätter in med Swish, Zimpler eller Apple Pay. Här går vi igenom licens, välkomstbonus, betalningar och spelutbud, med uppgifter hämtade från Speedys egna sidor.</p>
 
 <div class="tablewrap"><table class="facts">
 <tbody>
 <tr><th scope="row">Licenshavare</th><td>Speedy Originals Ltd (Malta), del av Paf-koncernen</td></tr>
 <tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si2605, giltig 26 april 2026 – 25 april 2031</td></tr>
 <tr><th scope="row">Inloggning</th><td>Mobilt BankID</td></tr>
-<tr><th scope="row">Betalmetoder</th><td>Swish och Trustly, samt Zimpler och Apple Pay för insättning</td></tr>
-<tr><th scope="row">Uttagstid enligt casinot</th><td>Ingen exakt tid anges</td></tr>
+<tr><th scope="row">Betalmetoder</th><td>Swish och Zimpler för insättning och uttag, Apple Pay för insättning</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Swish: direkt. Zimpler: direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag</td></tr>
+<tr><th scope="row">Minsta insättning / uttag</th><td>100 kr / 200 kr</td></tr>
 <tr><th scope="row">Välkomsterbjudande</th><td>100 % upp till 1 000 kr på första insättningen</td></tr>
 <tr><th scope="row">Spelutbud</th><td>Drygt 7 000 slots, cirka 355 livespel och 84 bordsspel</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Livechatt och e-post, alla dagar 08–24</td></tr>
 </tbody></table></div>
-<p class="note">Kontrollerat mot speedycasino.com 6 december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Kontrollerat mot speedycasino.com 6 december 2026 och Speedys hjälpcenter 17 december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Speedy Casino drivs av Speedy Originals Ltd, ett maltesiskt bolag i Paf-koncernen. Den svenska licensen förnyades i april 2026 och gäller till 25 april 2031. Licensen omfattar både casino och betting. Speedy är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
@@ -90,8 +91,8 @@ SPEEDY_BODY = f'''
 <p><strong>Vår bedömning:</strong> En full bonus på 1 000 kr ska spelas om för 30 000 kr. Med 96 % återbetalning är den förväntade förlusten på den omsättningen ungefär 1 200 kr, alltså mer än själva bonusen. Bonusen ger mer speltid, men den som vill kunna ta ut pengar fritt bör avstå. Läs villkoren i kassan innan du sätter in, eftersom de kan ändras.</p>
 
 <h2>Insättning och uttag</h2>
-<p>Du sätter in med Swish, Trustly, Zimpler eller Apple Pay och tar ut till den betalmetod eller det bankkonto du har registrerat. Speedy lovar snabba utbetalningar men anger ingen exakt tid i sina villkor. Där står också att uttag kan dröja om casinot behöver kontrollera dina uppgifter, till exempel att betalmetoden är din eller var pengarna kommer ifrån.</p>
-<p>Enligt villkoren kan transaktionsavgifter dras från spelkontot. Lägsta uttagsbelopp anges inte på de sidor vi har läst. Kontrollera detta i kassan.</p>
+<p>Enligt Speedys hjälpcenter sätter du in med Swish, Zimpler eller Apple Pay och tar ut med Swish eller Zimpler. Speedys egen Swish-guide nämner Trustly för banköverföringar, men i hjälpcentret är det Zimpler som gäller. Minsta insättning är 100 kr och minsta uttag 200 kr.</p><ul class="plain"><li><strong>Swish:</strong> uttag hanteras direkt.</li><li><strong>Zimpler:</strong> direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna. Till Danske Bank, SEB, Länsförsäkringar, Skandiabanken, ICA Banken och andra banker tar det 1 bankdag.</li></ul><p>Större uttag kan dröja något på grund av säkerhetskontroller. I villkoren står också att uttag kan dröja om casinot behöver kontrollera dina uppgifter, till exempel att betalmetoden är din eller var pengarna kommer ifrån.</p>
+<p>Enligt villkoren kan transaktionsavgifter dras från spelkontot. Kontrollera detta i kassan.</p>
 
 <h2>Spelutbud</h2>
 <p>Speedy har ett av de större utbuden bland svenska casinon: drygt 7 000 slots, cirka 355 livespel och 84 bordsspel när vi kontrollerade. Spelen kommer från bland andra NetEnt, Play'n GO, Quickspin, ELK Studios, Pragmatic Play, Relax Gaming, Hacksaw Gaming, Yggdrasil, Red Tiger, Playtech och Evolution.</p>
@@ -103,14 +104,14 @@ SPEEDY_BODY = f'''
 <ul class="plain">
 <li><strong>+</strong> Svensk licens förnyad till 2031, del av Paf-koncernen</li>
 <li><strong>+</strong> Mycket stort spelutbud</li>
-<li><strong>+</strong> Swish och Trustly, kom igång med mobilt BankID</li>
+<li><strong>+</strong> Uttag med Swish direkt, kom igång med mobilt BankID</li>
 <li><strong>+</strong> Kundtjänst alla dagar till midnatt</li>
 <li><strong>−</strong> Bonusen har 30x omsättningskrav</li>
-<li><strong>−</strong> Ingen exakt uttagstid eller lägsta uttagsbelopp på de sidor vi har läst</li>
+<li><strong>−</strong> Minsta uttag är 200 kr, och Zimpler-uttag till vissa banker tar 1 bankdag</li>
 </ul>
 
 <h2>Sammanfattning</h2>
-<p>Speedy Casino passar dig som vill ha ett stort spelutbud hos ett etablerat bolag och betala med Swish eller Trustly. Välkomstbonusen är enkel men har ett omsättningskrav som gör den svår att få ut pengar från. Speedy ligger på plats 17 på vår <a href="/#topplista">topplista</a> över de mest sökta casinona i Sverige.</p>
+<p>Speedy Casino passar dig som vill ha ett stort spelutbud hos ett etablerat bolag och betala med Swish. Välkomstbonusen är enkel men har ett omsättningskrav som gör den svår att få ut pengar från. Speedy ligger på plats 17 på vår <a href="/#topplista">topplista</a> över de mest sökta casinona i Sverige.</p>
 '''
 
 SPEEDY_FAQ = [
@@ -121,7 +122,7 @@ SPEEDY_FAQ = [
     ("Vilken välkomstbonus har Speedy Casino?",
      "Nya spelare får 100 procent upp till 1 000 kr på första insättningen. Enligt bonusvillkoren är minsta insättning 100 kr och omsättningskravet 30 gånger bonusen. Kontrollera aktuella villkor hos Speedy."),
     ("Hur tar jag ut pengar från Speedy Casino?",
-     "Du tar ut till den betalmetod eller det bankkonto du har registrerat, till exempel via Swish eller Trustly. Speedy anger ingen exakt uttagstid, och första uttaget kan dröja om casinot behöver kontrollera dina uppgifter."),
+     "Du tar ut med Swish eller Zimpler. Enligt Speedys hjälpcenter hanteras Swish-uttag direkt, och Zimpler-uttag är direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag. Minsta uttag är 200 kr."),
     ("När har Speedy Casinos kundtjänst öppet?",
      "Kundtjänsten har öppet alla dagar mellan 08.00 och 00.00 via livechatt och e-post."),
 ]
@@ -143,10 +144,10 @@ def speedy():
     return page(
         "/recensioner/speedy-casino/",
         f"Speedy Casino recension {YEAR} – bonus, uttag och licens | GoToCasino.se",
-        "Speedy Casino recension: svensk licens till 2031, del av Paf, över 7 000 slots, Swish och Trustly och 100 % bonus upp till 1 000 kr.",
+        "Speedy Casino recension: svensk licens till 2031, del av Paf, över 7 000 slots, uttag med Swish direkt och 100 % bonus upp till 1 000 kr.",
         f"Speedy Casino recension {YEAR}",
         "Speedy Casino recension",
-        "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
+        "Uppdaterad 17 december 2026 · Uppgifter kontrollerade mot casinots egna sidor och hjälpcenter",
         SPEEDY_BODY, SPEEDY_FAQ,
         crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), ("Speedy Casino", "/recensioner/speedy-casino/")])
 
