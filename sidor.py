@@ -70,7 +70,7 @@ print("Recensioner påfyllda:", recension_extra.run([p for p in PAGES if p.start
 for p in STATIC:
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
-    s = re.sub(r"style\.css\?v=\d+", "style.css?v=7", s)
+    s = re.sub(r"style\.css\?v=\d+", "style.css?v=8", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
     s = s.replace('href="/#metod">Så rankar vi', 'href="/sa-rankar-vi/">Så rankar vi')
     s = common.add_footlinks(s)
