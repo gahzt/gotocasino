@@ -176,10 +176,10 @@ def liknande(path, name, a, all_):
     scored.sort()
     cards = []
     for _, n, p, shared in scored[:3]:
-        top = sorted(shared, key=lambda k: -FEATURES[k][0])[:2]
+        top = sorted(shared, key=lambda k: (-FEATURES[k][0], k))[:2]
         why = ("Också " + _join([FEATURES[k][1] for k in top]) + ".") if top else "Också svensk licens."
         cards.append(f'<li><a href="{p}"><strong>{html.escape(n)}</strong></a><br>{why} <a href="{p}">Läs recensionen →</a></li>')
-    cats = [FEATURES[k][2] for k in sorted(mine, key=lambda k: -FEATURES[k][0]) if FEATURES[k][2]][:4]
+    cats = [FEATURES[k][2] for k in sorted(mine, key=lambda k: (-FEATURES[k][0], k)) if FEATURES[k][2]][:4]
     see = (" · ".join(f'<a href="{u}">{t}</a>' for t, u in cats) + " · ") if cats else ""
     return (f"<h2>Liknande casinon</h2>\n<p>Gillar du {html.escape(name)}? De här casinona har mest gemensamt med det:</p>\n"
             f'<ul class="similar">{"".join(cards)}</ul>\n'
