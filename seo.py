@@ -54,6 +54,7 @@ def fix(s):
 
 
 def run():
+    today = datetime.date.today().isoformat()
     locs = re.findall(r"<loc>https://gotocasino\.se(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
     for p in locs:
         f = p.lstrip("/")

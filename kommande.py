@@ -4,11 +4,8 @@ from common import page
 
 # namn, webbadress (text, ingen länk), licenshavare, licens enligt registret, status på sajten
 KOMMANDE = [
-    ("Casinolinjen", "casinolinjen.se", "Casinolinjen Sweden LTD (Malta)",
-     "Kommersiellt online och vadhållning, 17 november 2026 – 16 november 2031",
-     "Sajten visar en väntesida: lanseringen förbereds och de sista bitarna läggs på plats."),
     ("CasinoFruit", "casinofruit.com", "Casinolinjen Sweden LTD (Malta)",
-     "Samma licens som Casinolinjen, 17 november 2026 – 16 november 2031",
+     "Samma licens som Casinolinjen (nr 26Si612), 17 november 2026 – 16 november 2031",
      "Sajten svarade inte när vi besökte den."),
     ("One Casino", "onecasino.se", "Antenor Services Limited (Malta)",
      "Kommersiellt online och vadhållning, 17 september 2026 – 16 september 2031",
@@ -26,7 +23,7 @@ def rows():
                    f'<tr><th scope="row">Webbadress</th><td>{site}</td></tr>'
                    f'<tr><th scope="row">Licenshavare</th><td>{holder}</td></tr>'
                    f'<tr><th scope="row">Svensk licens</th><td>{lic}</td></tr>'
-                   f'<tr><th scope="row">Status 16 december</th><td>{status}</td></tr>'
+                   f'<tr><th scope="row">Status 17 december</th><td>{status}</td></tr>'
                    f'</tbody></table></div></li>')
     return '<ul class="cards">' + "".join(out) + "</ul>"
 
@@ -37,10 +34,10 @@ BODY = f'''
 <h2>Kommande casinon med svensk licens</h2>
 <p>Vi länkar inte till casinona förrän de är öppna och vi har kontrollerat vad de erbjuder.</p>
 {rows()}
-<p class="note">Licenserna kontrollerade i Spelinspektionens licensregister och sajterna besökta 16 december 2026. Casinon utan svensk licens tar vi aldrig med.</p>
+<p class="note">Licenserna kontrollerade i Spelinspektionens licensregister och sajterna besökta 17 december 2026. Casinon utan svensk licens tar vi aldrig med.</p>
 
 <h2>Nyligen lanserade casinon</h2>
-<p>Bland nyare casinon som redan är öppna har vi recenserat <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/mega-riches/">Mega Riches</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/svajpa/">Svajpa</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/reviant/">Reviant</a>. Se hela listan med licensdatum på <a href="/nya-casinon/">nya casinon 2026</a>.</p>
+<p>Bland nyare casinon som redan är öppna har vi recenserat <a href="/recensioner/casinolinjen/">Casinolinjen</a> (har nyss öppnat), <a href="/recensioner/storspelare/">Storspelare</a>, <a href="/recensioner/bingo-com/">Bingo.com</a>, <a href="/recensioner/wunderino/">Wunderino</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/mega-riches/">Mega Riches</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/svajpa/">Svajpa</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/reviant/">Reviant</a>. Se hela listan med licensdatum på <a href="/nya-casinon/">nya casinon 2026</a>.</p>
 
 <h2>Hur vet man att ett nytt casino är lagligt?</h2>
 <ul class="plain">
@@ -55,7 +52,7 @@ BODY = f'''
 
 FAQ = [
     ("Vilka nya casinon öppnar snart?",
-     "Casinolinjen, CasinoFruit och One Casino har fått svensk licens under hösten 2026 men har inte öppnat än. Los Vegas Casino finns under SuprPlays licens och visar att det snart öppnar i Sverige."),
+     "CasinoFruit och One Casino har fått svensk licens under hösten 2026 men har inte öppnat än. Systersajten Casinolinjen öppnade i december. Los Vegas Casino finns under SuprPlays licens och visar att det snart öppnar i Sverige."),
     ("Får jag spela på ett casino som inte har lanserat?",
      "Nej, sajterna tar inte emot spelare än. Vänta tills casinot har öppnat och kontrollera att webbadressen finns i Spelinspektionens licensregister."),
     ("Hur hittar ni kommande casinon?",
@@ -67,9 +64,9 @@ def build():
     return page(
         "/kommande-casinon/",
         "Kommande casinon 2027 – nya licenser som snart öppnar | GoToCasino.se",
-        "Kommande casinon med svensk licens: Casinolinjen, CasinoFruit, One Casino och Los Vegas har fått licens men inte öppnat. Vi bevakar registret.",
+        "Kommande casinon med svensk licens: CasinoFruit, One Casino och Los Vegas har fått licens men inte öppnat. Vi bevakar registret.",
         "Kommande casinon 2027",
         "Kommande casinon",
-        "Uppdaterad 16 december 2026 · Kontrollerat mot Spelinspektionens licensregister",
+        "Uppdaterad 17 december 2026 · Kontrollerat mot Spelinspektionens licensregister",
         BODY, FAQ,
         crumbs=[("Start", "/"), ("Nya casinon", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/")])
