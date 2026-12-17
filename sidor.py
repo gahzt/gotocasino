@@ -2,7 +2,7 @@
 import json
 import re
 import listor, recensioner, common, reviews, reviews2, reviews3, reviews4, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider, kategorier
-import mest_googlade, licenstracker
+import mest_googlade, licenstracker, guide_omsattning
 
 PAGES = {
     **reviews2.builders(),
@@ -20,6 +20,7 @@ PAGES = {
     "/casino-lag-insattning/": kategorier.build_lag,
     "/casino-med-zimpler/": kategorier.build_zimpler,
     "/casino-bonus/": kategorier.build_bonus,
+    "/omsattningskrav/": guide_omsattning.build,
     "/betalmetoder/": kategorier.build_betalmetoder,
     "/vilket-casino-vinner-man-mest-pa/": kategorier.build_rtp,
     "/alla-casinon/": alla_casinon.build,

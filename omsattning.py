@@ -54,7 +54,7 @@ BODY = f'''
 <tr><th scope="row">30x</th><td>30 000 kr</td><td>ca 1 200 kr</td></tr>
 <tr><th scope="row">35x</th><td>35 000 kr</td><td>ca 1 400 kr</td></tr>
 </tbody></table></div>
-<p>Vid 30x eller mer är den förväntade förlusten större än själva bonusen. Bonusen ger mer speltid, men räkna inte med att den är gratis pengar. Siffrorna är genomsnitt, och ett enskilt spelpass kan gå både bättre och sämre.</p>
+<p>Vid 30x eller mer är den förväntade förlusten större än själva bonusen. Bonusen ger mer speltid, men räkna inte med att den är gratis pengar. Siffrorna är genomsnitt, och ett enskilt spelpass kan gå både bättre och sämre. Vill du räkna på ett visst erbjudande, använd räknaren i vår guide om <a href="/omsattningskrav/">omsättningskrav</a>.</p>
 
 <h2>Tre sätt att spela utan omsättningskrav</h2>
 <ul class="plain">

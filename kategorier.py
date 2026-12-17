@@ -291,7 +291,7 @@ def build_bonus():
 <li><strong>Spel som räknas.</strong> Live casino och bordsspel räknas ofta lägre eller inte alls.</li>
 <li><strong>Åldersgräns.</strong> Några casinon ger bara bonus till spelare över 20 eller 25 år.</li>
 </ul>
-<p>Räkna med att en bonus med högt omsättningskrav i snitt kostar mer än den ger. Se vår uträkning på sidan <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<p>Räkna med att en bonus med högt omsättningskrav i snitt kostar mer än den ger. Räkna på erbjudandena ovan i vår guide om <a href="/omsattningskrav/">omsättningskrav</a>, eller hitta casinon <a href="/casino-utan-omsattningskrav/">utan omsättningskrav</a>.</p>
 
 <h2>Regler för bonus i Sverige</h2>
 <p>Enligt spellagen (14 kap. 9 §) får ett casino med svensk licens bara erbjuda bonus första gången du spelar hos dem. Det finns alltså inga lojalitetsbonusar, cashback eller veckobonusar hos svenska casinon. Bonusen får inte vara villkorad på ett otydligt sätt, och du ska alltid kunna tacka nej.</p>
