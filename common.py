@@ -12,7 +12,7 @@ NAV = '<div class="hdr-r"><a href="/#nya-casinon" style="background:#FF8A00;colo
 
 # Länkar till alla guider i sidfoten på varje sida, så att Google hittar dem från alla sidor.
 FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/">Alla recensioner</a> · <a href="/mest-googlade-casinon/">Mest googlade casinon</a> · '
-             '<a href="/nya-casinon/">Nya casinon</a> · <a href="/kommande-casinon/">Kommande casinon</a> · '
+             '<a href="/nya-casinon/">Nya casinon</a> · <a href="/kommande-casinon/">Kommande casinon</a> · <a href="/casinolicenser/">Licenstracker</a> · '
              '<a href="/casino-med-trustly/">Casino med Trustly</a> · <a href="/casino-med-swish/">Casino med Swish</a> · '
              '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-bankid/">Casino med BankID</a> · <a href="/casino-utan-konto/">Casino utan konto</a> · <a href="/casino-med-zimpler/">Casino med Zimpler</a> · <a href="/casino-lag-insattning/">Låg insättning</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
              '<a href="/casino-utan-omsattningskrav/">Utan omsättningskrav</a> · <a href="/free-spins/">Free spins</a> · '

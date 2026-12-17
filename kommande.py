@@ -38,7 +38,7 @@ BODY = f'''
 <p class="note">Licenserna kontrollerade i Spelinspektionens licensregister och sajterna besökta 17 december 2026. Casinon utan svensk licens tar vi aldrig med.</p>
 
 <h2>Nyligen lanserade casinon</h2>
-<p>Bland nyare casinon som redan är öppna har vi recenserat <a href="/recensioner/casinolinjen/">Casinolinjen</a> (har nyss öppnat), <a href="/recensioner/storspelare/">Storspelare</a>, <a href="/recensioner/bingo-com/">Bingo.com</a>, <a href="/recensioner/wunderino/">Wunderino</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/mega-riches/">Mega Riches</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/svajpa/">Svajpa</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/reviant/">Reviant</a>. Se hela listan med licensdatum på <a href="/nya-casinon/">nya casinon 2026</a>.</p>
+<p>Bland nyare casinon som redan är öppna har vi recenserat <a href="/recensioner/casinolinjen/">Casinolinjen</a> (har nyss öppnat), <a href="/recensioner/storspelare/">Storspelare</a>, <a href="/recensioner/bingo-com/">Bingo.com</a>, <a href="/recensioner/wunderino/">Wunderino</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/mega-riches/">Mega Riches</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/svajpa/">Svajpa</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/reviant/">Reviant</a>. Se hela listan med licensdatum på <a href="/nya-casinon/">nya casinon 2026</a>. Alla nya och utgående licenser finns i vår <a href="/casinolicenser/">licenstracker</a>.</p>
 
 <h2>Hur vet man att ett nytt casino är lagligt?</h2>
 <ul class="plain">
