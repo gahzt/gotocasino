@@ -12,7 +12,7 @@ REVIEWS = {n.lower(): p for n, p in [
     ("Paf", "/recensioner/paf/"), ("Hajper", "/recensioner/hajper/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Snabbare", "/recensioner/snabbare/"),
     ("Unibet", "/recensioner/unibet/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Expekt", "/recensioner/expekt/"), ("ComeOn", "/recensioner/comeon/"), ("Cherry Casino", "/recensioner/cherry-casino/"),
     ("Svenska Spel Casino", "/recensioner/svenska-spel-casino/"), ("Körba", "/recensioner/korba/"), ("Reviant", "/recensioner/reviant/"), ("Lodur", "/recensioner/lodur/"), ("GoGo Casino", "/recensioner/gogo-casino/"), ("Jalla Casino", "/recensioner/jalla-casino/"),
-    ("BetMGM", "/recensioner/betmgm/"), ("Golden Bull", "/recensioner/golden-bull/"), ("Jubla", "/recensioner/jubla/"), ("Kungaslottet", "/recensioner/kungaslottet/"), ("Mega Riches", "/recensioner/mega-riches/"), ("One Rush", "/recensioner/one-rush/"), ("Spelklubben", "/recensioner/spelklubben/"), ("Megariches", "/recensioner/mega-riches/"),
+    ("BetMGM", "/recensioner/betmgm/"), ("Golden Bull", "/recensioner/golden-bull/"), ("Jubla", "/recensioner/jubla/"), ("Kungaslottet", "/recensioner/kungaslottet/"), ("Mega Riches", "/recensioner/mega-riches/"), ("One Rush", "/recensioner/one-rush/"), ("Spelklubben", "/recensioner/spelklubben/"), ("Casinolinjen", "/recensioner/casinolinjen/"), ("Storspelare", "/recensioner/storspelare/"), ("Bingo.com", "/recensioner/bingo-com/"), ("Wunderino", "/recensioner/wunderino/"), ("Megariches", "/recensioner/mega-riches/"),
 ]}
 
 CSS = ('<style>.azjump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.azjump a{padding:4px 9px;border-radius:8px;'

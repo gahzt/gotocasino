@@ -17,8 +17,14 @@ def cards(rows):
 # ---------- Nya casinon ----------
 # Sorterade efter när licensen går ut (senast först). Svenska licenser gäller i högst fem år.
 NYA = [
+    ("Casinolinjen", "/recensioner/casinolinjen/", "https://www.casinolinjen.se/",
+     "Licens nr 26Si612 från 17 november 2026, nyast av alla vi har granskat. BankID, Swish och Trustly, uttag med Swish direkt och minsta uttag 100 kr."),
     ("Reviant", "/recensioner/reviant/", "https://www.reviant.com/",
      "Licens nr 26Si303 från 2 april 2026. 300 % upp till 750 kr + 25 free spins med 20x omsättning, bara för spelare över 25 år."),
+    ("Storspelare", "/recensioner/storspelare/", "https://www.storspelare.se/",
+     "Ny licens nr 25Si938 från 20 januari 2026. Casino, live casino och poker. 10 free spins på Book of Dead utan insättning, 1x omsättning."),
+    ("Bingo.com", "/recensioner/bingo-com/", "https://se.bingo.com/",
+     "Ny licens nr 25Si940 från 20 januari 2026. Bingo, casino och poker. 10 free spins på Starburst utan insättning, 1x omsättning."),
     ("Lodur", "/recensioner/lodur/", "https://www.lodur.se/",
      "Licens nr 25Si2007 till 17 december 2030. Nordiskt tema och över 5 600 spel. 100 % upp till 2 500 kr med 20x omsättning på bonus plus insättning."),
     ("Mega Riches", "/recensioner/mega-riches/", "https://www.megariches.com/",
@@ -27,6 +33,8 @@ NYA = [
      "Licens till 3 mars 2030. Casino och betting med BankID, Swish och Trustly. Ingen välkomstbonus och inga avgifter. Åldersgräns 21 år."),
     ("Snurr Casino", "/recensioner/snurr-casino/", "https://www.snurrcasino.se/",
      "Licens nr 24Si2150 från 1 mars 2025. Ingen bonus alls, BankID-inloggning och uttag direkt med Swish."),
+    ("Wunderino", "/recensioner/wunderino/", "https://www.wunderino.se/",
+     "Licens nr 24Si2404 från 20 februari 2025. Över 4 000 spel, Swish och Trustly. 100 % upp till 2 000 kr med 35x omsättning på bonusen."),
     ("Körba", "/recensioner/korba/", "https://körba.se/",
      "Ny sajt från Paf på Pafs licens. Ingen välkomstbonus, Swish och Trustly och uttag med Swish direkt."),
     ("Svajpa", "/recensioner/svajpa/", "https://www.svajpa.se/",
@@ -48,6 +56,14 @@ ALDRE = [
 # Kort version för startsidans sektion "Nya casinon" (de sex första i NYA).
 # (namn, licensrad, erbjudande, villkor) – samma kontrollerade uppgifter som ovan.
 NYA_START = {
+    "Casinolinjen": ("Licens sedan 17 nov 2026", "Ingen bonus visas än",
+                     "Uttag med Swish direkt. Minsta insättning och uttag 100 kr."),
+    "Storspelare": ("Ny licens sedan 20 jan 2026", "10 free spins utan insättning",
+                    "1x omsättning på vinsterna, 60 dagar. Book of Dead, 2 kr per spinn."),
+    "Bingo.com": ("Ny licens sedan 20 jan 2026", "10 free spins utan insättning",
+                  "1x omsättning, maxinsats 25 kr, 60 dagar. Starburst, 2 kr per spinn."),
+    "Wunderino": ("Licens sedan 20 feb 2025", "100 % upp till 2 000 kr",
+                  "35x omsättning på bonusen inom 60 dagar. Minsta insättning 100 kr."),
     "Reviant": ("Licens sedan 2 apr 2026", "300 % upp till 750 kr + 25 free spins",
                 "20x omsättning, maxinsats 30 kr, 60 dagar. Bonusen bara för spelare över 25 år."),
     "Körba": ("Ny sajt från Paf", "Ingen bonus – inga omsättningskrav",
@@ -74,6 +90,10 @@ NYA_START = {
 
 # Punkter på /nya-casinon/ (från våra recensioner, lästa på casinonas egna sidor 15–16 dec 2026).
 NYA_PUNKTER = {
+    "Casinolinjen": ["BankID, Swish och Trustly", "Över 3 500 spel", "Egen jackpott, Miljonstationen"],
+    "Storspelare": ["Logga in med BankID", "Casino, live casino och poker", "Chatt 08–24"],
+    "Bingo.com": ["Bingo, casino och poker", "Logga in med BankID", "Swish-uttag oftast inom minuter"],
+    "Wunderino": ["Över 4 000 spel", "Swish och Trustly", "App för iPhone och Android"],
     "Reviant": ["BankID, Swish och Trustly", "Casino, live casino och betting", "Kundtjänst via chatt, e-post och telefon"],
     "Körba": ["Swish och Trustly", "Uttag direkt med Swish", "Slots och live casino"],
     "Svajpa": ["Swish, Trustly, Apple Pay och kort", "Uttag direkt med Swish", "Egen jackpott, Svajpa Jackpot"],
@@ -89,10 +109,11 @@ NYA_PUNKTER = {
 
 
 # Etikett per casino: bara sådant vi kan belägga (licensregistret, casinots egna sidor).
-NYA_ETIKETT = {"Reviant": "Nyast licens", "Lodur": "Över 5 600 spel", "Mega Riches": "Bonusen låser inte dina pengar",
+NYA_ETIKETT = {"Casinolinjen": "Nyast licens", "Storspelare": "Gratis free spins", "Bingo.com": "Gratis free spins",
+               "Wunderino": "Över 4 000 spel", "Reviant": "Licens april 2026", "Lodur": "Över 5 600 spel", "Mega Riches": "Bonusen låser inte dina pengar",
                "Jubla": "Inga avgifter", "Snurr Casino": "Direktuttag med Swish", "Körba": "Direktuttag med Swish",
                "Svajpa": "Utan omsättningskrav"}
-NYA_AR = {"Reviant": "Nytt 2026", "Lodur": "Nytt 2025", "Mega Riches": "Nytt 2025", "Jubla": "Nytt 2025",
+NYA_AR = {"Casinolinjen": "Nytt 2026", "Storspelare": "Ny licens 2026", "Bingo.com": "Ny licens 2026", "Wunderino": "Nytt 2025", "Reviant": "Nytt 2026", "Lodur": "Nytt 2025", "Mega Riches": "Nytt 2025", "Jubla": "Nytt 2025",
           "Snurr Casino": "Nytt 2025", "Körba": "Ny sajt", "Svajpa": "Ny sajt"}
 
 
@@ -169,21 +190,21 @@ NEW_NAMES = {n for n, *_ in NYA}
 NYA_BODY = f'''
 {NK_CSS}
 <div class="nyhero"><p>Här är de nyare casinona med svensk licens som vi har granskat. Vi har läst varje casinos egen sajt och bonusvillkor, och kontrollerat licensen hos Spelinspektionen.</p>
-<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li class="nf-lic">✓ Alla med svensk licens</li><li class="nf-lic">✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
+<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li class="nf-lic">✓ Alla med svensk licens</li><li class="nf-lic">✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16–17 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
 
 {rika_kort(NYA)}
-<p class="note">Sorterade efter hur ny licensen är. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
+<p class="note">Sorterade efter hur ny licensen är. Storspelare och Bingo.com är äldre varumärken som fick en ny svensk licens i januari 2026. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
 
 <h2 id="snabbguide">Nya casinon efter vad du letar efter</h2>
 <p>Snabb sortering av de nya casinona ovan. Uppgifterna kommer från casinonas egna sajter och villkor, kontrollerade i december 2026.</p>
 <h3 id="swish">Nya casinon med Swish</h3>
-<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a>. Snurr, Körba och Svajpa betalar dessutom ut direkt med Swish. Fler casinon med Swish finns i guiden <a href="/casino-med-swish/">casino med Swish</a>.</p>
+<p><a href="/recensioner/casinolinjen/">Casinolinjen</a>, <a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/storspelare/">Storspelare</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/wunderino/">Wunderino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a>. Casinolinjen, Snurr, Körba och Svajpa betalar dessutom ut direkt med Swish. Fler casinon med Swish finns i guiden <a href="/casino-med-swish/">casino med Swish</a>.</p>
 <h3 id="utan-bonus">Nya casinon utan bonus och omsättningskrav</h3>
-<p><a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a> har ingen välkomstbonus. Det du sätter in kan du ta ut när du vill. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<p><a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a> har ingen välkomstbonus, och <a href="/recensioner/casinolinjen/">Casinolinjen</a> visar inget erbjudande än. Det du sätter in kan du ta ut när du vill. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
 <h3 id="bankid">Nya casinon med BankID</h3>
-<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a> och <a href="/recensioner/snurr-casino/">Snurr Casino</a> visar inloggning med BankID på sin sajt.</p>
+<p><a href="/recensioner/casinolinjen/">Casinolinjen</a>, <a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/storspelare/">Storspelare</a>, <a href="/recensioner/bingo-com/">Bingo.com</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a> och <a href="/recensioner/wunderino/">Wunderino</a> visar inloggning eller registrering med BankID på sin sajt.</p>
 <h3 id="med-bonus">Nya casinon med välkomstbonus</h3>
-<p><a href="/recensioner/reviant/">Reviant</a> (300 % upp till 750 kr + 25 free spins, 20x, bara över 25 år), <a href="/recensioner/lodur/">Lodur</a> (100 % upp till 2 500 kr, 20x på bonus plus insättning) och <a href="/recensioner/mega-riches/">Mega Riches</a> (150 free spins över fem veckor). Räkna alltid ut vad omsättningskravet kostar innan du tackar ja.</p>
+<p><a href="/recensioner/reviant/">Reviant</a> (300 % upp till 750 kr + 25 free spins, 20x, bara över 25 år), <a href="/recensioner/lodur/">Lodur</a> (100 % upp till 2 500 kr, 20x på bonus plus insättning) , <a href="/recensioner/mega-riches/">Mega Riches</a> (150 free spins över fem veckor) och <a href="/recensioner/wunderino/">Wunderino</a> (100 % upp till 2 000 kr, 35x). <a href="/recensioner/storspelare/">Storspelare</a> och <a href="/recensioner/bingo-com/">Bingo.com</a> ger 10 free spins utan insättning med bara 1x omsättning. Räkna alltid ut vad omsättningskravet kostar innan du tackar ja.</p>
 
 <h2>Öppnade 2023–2024</h2>
 <p>De här casinona är inte helt nya längre, men få jämförelsesajter har granskat dem.</p>
@@ -205,11 +226,11 @@ NYA_BODY = f'''
 
 NYA_FAQ = [
     ("Vilka är de nyaste casinona i Sverige?",
-     "Bland de casinon vi har granskat är Reviant nyast, med licens från 2 april 2026. Lodur, Mega Riches, Jubla och Snurr Casino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
+     "Bland de casinon vi har granskat är Casinolinjen nyast, med licens från 17 november 2026. Reviant fick licens i april 2026 och Storspelare och Bingo.com en ny licens i januari 2026. Lodur, Mega Riches, Jubla, Snurr Casino och Wunderino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
     ("Är nya casinon säkra?",
      "Ett nytt casino med svensk licens följer samma regler som de stora: Spelpaus, insättningsgränser och skattefria vinster. Kontrollera alltid licensen i Spelinspektionens register innan du spelar."),
     ("Vilka nya casinon har Swish?",
-     "Reviant, Lodur, Jubla, Snurr Casino, Körba och Svajpa har Swish enligt sina egna sajter. Snurr, Körba och Svajpa betalar också ut direkt med Swish."),
+     "Casinolinjen, Reviant, Storspelare, Lodur, Jubla, Snurr Casino, Wunderino, Körba och Svajpa har Swish enligt sina egna sajter. Casinolinjen, Snurr, Körba och Svajpa betalar också ut direkt med Swish."),
     ("Finns det nya casinon utan bonus?",
      "Ja. Jubla, Snurr Casino, Körba och Svajpa har ingen välkomstbonus och därmed inga omsättningskrav."),
     ("Har nya casinon bättre bonusar?",
@@ -221,10 +242,10 @@ def build_nya():
     return page(
         "/nya-casinon/",
         "Nya casinon 2027 – med svensk licens och granskade villkor | GoToCasino.se",
-        "Nya casinon 2027 med svensk licens: Reviant, Lodur, Mega Riches, Jubla, Snurr, Körba och Svajpa. Vi har läst villkoren och kontrollerat licensen.",
+        "Nya casinon 2027 med svensk licens: Casinolinjen, Reviant, Storspelare, Lodur, Wunderino, Jubla och fler. Vi har läst villkoren och kontrollerat licensen.",
         "Nya casinon 2027",
         "Nya casinon 2027",
-        "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
+        "Uppdaterad 17 december 2026 · Bara casinon med svensk licens",
         NYA_BODY, NYA_FAQ,
         crumbs=[("Start", "/"), ("Nya casinon", "/nya-casinon/")])
 
