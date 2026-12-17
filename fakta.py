@@ -68,6 +68,14 @@ VERIFIED = {
         bonus="300 % upp till 750 kr + 100 free spins",
         terms="20x omsättning, minsta insättning 250 kr, 60 dagar. Bonusen från 20 år. Kontrollerat 15 dec 2026.",
         fs=True, nowager=False, pays="Swish, Trustly & kort", checked="17 december 2026", bonus_kr=750, bsort=-750),
+    "Pronto Casino": dict(swish=True, nokonto=True, uttag="Normalt inom 5 min enligt casinot", uttag_min=5, mindep=50,
+        bonus="2 gratisbet på EuroMillions (lotteribetting)",
+        terms="Gäller nya kunder som sätter in minst 50 kr. Ingen casinobonus. Bonusvillkoren gick inte att läsa på sajten. Kontrollerat 17 dec 2026.",
+        fs=False, nowager=False, pays="Swish & Trustly", checked="17 december 2026", bonus_kr=None, bsort=1),
+    "Vera&John": dict(swish=True, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=100,
+        bonus="100 % upp till 1 000 kr",
+        terms="30x omsättning på insättning + bonus, minsta insättning 100 kr, maxinsats 50 kr, 60 dagar. Kontrollerat 17 dec 2026.",
+        fs=False, nowager=False, pays="Swish & Trustly", checked="17 december 2026", bonus_kr=1000, bsort=-1000),
     "Cherry Casino": dict(swish=True, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=100,
         bonus="200 % upp till 2 000 kr",
         terms="20x omsättning på insättning + bonus, minsta insättning 100 kr, maxinsats 50 kr, 60 dagar. Kontrollerat 15 dec 2026.",
@@ -106,7 +114,7 @@ URLS = {
     "Jalla Casino": "https://www.jallacasino.se/", "Otto Casino": "https://www.ottocasino.se/",
     "Körba": "https://körba.se/", "Svajpa": "https://www.svajpa.se/", "FunkySpins": "https://www.funkyspins.com/",
     "Snurr Casino": "https://www.snurrcasino.se/", "Reviant": "https://www.reviant.com/", "Mega Fortune": "https://www.megafortune.com/",
-    "PlayKasino": "https://www.playkasino.com/se", "Lodur": "https://www.lodur.se/",
+    "PlayKasino": "https://www.playkasino.com/se", "Lodur": "https://www.lodur.se/", "Pronto Casino": "https://www.prontocasino.se/", "Vera&John": "https://www.verajohn.se/",
 }
 
 # Fakta från casinonas egna startsidor (kontrollerat i webbläsare 15 dec 2026):
