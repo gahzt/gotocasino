@@ -20,7 +20,7 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
               "/recensioner/casinostugan/", "/recensioner/snabbare/",
               "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/",
-              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/"}
+              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casinolicenser/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -177,7 +177,7 @@ FOOT = '''<footer><div class="fw">
 '''
 
 MENU = [
-    ("Casinon", [("Topplista " + MONTH, "#topplista"), (f"Nya casinon {YEAR}", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
+    ("Casinon", [("Topplista " + MONTH, "#topplista"), (f"Nya casinon {YEAR}", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Licenstracker", "/casinolicenser/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
                  ("Utan konto (BankID)", "/casino-utan-konto/"), ("Låg insättning", "/casino-lag-insattning/"), ("Mobilcasino", "/mobilcasino/"), ("Alla casinon A–Ö", "#a-o")]),
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("Zimpler", "/casino-med-zimpler/"), ("PayPal", "/casino-med-paypal/")]),
