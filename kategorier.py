@@ -130,3 +130,112 @@ def build_bankid():
                 f"Casino med BankID {YEAR}", f"Casino med BankID {YEAR}",
                 f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
                 body, faq, crumbs=[("Start", "/"), ("Casino med BankID", "/casino-bankid/")])
+
+
+# Minsta insättning enligt faktatabellen i våra recensioner (kontrollerat mot casinonas sajter 15–17 dec 2026).
+# namn: (minsta insättning, minsta uttag eller "")
+LAG_INSATTNING = {
+    "1X2": ("100 kr", "200 kr"), "BetMGM": ("100 kr", ""), "Casinolinjen": ("100 kr", "100 kr"),
+    "Cherry Casino": ("100 kr", ""), "ComeOn": ("100 kr", "100 kr"), "Kungaslottet": ("100 kr", ""),
+    "Lodur": ("100 kr", ""), "Lucky Casino": ("100 kr", ""), "Mega Riches": ("100 kr", ""),
+    "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
+    "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
+}
+
+# Zimpler enligt casinots sajt eller vår recension (december 2026).
+ZIMPLER = [
+    ("1X2", "Zimpler visas på sajten, bredvid Swish och Trustly."),
+    ("Lodur", "Swish och Zimpler."),
+    ("One Rush", "Swish, Trustly och Zimpler."),
+    ("Snurr Casino", "Swish och Zimpler. Uttag med Zimpler direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna enligt casinot."),
+    ("Speedy Casino", "Zimpler för insättning, uttag med Swish eller Trustly."),
+]
+
+
+def lista_lag():
+    rows = [(e(n), d, u or "Se casinots villkor", e(pays(n) or "Se casinots sajt"), links(n))
+            for n, (d, u) in sorted(LAG_INSATTNING.items(), key=lambda x: x[0].lower())]
+    note = (f"{len(rows)} casinon med svensk licens där vi har sett att minsta insättning är 100 kr, enligt casinots egna villkor "
+            "(december 2026). Bonusar kräver ofta en högre insättning, till exempel 200 kr.")
+    return table(["Casino", "Minsta insättning", "Minsta uttag", "Betalmetoder", ""], rows, note)
+
+
+def lista_zimpler():
+    rows = [(e(n), e(t), links(n)) for n, t in ZIMPLER]
+    note = f"{len(rows)} casinon med svensk licens som visar Zimpler på sin sajt eller i sina villkor, kontrollerat december 2026."
+    return table(["Casino", "Zimpler enligt casinot", ""], rows, note)
+
+
+def build_lag():
+    body = f'''
+<p>Vill du testa ett casino utan att sätta in mycket? Hos de flesta svenska casinon är minsta insättning 100 kr. Här är casinona med svensk licens där vi har kontrollerat att du kan börja från 100 kr, och vad du ska tänka på med bonus och uttag.</p>
+
+<h2>Casinon med insättning från 100 kr</h2>
+{lista_lag()}
+
+<h2>Finns det casinon med insättning under 100 kr?</h2>
+<p>Bland de casinon vi har granskat är 100 kr det lägsta. Casinon som skriver ut lägre belopp, till exempel 10 eller 50 kr, har oftast inte svensk licens. Spela bara hos casinon med licens från Spelinspektionen: där är du ansluten till Spelpaus och vinsterna är skattefria.</p>
+
+<h2>Låg insättning och bonus</h2>
+<p>Välkomstbonusen kräver ofta en högre första insättning än casinots minsta belopp, till exempel 200 eller 250 kr hos ComeOn. Sätter du bara in 100 kr kan du alltså gå miste om bonusen, men slipper också omsättningskraven. Paf ger 99 free spins redan från 100 kr, utan omsättningskrav. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a> och <a href="/free-spins/">free spins</a>.</p>
+
+<h2>Tänk på minsta uttag</h2>
+<p>Minsta uttag är ofta högre än minsta insättning, till exempel 200 kr hos Paf, Svajpa och Mr Vegas. Har du mindre än så på kontot kan du inte ta ut pengarna förrän saldot når gränsen. Kolla också uttagstiden i vår guide om <a href="/casino-med-snabba-uttag/">snabba uttag</a>.</p>
+
+<h2>Betala med Swish</h2>
+<p>De flesta casinon med låg insättning tar emot <a href="/casino-med-swish/">Swish</a> och <a href="/casino-med-trustly/">Trustly</a>, och du loggar in med <a href="/casino-bankid/">BankID</a>.</p>
+'''
+    faq = [
+        ("Vilket casino har lägst insättning?",
+         "Bland casinona med svensk licens som vi har granskat är 100 kr den lägsta insättningen, till exempel hos Lucky Casino, Paf, Svajpa och ComeOn."),
+        ("Kan jag få bonus med en låg insättning?",
+         "Ibland. Paf ger 99 free spins från 100 kr. Många andra kräver 200 kr eller mer för välkomstbonusen, så läs villkoren innan du sätter in."),
+        ("Varför är minsta uttag högre än minsta insättning?",
+         "Det bestämmer casinot själv. Hos till exempel Paf, Svajpa och Mr Vegas är minsta uttag 200 kr, medan minsta insättning är 100 kr."),
+        ("Är casinon med insättning under 100 kr säkra?",
+         "Vi har inte hittat något casino med svensk licens som tar emot under 100 kr. Casinon utan svensk licens saknar skydd som Spelpaus, och vinsterna kan vara skattepliktiga."),
+    ]
+    return page("/casino-lag-insattning/",
+                f"Casino med låg insättning {YEAR} – börja från 100 kr | GoToCasino.se",
+                "Casino med låg insättning: svenska licensierade casinon där du kan sätta in från 100 kr, minsta uttag och vad som gäller för bonusen.",
+                f"Casino med låg insättning {YEAR}", f"Casino med låg insättning {YEAR}",
+                f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
+                body, faq, crumbs=[("Start", "/"), ("Casino med låg insättning", "/casino-lag-insattning/")])
+
+
+def build_zimpler():
+    body = f'''
+<p>Zimpler är en svensk betaltjänst där du betalar direkt från banken och identifierar dig med BankID. Den används av flera casinon med svensk licens, ofta som ett alternativ till Swish och Trustly. Här är casinona där vi har sett Zimpler.</p>
+
+<h2>Casinon med Zimpler</h2>
+{lista_zimpler()}
+
+<h2>Så fungerar Zimpler på casino</h2>
+<ul class="plain">
+<li><strong>Välj Zimpler vid insättning.</strong> Ange beloppet och välj din bank.</li>
+<li><strong>Godkänn med BankID.</strong> Pengarna dras direkt från ditt bankkonto, utan kort.</li>
+<li><strong>Ta ut vinster.</strong> Hos vissa casinon kan du ta ut med Zimpler, hos andra bara sätta in. Snurr Casino betalar enligt sina villkor ut direkt med Zimpler till Swedbank, Nordea, Handelsbanken och Sparbankerna.</li>
+</ul>
+
+<h2>Zimpler, Swish eller Trustly?</h2>
+<p>Alla tre betalar direkt från banken och fungerar med BankID. Swish är vanligast och ger ofta snabbast uttag. Trustly finns hos nästan alla svenska casinon. Zimpler är ett bra alternativ om casinot erbjuder det. Jämför på sidorna <a href="/casino-med-swish/">casino med Swish</a> och <a href="/casino-med-trustly/">casino med Trustly</a>.</p>
+
+<h2>Kostar det något?</h2>
+<p>Det beror på casinot. Speedy Casino skriver till exempel i sina villkor att transaktionsavgifter kan dras från spelkontot. Kontrollera betalningsvillkoren hos casinot, och sätt dina insättningsgränser innan du spelar.</p>
+'''
+    faq = [
+        ("Vilka casinon har Zimpler?",
+         "Bland de casinon med svensk licens vi har granskat har 1X2, Lodur, One Rush, Snurr Casino och Speedy Casino Zimpler."),
+        ("Kan jag ta ut vinster med Zimpler?",
+         "Det beror på casinot. Hos Snurr Casino går uttag med Zimpler direkt till de stora bankerna. Hos Speedy Casino används Zimpler bara för insättning."),
+        ("Behöver jag ett konto hos Zimpler?",
+         "Nej, du identifierar dig med BankID och betalar direkt från din bank."),
+        ("Är Zimpler säkert?",
+         "Zimpler är en svensk betaltjänst som använder BankID. Betala bara hos casinon med svensk licens."),
+    ]
+    return page("/casino-med-zimpler/",
+                f"Casino med Zimpler {YEAR} – betala direkt med BankID | GoToCasino.se",
+                "Casino med Zimpler: svenska licensierade casinon som tar emot Zimpler, hur det fungerar och vilka som också betalar ut med Zimpler.",
+                f"Casino med Zimpler {YEAR}", f"Casino med Zimpler {YEAR}",
+                f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
+                body, faq, crumbs=[("Start", "/"), ("Casino med Zimpler", "/casino-med-zimpler/")])
