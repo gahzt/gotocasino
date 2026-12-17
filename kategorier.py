@@ -11,10 +11,10 @@ UPDATED = "17 december 2026"
 # Casinon där du loggar in med BankID och spelar utan vanlig registrering (Pay N Play).
 # Källa: casinots egen sajt (kontrollerat 15–17 dec 2026) och våra recensioner.
 UTAN_KONTO = [
-    ("Otto Casino", "BankID, utan separat registrering. 10 free spins utan insättning (1x omsättning)."),
+    ("Otto Casino", "BankID skapar kontot åt dig, inget formulär. 10 free spins utan insättning (1x omsättning)."),
     ("Snurr Casino", "BankID, kontot skapas direkt. Ingen välkomstbonus. Uttag med Swish direkt."),
-    ("Jalla Casino", "Pay and play: BankID och Swish eller Trustly, utan vanlig registrering."),
-    ("Hajper", "Casinot beskriver sig som Pay and Play med registrering via BankID."),
+    ("Jalla Casino", "Pay and play: BankID och Swish eller Trustly, inget registreringsformulär."),
+    ("Hajper", "Casinot beskriver sig som Pay and Play: kontot skapas via BankID."),
     ("Snabbare", "Du loggar in med BankID, sätter in med Swish eller Trustly och spelar direkt enligt casinot."),
 ]
 
@@ -31,13 +31,13 @@ UTAN_KONTO_NAMN = {n for n, _ in UTAN_KONTO}
 
 def lista_utan_konto():
     rows = [(e(n), e(t), e(pays(n) or "Se casinots sajt"), links(n)) for n, t in UTAN_KONTO]
-    note = (f"{len(rows)} casinon med svensk licens där vi har sett att du kommer igång med BankID utan vanlig registrering. "
+    note = (f"{len(rows)} casinon med svensk licens där vi har sett att du kommer igång med BankID utan att fylla i formulär. "
             f"Kontrollerat på casinonas egna sajter 15–17 december 2026. Vi fyller på när vi har kontrollerat fler.")
     return table(["Casino", "Så fungerar det", "Betalmetoder", ""], rows, note)
 
 
 def lista_bankid():
-    rows = [(e(n), "Ja, utan registrering" if n in UTAN_KONTO_NAMN else "Ja", e(pays(n) or "Se casinots sajt"), links(n))
+    rows = [(e(n), "Ja, konto skapas automatiskt" if n in UTAN_KONTO_NAMN else "Ja", e(pays(n) or "Se casinots sajt"), links(n))
             for n in BANKID]
     note = (f"{len(rows)} casinon med svensk licens som visar BankID på sin sajt eller där vi har sett det i vår granskning, "
             f"december 2026. Listan är inte komplett: nästan alla svenska casinon använder BankID, men vi listar bara det vi har kontrollerat.")
@@ -46,7 +46,7 @@ def lista_bankid():
 
 def build_utan_konto():
     body = f'''
-<p>På ett casino utan konto loggar du in med BankID och kan sätta in och spela direkt, utan att fylla i ett registreringsformulär. Det kallas ofta Pay N Play. Du har ändå ett spelkonto hos casinot, men det skapas automatiskt med uppgifterna från BankID och din bank.</p>
+<p>På ett casino utan konto loggar du in med BankID och kan sätta in och spela direkt, utan att fylla i ett registreringsformulär. Det kallas ofta Pay N Play eller casino utan registrering. Du slipper fylla i formulär, men BankID skapar ett konto åt dig automatiskt, med uppgifterna från BankID och din bank.</p>
 
 <h2>Casinon utan konto med svensk licens</h2>
 <p>Här är casinona där vi själva har sett att du kommer igång direkt med BankID. Alla har licens från Spelinspektionen.</p>
@@ -72,7 +72,7 @@ def build_utan_konto():
 '''
     faq = [
         ("Vad är ett casino utan konto?",
-         "Ett casino där du loggar in med BankID och kan spela direkt, utan registreringsformulär. Ett spelkonto skapas automatiskt med uppgifterna från BankID. Det kallas ofta Pay N Play."),
+         "Ett casino där du loggar in med BankID och kan spela direkt, utan registreringsformulär. Kallas ofta casino utan registrering. Du slipper fylla i formulär, men BankID skapar ett konto åt dig automatiskt."),
         ("Finns det casinon utan konto och utan omsättningskrav?",
          "Ja. Snurr Casino har ingen välkomstbonus alls och därmed inga omsättningskrav. Otto Casino har free spins utan insättning med bara 1x omsättning på vinsterna."),
         ("Är casino utan konto lagligt i Sverige?",
@@ -84,7 +84,7 @@ def build_utan_konto():
     ]
     return page("/casino-utan-konto/",
                 f"Casino utan konto {YEAR} – spela direkt med BankID | GoToCasino.se",
-                "Casino utan konto (Pay N Play): casinon med svensk licens där du loggar in med BankID och spelar direkt, utan registrering. Kontrollerade på casinonas egna sajter.",
+                "Casino utan konto (Pay N Play): casinon med svensk licens där du loggar in med BankID och spelar direkt. BankID skapar kontot åt dig, utan formulär.",
                 f"Casino utan konto {YEAR}", f"Casino utan konto {YEAR}",
                 f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
                 body, faq, crumbs=[("Start", "/"), ("Casino utan konto", "/casino-utan-konto/")])
@@ -100,8 +100,8 @@ def build_bankid():
 <h2>Därför använder svenska casinon BankID</h2>
 <p>Ett casino med svensk licens måste kontrollera vem du är, att du är minst 18 år och att du inte har stängt av dig via Spelpaus. Med BankID går det på några sekunder. Därför har i stort sett alla svenska casinon BankID, medan casinon utan svensk licens ofta saknar det.</p>
 
-<h2>BankID med eller utan registrering</h2>
-<p>Hos vissa casinon räcker BankID: kontot skapas automatiskt och du kan sätta in direkt. Det kallas casino utan konto eller Pay N Play. Hos andra loggar du in med BankID men fyller också i e-post och telefonnummer första gången. Se vilka som fungerar utan registrering på sidan <a href="/casino-utan-konto/">casino utan konto</a>.</p>
+<h2>BankID med eller utan formulär</h2>
+<p>Hos vissa casinon räcker BankID: kontot skapas automatiskt och du kan sätta in direkt. Det kallas casino utan konto eller Pay N Play. Hos andra loggar du in med BankID men fyller också i e-post och telefonnummer första gången. Se vilka som skapar kontot automatiskt på sidan <a href="/casino-utan-konto/">casino utan konto</a>.</p>
 
 <h2>Så kommer du igång</h2>
 <ul class="plain">
@@ -126,7 +126,7 @@ def build_bankid():
     ]
     return page("/casino-bankid/",
                 f"Casino med BankID {YEAR} – logga in snabbt och säkert | GoToCasino.se",
-                "Casino med BankID: casinon med svensk licens där du loggar in med BankID, vilka som fungerar utan registrering och hur du kommer igång.",
+                "Casino med BankID: casinon med svensk licens där du loggar in med BankID, vilka som skapar kontot automatiskt och hur du kommer igång.",
                 f"Casino med BankID {YEAR}", f"Casino med BankID {YEAR}",
                 f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
                 body, faq, crumbs=[("Start", "/"), ("Casino med BankID", "/casino-bankid/")])
