@@ -20,7 +20,7 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
               "/recensioner/casinostugan/", "/recensioner/snabbare/",
               "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/",
-              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casinolicenser/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/", "/omsattningskrav/", "/casinon-med-samma-agare/", "/recensioner/happy-casino/", "/recensioner/mr-green/", "/recensioner/bethard/", "/recensioner/funkyspins/", "/recensioner/mega-fortune/", "/recensioner/playkasino/", "/recensioner/bet365/", "/recensioner/leovegas/"}
+              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casinolicenser/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/", "/omsattningskrav/", "/casinon-med-samma-agare/", "/recensioner/happy-casino/", "/recensioner/mr-green/", "/recensioner/bethard/", "/recensioner/funkyspins/", "/recensioner/mega-fortune/", "/recensioner/playkasino/", "/recensioner/bet365/", "/recensioner/leovegas/", "/recensioner/videoslots/", "/recensioner/betsson/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -30,7 +30,7 @@ C = [
     ("Unibet", 201000, True, False, "Upp till 24 tim", 1440, 100, "", False, False, None, "/recensioner/unibet/"),
     ("Lucky Casino", 110000, True, True, "Direkt", 5, 100, "Ingen bonus, spela utan villkor", True, False, None, "/recensioner/lucky-casino/"),
     ("Expekt", 90500, True, False, "0–15 min", 15, 100, "100 % upp till 3 000 kr + 100 free spins", False, True, None, "/recensioner/expekt/"),
-    ("Videoslots", 90500, False, False, "1–5 dagar", 2880, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, None),
+    ("Videoslots", 90500, False, False, "1–5 dagar", 2880, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, "/recensioner/videoslots/"),
     ("Casinostugan", 74000, True, False, "0–2 bankdagar", 1440, 100, "100 % upp till 1 000 kr + 100 free spins", False, True, None, "/recensioner/casinostugan/"),
     ("Maria Casino", 74000, True, False, "Upp till 24 tim", 1440, 200, "", False, False, None, "/recensioner/maria-casino/"),
     ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, "/recensioner/paf/"),
@@ -38,7 +38,7 @@ C = [
     ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, "/recensioner/happy-casino/"),
     ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, "/recensioner/mr-vegas/"),
     ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, "/recensioner/snabbare/"),
-    ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
+    ("Betsson", 40500, True, False, "Okänt", 9999, 100, "100 % upp till 1 000 kr + 50 freespins", False, True, None, "/recensioner/betsson/"),
     ("ComeOn", 40500, True, False, "0–2 bankdagar", 2880, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, "/recensioner/comeon/"),
     ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, "/recensioner/mr-green/"),
     ("Speedy Casino", 40500, True, False, "Direkt med Swish", 5, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
