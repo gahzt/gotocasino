@@ -63,7 +63,7 @@ def build():
     return page(
         "/casino-med-snabba-uttag/",
         "Casino med snabba uttag 2027 – så får du ut pengarna snabbt | GoToCasino.se",
-        "Så fungerar snabba uttag på casinon med svensk licens: vilka betalmetoder som går snabbast, vad som bromsar ett uttag, nya kortregler och uttagstider hos casinon med svensk licens.",
+        "Snabba uttag på casinon med svensk licens: vilka betalmetoder som går snabbast, vad som bromsar ett uttag, nya kortregler och casinonas uttagstider.",
         "Casino med snabba uttag 2027",
         "Casino med snabba uttag",
         "Uppdaterad 16 december 2026 · Gäller casinon med svensk licens",

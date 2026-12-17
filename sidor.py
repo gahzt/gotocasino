@@ -14,6 +14,8 @@ PAGES = {
     "/casino-utan-omsattningskrav/": omsattning.build,
     "/alla-casinon/": alla_casinon.build,
     "/om-oss/": guider.build_om,
+    "/sa-rankar-vi/": guider.build_metod,
+    "/ansvarsfullt-spelande/": guider.build_ansvar,
     "/casino-skatt/": guider.build_skatt,
     "/mest-googlade-casinon/": mest_googlade.build,
     "/recensioner/otto-casino/": reviews.otto,
@@ -57,6 +59,7 @@ for p in STATIC:
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
     s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
+    s = s.replace('href="/#metod">Så rankar vi', 'href="/sa-rankar-vi/">Så rankar vi')
     s = common.add_footlinks(s)
     if p in LISTS:
         key, old, new, intro = LISTS[p]
@@ -70,3 +73,11 @@ for p in STATIC:
 common.write(".", "/recensioner/", recensioner.build([p for p in PAGES if p.startswith("/recensioner/")]))
 
 print("Undersidor byggda:", len(PAGES), "+", len(STATIC), "uppdaterade")
+
+# Sist: Open Graph, X-kort, Article-schema och titellängd på alla sidor i sitemap.xml.
+import seo
+seo.run()
+
+# Allra sist: casinolänkar via /go/ för klickmätning.
+import golinks
+golinks.run()

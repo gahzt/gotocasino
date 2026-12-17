@@ -108,7 +108,7 @@ def rika_kort(rows):
             f'<li class="nk" id="{rev.strip("/").split("/")[-1]}">' +
             (f'<span class="nk-et">★ {e(NYA_ETIKETT[name])}</span>' if name in NYA_ETIKETT else '') +
             f'<div class="nk-top"><div class="nk-lg" aria-hidden="true">{e(ini)}</div>'
-            f'<div class="nk-inf"><h3>{e(name)} <span class="nytt">{e(NYA_AR.get(name, "Nytt"))}</span></h3><p class="nk-lic">{e(lic)} · Svensk licens</p>'
+            f'<div class="nk-inf"><h3>{e(name)} <span class="nytt">{e(NYA_AR.get(name, "Nytt"))}</span></h3><p class="nk-lic">{e(lic)}<span class="nk-sv"> · Svensk licens</span></p>'
             f'<ul class="nk-ck">{pts}</ul></div>'
             f'<div class="nk-of"><p class="nk-bon">{e(offer)}</p><p class="nk-tm">{e(terms)}</p>'
             f'<a class="nk-cta" href="{e(url)}" rel="nofollow noopener" target="_blank">Till {e(name)} <b>→</b></a>'
@@ -146,6 +146,21 @@ main.text{max-width:none}
 .nk-rg{margin:14px 0 0;padding-top:10px;border-top:1px solid #2b3347;font-size:12px;color:#b4bccf}
 .nk-rg a{color:inherit}
 @media (max-width:760px){.nk-top{grid-template-columns:60px 1fr}.nk-lg{width:60px;height:60px;font-size:22px}.nk-of{grid-column:1/-1}.nk-inf h3{font-size:20px}}
+@media (max-width:600px){
+.ad{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 0}.ad .adl{display:none}.ad .ads{display:inline!important}
+header{flex-wrap:nowrap;gap:10px;padding:8px 0 0}.logo{font-size:18px;flex-shrink:0}
+.hdr-r{display:flex;gap:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r::-webkit-scrollbar{display:none}.hdr-r a:first-child{padding:5px 11px!important}
+main.text{padding-top:4px}main.text .meta{margin:4px 0}main.text h1{font-size:26px;margin:6px 0 2px}
+.nyhero{padding:10px 12px;margin:8px 0 10px;border-radius:12px}.nyhero p{font-size:13px;line-height:1.45;margin:0 0 8px}
+.nyfakta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -12px;padding:0 12px}.nyfakta::-webkit-scrollbar{display:none}
+.nyfakta li{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:4px 10px}
+.nks{margin-top:18px;gap:18px}.nk{padding:20px 12px 10px;border-radius:12px}
+.nk-top{grid-template-columns:44px 1fr;gap:8px 10px;align-items:start}.nk-lg{width:44px;height:44px;font-size:18px;border-radius:10px}
+.nk-inf h3{font-size:18px}.nk-lic{font-size:12px;margin:2px 0 4px}.nk-ck{font-size:13px;line-height:1.5}.nk-ck li:nth-child(n+3){display:none}
+.nk-bon{font-size:17px}.nk-tm{font-size:11px;margin:3px 0 8px}.nk-cta{padding:10px 14px;font-size:16px}.nk-rev{font-size:13px;margin-top:5px}
+.nk-rg{margin-top:8px;padding-top:6px;font-size:11px}
+.nyhero{background:none;border:0;padding:0;margin:8px 0 6px}.nyhero p{display:none}.nyfakta{margin:0;padding:0}.nyfakta .nf-lic{display:none}.nk-sv{display:none}
+}
 </style>"""
 
 NEW_NAMES = {n for n, *_ in NYA}
@@ -154,10 +169,21 @@ NEW_NAMES = {n for n, *_ in NYA}
 NYA_BODY = f'''
 {NK_CSS}
 <div class="nyhero"><p>Här är de nyare casinona med svensk licens som vi har granskat. Vi har läst varje casinos egen sajt och bonusvillkor, och kontrollerat licensen hos Spelinspektionen.</p>
-<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li>✓ Alla med svensk licens</li><li>✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
+<ul class="nyfakta"><li>✓ {len(NYA)} nya casinon</li><li class="nf-lic">✓ Alla med svensk licens</li><li class="nf-lic">✓ Licens eller lansering 2025–2026</li><li>✓ Villkoren lästa 16 dec 2026</li><li>✓ Skattefria vinster</li></ul></div>
 
 {rika_kort(NYA)}
 <p class="note">Sorterade efter hur ny licensen är. Körba och Svajpa är nya sajter som drivs på Pafs befintliga licens. Erbjudanden kan ändras, så läs alltid villkoren hos casinot.</p>
+
+<h2 id="snabbguide">Nya casinon efter vad du letar efter</h2>
+<p>Snabb sortering av de nya casinona ovan. Uppgifterna kommer från casinonas egna sajter och villkor, kontrollerade i december 2026.</p>
+<h3 id="swish">Nya casinon med Swish</h3>
+<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a>. Snurr, Körba och Svajpa betalar dessutom ut direkt med Swish. Fler casinon med Swish finns i guiden <a href="/casino-med-swish/">casino med Swish</a>.</p>
+<h3 id="utan-bonus">Nya casinon utan bonus och omsättningskrav</h3>
+<p><a href="/recensioner/jubla/">Jubla</a>, <a href="/recensioner/snurr-casino/">Snurr Casino</a>, <a href="/recensioner/korba/">Körba</a> och <a href="/recensioner/svajpa/">Svajpa</a> har ingen välkomstbonus. Det du sätter in kan du ta ut när du vill. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<h3 id="bankid">Nya casinon med BankID</h3>
+<p><a href="/recensioner/reviant/">Reviant</a>, <a href="/recensioner/lodur/">Lodur</a>, <a href="/recensioner/jubla/">Jubla</a> och <a href="/recensioner/snurr-casino/">Snurr Casino</a> visar inloggning med BankID på sin sajt.</p>
+<h3 id="med-bonus">Nya casinon med välkomstbonus</h3>
+<p><a href="/recensioner/reviant/">Reviant</a> (300 % upp till 750 kr + 25 free spins, 20x, bara över 25 år), <a href="/recensioner/lodur/">Lodur</a> (100 % upp till 2 500 kr, 20x på bonus plus insättning) och <a href="/recensioner/mega-riches/">Mega Riches</a> (150 free spins över fem veckor). Räkna alltid ut vad omsättningskravet kostar innan du tackar ja.</p>
 
 <h2>Öppnade 2023–2024</h2>
 <p>De här casinona är inte helt nya längre, men få jämförelsesajter har granskat dem.</p>
@@ -182,6 +208,10 @@ NYA_FAQ = [
      "Bland de casinon vi har granskat är Reviant nyast, med licens från 2 april 2026. Lodur, Mega Riches, Jubla och Snurr Casino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
     ("Är nya casinon säkra?",
      "Ett nytt casino med svensk licens följer samma regler som de stora: Spelpaus, insättningsgränser och skattefria vinster. Kontrollera alltid licensen i Spelinspektionens register innan du spelar."),
+    ("Vilka nya casinon har Swish?",
+     "Reviant, Lodur, Jubla, Snurr Casino, Körba och Svajpa har Swish enligt sina egna sajter. Snurr, Körba och Svajpa betalar också ut direkt med Swish."),
+    ("Finns det nya casinon utan bonus?",
+     "Ja. Jubla, Snurr Casino, Körba och Svajpa har ingen välkomstbonus och därmed inga omsättningskrav."),
     ("Har nya casinon bättre bonusar?",
      "Inte alltid. Stora belopp kan ha höga krav. Kungaslottets bonus på 20 000 kr kräver till exempel 2,5 miljoner kr i insatser. Jubla och One Rush har ingen bonus alls."),
 ]
