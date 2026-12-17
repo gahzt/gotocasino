@@ -6,7 +6,7 @@
 # Körs av sidor.py efter att recensionerna skrivits. Reglerna beskrivs på /sa-rankar-vi/.
 import datetime, html, re
 
-import fakta, nya_trustly
+import fakta, nya_trustly, kategorier
 
 MARK = "<!-- recension_extra -->"
 LICREG = '<a href="https://www.spelinspektionen.se/licens-o-tillstand/licensregister/">Spelinspektionens licensregister</a>'
@@ -16,7 +16,8 @@ FEATURES = {  # nyckel: (vikt, text i "Också ...", kategorisida)
     "ny": (3, "nytt casino", ("Nya casinon", "/nya-casinon/")),
     "nowager": (3, "utan omsättningskrav", ("Casino utan omsättningskrav", "/casino-utan-omsattningskrav/")),
     "fast": (2, "snabba uttag", ("Casino med snabba uttag", "/casino-med-snabba-uttag/")),
-    "nokonto": (2, "BankID utan registrering", None),
+    "nokonto": (2, "BankID utan registrering", ("Casino utan konto", "/casino-utan-konto/")),
+    "bankid": (0, "BankID", ("Casino med BankID", "/casino-bankid/")),
     "fs": (1, "free spins", ("Free spins", "/free-spins/")),
     "swish": (1, "Swish", ("Casino med Swish", "/casino-med-swish/")),
     "applepay": (1, "Apple Pay", ("Casino med Apple Pay", "/casino-med-apple-pay/")),
@@ -64,11 +65,11 @@ def analyse(name, h):
                 uttag=uttag, fast=fast, slow=bool(re.search(r"timm|bankdag|dagar", uttag)), methods=methods,
                 nokonto=v.get("nokonto") or "utan separat" in login or "utan registrering" in login.lower() or "direkt" in login,
                 mindep=mindep.group(1).strip() if mindep else (str(v["mindep"]) if v.get("mindep") else None),
-                fs="free spins" in (bonus + v.get("bonus", "")).lower(), ny=name in NYA)
+                bankid=name in kategorier.BANKID or "BankID" in login, fs="free spins" in (bonus + v.get("bonus", "")).lower(), ny=name in NYA)
 
 
 def features(a):
-    f = {k for k in ("ny", "nokonto", "fs") if a[k]}
+    f = {k for k in ("ny", "nokonto", "fs", "bankid") if a[k]}
     if a["fast"]:
         f.add("fast")
     if a["nobonus"] or (a["wagers"] and min(a["wagers"]) == 0):
