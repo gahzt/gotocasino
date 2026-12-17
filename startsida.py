@@ -152,6 +152,11 @@ NYA_CSS = (".nytt{display:inline-block;margin-left:8px;padding:2px 8px;border-ra
 f.card_i = live_card
 f.MENU = [(top, [(n, u) for n, u in items if u in f.LIVE_PAGES or u.startswith("#")]) for top, items in f.MENU]
 f.MENU = [(t, i) for t, i in f.MENU if i]
+# Recensioner i menyn/Utforska: bara de 8 mest googlade + länk till alla (listan blev för lång)
+f.LIVE_PAGES.add("/recensioner/")
+_top_rev = [(c["name"], c["review"]) for c in sorted(f.CASINOS, key=lambda c: c["pop"])
+            if c["review"] and c["review"] in f.LIVE_PAGES][:8]
+f.MENU = [(t, _top_rev + [("Alla recensioner →", "/recensioner/")]) if t == "Recensioner" else (t, i) for t, i in f.MENU]
 
 h = f.build_i()
 
