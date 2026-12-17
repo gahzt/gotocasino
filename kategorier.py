@@ -26,7 +26,7 @@ BANKID = sorted([
     "Lucky Casino", "Expekt", "Casinostugan", "Maria Casino", "Paf", "Hajper", "Snabbare", "ComeOn",
     "Speedy Casino", "Cherry Casino", "Otto Casino", "FunkySpins", "Reviant", "Lodur",
     "Bingo.com", "Casinolinjen", "Golden Bull", "Jalla Casino", "Jubla", "One Rush", "Snurr Casino",
-    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John", "Happy Casino",
+    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John", "Happy Casino", "LeoVegas",
 ], key=str.lower)
 UTAN_KONTO_NAMN = {n for n, _ in UTAN_KONTO}
 
