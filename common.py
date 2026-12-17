@@ -12,7 +12,8 @@ FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/"
              '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
              '<a href="/casino-utan-omsattningskrav/">Utan omsättningskrav</a> · <a href="/free-spins/">Free spins</a> · '
              '<a href="/live-casino/">Live casino</a> · <a href="/casino-skatt/">Casino och skatt</a></p>')
-FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/kontakt.html">Kontakt</a> · '
+FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/sa-rankar-vi/">Så rankar vi</a> · '
+            '<a href="/ansvarsfullt-spelande/">Ansvarsfullt spelande</a> · <a href="/kontakt.html">Kontakt</a> · '
             '<a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p>')
 
 
@@ -55,7 +56,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>
-<div class="ad"><div class="wrap"><strong>Reklam:</strong> <span class="adl">Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem.</span><span class="ads" style="display:none">Annonslänkar · 18+ ·</span> <a href="/#metod">Så rankar vi</a></div></div>
+<div class="ad"><div class="wrap"><strong>Reklam:</strong> <span class="adl">Sidan kan innehålla annonslänkar. Vi kan få ersättning om du registrerar dig via dem.</span><span class="ads" style="display:none">Annonslänkar · 18+ ·</span> <a href="/sa-rankar-vi/">Så rankar vi</a></div></div>
 <div class="wrap"><header><a class="logo" href="/">GoTo<span>Casino</span>.se</a>
 {NAV}</header>
 <main class="text">
