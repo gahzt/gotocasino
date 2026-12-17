@@ -57,7 +57,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(og_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="sv_SE">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>
