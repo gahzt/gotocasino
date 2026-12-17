@@ -16,6 +16,7 @@ UTAN_KONTO = [
     ("Jalla Casino", "Pay and play: BankID och Swish eller Trustly, inget registreringsformulär."),
     ("Hajper", "Casinot beskriver sig som Pay and Play: kontot skapas via BankID."),
     ("Snabbare", "Du loggar in med BankID, sätter in med Swish eller Trustly och spelar direkt enligt casinot."),
+    ("Pronto Casino", "Sätt in med Swish eller Trustly och BankID, hämta saldot med BankID. Uttag normalt inom fem minuter enligt casinot."),
 ]
 
 # Casinon som visar inloggning eller registrering med BankID på sin sajt (startsidor 15 dec 2026)
@@ -24,7 +25,7 @@ BANKID = sorted([
     "Lucky Casino", "Expekt", "Casinostugan", "Maria Casino", "Paf", "Hajper", "Snabbare", "ComeOn",
     "Speedy Casino", "Cherry Casino", "Otto Casino", "FunkySpins", "Reviant", "Lodur",
     "Bingo.com", "Casinolinjen", "Golden Bull", "Jalla Casino", "Jubla", "One Rush", "Snurr Casino",
-    "Storspelare", "Svajpa", "Wunderino",
+    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John",
 ], key=str.lower)
 UTAN_KONTO_NAMN = {n for n, _ in UTAN_KONTO}
 
@@ -140,6 +141,7 @@ LAG_INSATTNING = {
     "Lodur": ("100 kr", ""), "Lucky Casino": ("100 kr", ""), "Mega Riches": ("100 kr", ""),
     "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
     "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
+    "Pronto Casino": ("50 kr", ""), "Vera&John": ("100 kr", "100 kr"),
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).
