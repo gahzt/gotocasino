@@ -14,7 +14,7 @@ NAV = '<div class="hdr-r"><a href="/#nya-casinon" style="background:#FF8A00;colo
 FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/">Alla recensioner</a> · <a href="/mest-googlade-casinon/">Mest googlade casinon</a> · '
              '<a href="/nya-casinon/">Nya casinon</a> · <a href="/kommande-casinon/">Kommande casinon</a> · '
              '<a href="/casino-med-trustly/">Casino med Trustly</a> · <a href="/casino-med-swish/">Casino med Swish</a> · '
-             '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
+             '<a href="/casino-med-apple-pay/">Casino med Apple Pay</a> · <a href="/casino-bankid/">Casino med BankID</a> · <a href="/casino-utan-konto/">Casino utan konto</a> · <a href="/casino-med-snabba-uttag/">Snabba uttag</a> · '
              '<a href="/casino-utan-omsattningskrav/">Utan omsättningskrav</a> · <a href="/free-spins/">Free spins</a> · '
              '<a href="/live-casino/">Live casino</a> · <a href="/casino-skatt/">Casino och skatt</a></p>')
 FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/sa-rankar-vi/">Så rankar vi</a> · '
