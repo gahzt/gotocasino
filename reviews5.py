@@ -1,7 +1,8 @@
 # Recensioner, omgång 6 (17 dec 2026): casinon på topplistan som saknade recension.
 # Fakta från casinonas egna sidor, lästa via webbläsare i Sverige 17 december 2026.
 # Licenserna jämförda med Spelinspektionens licensregister (licenser_data.py, 17 dec 2026).
-# Inte granskade (sajten gick inte att öppna från vår webbläsare): LeoVegas, Videoslots, Betsson.
+# Inte granskade (sajten gick inte att öppna från vår webbläsare): Videoslots, Betsson.
+# LeoVegas: från Mannes inklistrade text (startsida, casinobonusvillkor, sidfot) 17 dec 2026.
 # Bet365: från skärmdumpar av startsida, sidfot och hjälpcenter (17 dec 2026).
 from reviews import _review
 from reviews2 import body, SPELPAUS
@@ -155,6 +156,31 @@ R["bet365"] = ("Bet365", "licens, betalningar och uttag",
   ("Hur snabba är uttagen hos Bet365?", "Enligt Bet365:s hjälpcenter är behandlingstiden 1–4 timmar för Swish, Trustly, kort och PayPal. Uttag med Apple Pay anges som direkt."),
   ("Kan jag betala med Swish hos Bet365?", "Ja. Insättning med Swish från 50 kr och uttag från 100 kr, upp till 150 000 kr."),
   ("Har Bet365 en casinobonus?", "Erbjudandet för nya kunder på startsidan gäller sportspel. Vi har inte läst villkor för någon casinobonus.")])
+
+
+R["leovegas"] = ("LeoVegas", "bonus, licens och spel",
+ "LeoVegas recension: svensk licens till 27 november 2028, 200 gratisspins utan omsättningskrav på vinsterna efter 200 kr i spel, BankID, Swish och Trustly.",
+ body("LeoVegas startade 2011 och kallar sig Sveriges mobilcasino. Här finns casino, live casino, bingo och sport, egna exklusiva spel (LeoVegas Originals) och en egen progressiv jackpott, LeoJackpot. Du skapar konto med BankID.",
+  [("Licenshavare", "Roar Vegas Ltd (C103736, Malta)"), ("Svensk licens", "Ja, 23Si808, giltig 28 november 2023 – 27 november 2028"),
+   ("Välkomsterbjudande casino", "200 gratisspins à 2 kr i Huff N’ Puff CollectR 2 när du har spelat för 200 kr (2x en insättning på 100 kr). Vinsterna utan omsättningskrav"),
+   ("Live casino-erbjudande", "Upp till 4 000 kr + 100 kr i gratismarker, 40x omsättning"),
+   ("Minsta insättning", "100 kr för välkomsterbjudandet"),
+   ("Betalmetoder", "Swish och Trustly nämns på startsidan. Hela listan ej verifierad"),
+   ("Uttagstid", "Ej verifierad"),
+   ("Spel", "Tusentals slots, live casino, bingo och sport"),
+   ("Kundtjänst", "E-post kundservice@leovegas.com, telefon +46 8 124 11 501")],
+  "Hämtat från LeoVegas startsida, villkoren för välkomsterbjudandet casino och sidfoten 17 december 2026 (inklistrat av oss från en webbläsare i Sverige). Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>LeoVegas drivs av Roar Vegas Ltd på Malta under svensk licens 23Si808, beslutad 20 november 2023 och giltig till 27 november 2028. Licensen gäller både onlinespel och vadhållning. LeoVegas {SPELPAUS} LeoVegas har också en egen sida om sunt spelande, LeoSafePlay, med självtest. Samma koncern driver Expekt och Mr Green, se <a href=\"/casinon-med-samma-agare/\">casinon med samma ägare</a>.</p>"),
+   ("Välkomsterbjudandet casino", "<p>Enligt villkoren, som gäller från 17 december 2026:</p><ul class=\"plain\"><li>Sätt in minst 100 kr och välj erbjudandet vid första insättningen.</li><li>Spela för 200 kr i casinot inom 60 dagar. Då får du 200 gratisspins à 2 kr i Huff N’ Puff CollectR 2, totalt 400 kr i spelvärde.</li><li>Vinster från gratisspinsen betalas ut som riktiga pengar utan omsättningskrav.</li><li>Du kan ta ut ditt saldo när som helst utan att förlora erbjudandet.</li><li>Slots räknas till 100 %. Livespel och Crash-spel räknas inte, bordsspel och videopoker till 10 %. Blood Suckers och Dead or Alive räknas till 70 %, och ett tjugotal spel inte alls.</li><li>Gratisspinsen ska hämtas inom 60 dagar och gäller sedan i 60 dagar.</li></ul><p><strong>Vår bedömning:</strong> Ett av de snällare erbjudandena vi har läst. Kravet är 200 kr i spel, inte en multipel av en bonus, och dina egna pengar är aldrig låsta. Den teoretiska kostnaden för 200 kr i spel vid 96 % återbetalning är ungefär 8 kr. Jämför i vår guide om <a href=\"/omsattningskrav/\">omsättningskrav</a>.</p>"),
+   ("Live casino och sport", "<p>För live casino finns ett separat erbjudande: upp till 4 000 kr plus 100 kr i gratismarker vid första insättningen, minst 100 kr. Det har 40x omsättningskrav och gäller i 60 dagar, vilket är ett högt krav. Sportspelare kan i stället få upp till 1 000 kr i kontanter efter att ha spelat för 5x insättningen på odds 1,80 eller högre. Du kan bara välja ett välkomsterbjudande.</p>"),
+   ("Betalningar och uttag", "<p>Enligt LeoVegas registrerar du dig med BankID och gör första insättningen med till exempel Swish eller Trustly. Vi har inte kunnat läsa LeoVegas sidor om betalmetoder och uttagstider, så uttagstiden är inte verifierad. Vi uppdaterar recensionen när vi har läst dem.</p>")],
+  ["Svensk licens till 2028", "Gratisspins med vinster utan omsättningskrav", "Egna pengar aldrig låsta av bonusen", "Exklusiva spel och egen jackpott"],
+  ["Uttagstid inte verifierad", "Live casino-bonusen har 40x omsättning", "Livespel räknas inte mot casinokravet"],
+  "LeoVegas passar dig som vill ha ett stort spelutbud och en välkomstbonus med enkla villkor. Välj casinoerbjudandet före live casino-bonusen om du vill slippa höga omsättningskrav. Jämför på vår <a href=\"/\">topplista</a>."),
+ [("Har LeoVegas svensk licens?", "Ja. LeoVegas drivs av Roar Vegas Ltd med svensk licens 23Si808, giltig till 27 november 2028."),
+  ("Vilken välkomstbonus har LeoVegas casino?", "200 gratisspins à 2 kr i Huff N’ Puff CollectR 2 när du har satt in minst 100 kr och spelat för 200 kr inom 60 dagar. Vinsterna betalas ut utan omsättningskrav."),
+  ("Kan jag ta ut pengar innan jag har fått gratisspinsen?", "Ja. Enligt villkoren kan du ta ut ditt saldo när som helst utan att förlora erbjudandet."),
+  ("Vem äger LeoVegas?", "LeoVegas drivs av Roar Vegas Ltd och ingår i LeoVegas Group, som också driver Expekt och Mr Green.")])
 
 
 def builders():
