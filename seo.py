@@ -28,7 +28,7 @@ def _git_date(path, first):
 def _updated(s):
     """Datum från 'Uppdaterad 15 december 2026' i sidans text, som ÅÅÅÅ-MM-DD."""
     body = s.split("<body", 1)[-1]
-    m = re.search(r"Uppdaterad:?\s+(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", body)
+    m = re.search(r"(?:Uppdaterad|Senast kontrollerad):?\s+(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", body)
     if not m:
         return None
     return f"{m.group(3)}-{MONTHS.index(m.group(2)) + 1:02d}-{int(m.group(1)):02d}"
