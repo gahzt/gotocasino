@@ -6,6 +6,8 @@
 # Körs av sidor.py efter att recensionerna skrivits. Reglerna beskrivs på /sa-rankar-vi/.
 import datetime, html, re
 
+import json
+
 import fakta, nya_trustly, kategorier
 
 MARK = "<!-- recension_extra -->"
@@ -186,6 +188,31 @@ def liknande(path, name, a, all_):
             f'<p class="meta">Se även: {see}<a href="/recensioner/">Alla recensioner</a></p>\n')
 
 
+POLICY = "/sa-rankar-vi/#redaktionell-policy"
+AUTHOR = {"@type": "Organization", "name": "Redaktionen på GoToCasino.se", "url": "https://gotocasino.se" + POLICY}
+MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]
+
+
+def byline(h):
+    """Granskare = Redaktionen (inga personnamn på sajten) i raden med kontrolldatum."""
+    return re.sub(r'<p class="meta">(Senast kontrollerad )', '<p class="meta">Granskad av <a href="' + POLICY + r'">Redaktionen</a> · \1', h, count=1)
+
+
+def review_ld(path, name, h):
+    """Review-schema utan betyg: vi sätter inga stjärnor, bara Snabbkoll enligt fasta regler."""
+    m = re.search(r"Senast kontrollerad (\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", h)
+    item = {"@type": "Organization", "name": name}
+    if fakta.URLS.get(name):
+        item["url"] = fakta.URLS[name]
+    ld = {"@context": "https://schema.org", "@type": "Review", "name": f"{name} recension",
+          "url": "https://gotocasino.se" + path, "itemReviewed": item, "author": AUTHOR,
+          "publisher": {"@type": "Organization", "name": "GoToCasino.se", "url": "https://gotocasino.se/"}, "inLanguage": "sv-SE"}
+    if m:
+        ld["dateModified"] = f"{m.group(3)}-{MONTHS.index(m.group(2)) + 1:02d}-{int(m.group(1)):02d}"
+    tag = f'<script type="application/ld+json" data-review="1">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    return h.replace("</head>", tag + "</head>", 1)
+
+
 def run(paths):
     pages = {}
     for p in paths:
@@ -204,5 +231,7 @@ def run(paths):
         h = h[:note_end] + "\n" + snabbkoll(name, a) + h[note_end:]
         faq = h.index("<h2>Vanliga frågor</h2>")
         h = h[:faq] + kom_igang(name, a) + liknande(p, name, a, simple) + MARK + "\n" + h[faq:]
+        h = byline(h)
+        h = review_ld(p, name, h)
         open(fn, "w", encoding="utf-8").write(h)
     return len(pages)

@@ -1,16 +1,19 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
+import json
 import re
-import listor, recensioner, common, reviews, reviews2, reviews3, reviews4, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider, kategorier
-import mest_googlade, licenstracker
+import listor, recensioner, common, reviews, reviews2, reviews3, reviews4, reviews5, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider, kategorier
+import mest_googlade, licenstracker, guide_omsattning, samma_agare
 
 PAGES = {
     **reviews2.builders(),
     **reviews3.builders(),
     **reviews4.builders(),
+    **reviews5.builders(),
     "/nya-casinon/": nya_trustly.build_nya,
     "/casino-med-trustly/": nya_trustly.build_trustly,
     "/kommande-casinon/": kommande.build,
     "/casinolicenser/": licenstracker.build,
+    "/casinon-med-samma-agare/": samma_agare.build,
     "/free-spins/": free_spins.build,
     "/casino-med-snabba-uttag/": uttag.build,
     "/casino-utan-omsattningskrav/": omsattning.build,
@@ -19,6 +22,7 @@ PAGES = {
     "/casino-lag-insattning/": kategorier.build_lag,
     "/casino-med-zimpler/": kategorier.build_zimpler,
     "/casino-bonus/": kategorier.build_bonus,
+    "/omsattningskrav/": guide_omsattning.build,
     "/betalmetoder/": kategorier.build_betalmetoder,
     "/vilket-casino-vinner-man-mest-pa/": kategorier.build_rtp,
     "/alla-casinon/": alla_casinon.build,
@@ -78,6 +82,11 @@ for p in STATIC:
         key, old, new, intro = LISTS[p]
         s = listor.inject(s, key, old, new, intro)
         s = re.sub(r'<p class="meta">Uppdaterad [^·<]*·', f'<p class="meta">Uppdaterad {UPDATED} ·', s, count=1)
+    if p in YEAR_TITLES and "BreadcrumbList" not in s:
+        crumbs = [("Start", "/"), (YEAR_TITLES[p], "/" + p.replace("index.html", ""))]
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": "https://gotocasino.se" + u} for i, (n, u) in enumerate(crumbs, 1)]}
+        s = s.replace("</head>", f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
     if p in YEAR_TITLES:
         s = re.sub(re.escape(YEAR_TITLES[p]) + r" 20\d\d", f"{YEAR_TITLES[p]} {common.YEAR}", s)
     open(p, "w", encoding="utf-8").write(s)

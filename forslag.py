@@ -20,7 +20,7 @@ LIVE_PAGES = {"/free-spins/", "/casino-med-snabba-uttag/", "/casino-med-swish/",
               "/recensioner/1x2/", "/recensioner/mr-vegas/", "/alla-casinon/", "/recensioner/paf/", "/recensioner/hajper/",
               "/recensioner/casinostugan/", "/recensioner/snabbare/",
               "/recensioner/unibet/", "/recensioner/maria-casino/", "/recensioner/lucky-casino/", "/recensioner/expekt/", "/recensioner/comeon/", "/recensioner/cherry-casino/",
-              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casinolicenser/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/"}
+              "/recensioner/svenska-spel-casino/", "/recensioner/korba/", "/recensioner/reviant/", "/recensioner/lodur/", "/recensioner/pronto-casino/", "/recensioner/vera-john/", "/recensioner/gogo-casino/", "/recensioner/jalla-casino/", "/recensioner/betmgm/", "/recensioner/golden-bull/", "/recensioner/jubla/", "/recensioner/kungaslottet/", "/recensioner/mega-riches/", "/recensioner/one-rush/", "/recensioner/spelklubben/", "/recensioner/casinolinjen/", "/recensioner/storspelare/", "/recensioner/bingo-com/", "/recensioner/wunderino/", "/nya-casinon/", "/casino-med-trustly/", "/kommande-casinon/", "/casinolicenser/", "/casino-utan-konto/", "/casino-bankid/", "/casino-lag-insattning/", "/casino-med-zimpler/", "/casino-bonus/", "/betalmetoder/", "/vilket-casino-vinner-man-mest-pa/", "/omsattningskrav/", "/casinon-med-samma-agare/", "/recensioner/happy-casino/", "/recensioner/mr-green/", "/recensioner/bethard/", "/recensioner/funkyspins/", "/recensioner/mega-fortune/", "/recensioner/playkasino/"}
 
 # name, sökningar/mån, swish, utan konto (Pay N Play/BankID), uttag, uttag_min (för sortering),
 # min insättning, bonus (exempel), utan_omsattning, free_spins, nytt (lanseringsår), recension
@@ -35,27 +35,27 @@ C = [
     ("Maria Casino", 74000, True, False, "Upp till 24 tim", 1440, 200, "", False, False, None, "/recensioner/maria-casino/"),
     ("Paf", 74000, True, False, "Max 15 min", 15, 100, "99 free spins utan omsättningskrav", True, True, None, "/recensioner/paf/"),
     ("Hajper", 60500, True, True, "Ca 15 min", 15, 100, "Sätt in 200 kr, spela för 800 kr + 10 free spins", False, True, None, "/recensioner/hajper/"),
-    ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, None),
+    ("Happy Casino", 60500, True, True, "Direkt med Swish", 5, 100, "", False, False, None, "/recensioner/happy-casino/"),
     ("Mr Vegas", 49500, True, False, "Ca 2 min med Swish", 5, 100, "100 % upp till 2 000 kr + 11 free spins", False, True, None, "/recensioner/mr-vegas/"),
     ("Snabbare", 49500, True, True, "Under 5 min", 5, 100, "", False, False, None, "/recensioner/snabbare/"),
     ("Betsson", 40500, True, False, "Okänt", 9999, 100, "", False, False, None, None),
     ("ComeOn", 40500, True, False, "0–2 bankdagar", 2880, 250, "300 % upp till 750 kr + 100 free spins", False, True, None, "/recensioner/comeon/"),
-    ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, None),
+    ("Mr Green", 40500, False, False, "Okänt", 9999, 500, "Spela för 500 kr, få 50 free spins", False, True, None, "/recensioner/mr-green/"),
     ("Speedy Casino", 40500, True, False, "Direkt med Swish", 5, 100, "100 % upp till 1 000 kr", False, False, None, "/recensioner/speedy-casino/"),
     ("Cherry Casino", 33100, True, False, "Okänt", 9999, 100, "100 % upp till 1 500 kr", False, False, None, "/recensioner/cherry-casino/"),
     ("Svenska Spel Casino", 33100, True, False, "Direkt med Swish", 5, 25, "100 kr att spela för, utan omsättningskrav", True, False, None, "/recensioner/svenska-spel-casino/"),
-    ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, None),
+    ("Bethard", 27100, True, False, "Ca 14 min med Swish", 15, 100, "100 % upp till 1 250 kr", False, False, None, "/recensioner/bethard/"),
     ("GoGo Casino", 27100, True, True, "Några minuter", 10, 100, "100 % upp till 3 000 kr + 150 free spins", False, True, None, "/recensioner/gogo-casino/"),
     ("Jalla Casino", 27100, True, True, "Direkt med Swish", 5, 100, "100 free spins vid insättning av 200 kr", False, True, None, "/recensioner/jalla-casino/"),
     ("Otto Casino", 27100, True, True, "Några minuter", 10, 200, "10 free spins utan insättning", False, True, None, "/recensioner/otto-casino/"),
     # Nya casinon 2026 (licens kontrollerad 15 dec 2026). Sökvolym okänd -> 0.
     ("Körba", 0, True, False, "Okänt", 9999, 100, "", False, False, "sep 2026", "/recensioner/korba/"),
     ("Svajpa", 0, True, False, "Direkt med Swish", 5, 100, "Ingen bonus, spela utan villkor", True, False, "jun 2026", "/recensioner/svajpa/"),
-    ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", None),
+    ("FunkySpins", 0, False, False, "Okänt", 9999, 100, "", False, False, "maj 2026", "/recensioner/funkyspins/"),
     ("Snurr Casino", 0, True, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "apr 2026", "/recensioner/snurr-casino/"),
     ("Reviant", 0, True, False, "0–2 bankdagar", 2880, 100, "300 % upp till 750 kr + 25 free spins", False, True, "apr 2026", "/recensioner/reviant/"),
-    ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", None),
-    ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", None),
+    ("Mega Fortune", 0, False, True, "Okänt", 9999, 100, "", False, False, "apr 2026", "/recensioner/mega-fortune/"),
+    ("PlayKasino", 0, False, False, "Okänt", 9999, 100, "Ingen bonus, spela utan villkor", True, False, "mar 2026", "/recensioner/playkasino/"),
     ("Lodur", 0, True, False, "Minuter med Swish", 15, 100, "", False, False, "jan 2026", "/recensioner/lodur/"),
 ]
 KEYS = ["name", "vol", "swish", "nokonto", "uttag", "uttag_min", "mindep", "bonus", "nowager", "fs", "new", "review"]
@@ -177,9 +177,9 @@ FOOT = '''<footer><div class="fw">
 '''
 
 MENU = [
-    ("Casinon", [("Topplista " + MONTH, "#topplista"), (f"Nya casinon {YEAR}", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Licenstracker", "/casinolicenser/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
+    ("Casinon", [("Topplista " + MONTH, "#topplista"), (f"Nya casinon {YEAR}", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Licenstracker", "/casinolicenser/"), ("Samma ägare", "/casinon-med-samma-agare/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
                  ("Utan konto (BankID)", "/casino-utan-konto/"), ("Låg insättning", "/casino-lag-insattning/"), ("Mobilcasino", "/mobilcasino/"), ("Alla casinon A–Ö", "#a-o")]),
-    ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
+    ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/"), ("Omsättningskrav", "/omsattningskrav/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("Zimpler", "/casino-med-zimpler/"), ("PayPal", "/casino-med-paypal/")]),
     ("Spel", [("Live casino", "/live-casino/"), ("Spelautomater", "/spelautomater/")]),
     ("Recensioner", [("1X2", "/recensioner/1x2/"), ("BetMGM", "/recensioner/betmgm/"), ("Bingo.com", "/recensioner/bingo-com/"), ("Casinolinjen", "/recensioner/casinolinjen/"), ("Casinostugan", "/recensioner/casinostugan/"), ("Cherry Casino", "/recensioner/cherry-casino/"), ("ComeOn", "/recensioner/comeon/"), ("Expekt", "/recensioner/expekt/"), ("GoGo Casino", "/recensioner/gogo-casino/"), ("Golden Bull", "/recensioner/golden-bull/"), ("Hajper", "/recensioner/hajper/"), ("Jalla Casino", "/recensioner/jalla-casino/"), ("Jubla", "/recensioner/jubla/"), ("Kungaslottet", "/recensioner/kungaslottet/"), ("Körba", "/recensioner/korba/"), ("Lodur", "/recensioner/lodur/"), ("Lucky Casino", "/recensioner/lucky-casino/"), ("Maria Casino", "/recensioner/maria-casino/"), ("Mega Riches", "/recensioner/mega-riches/"), ("Mr Vegas", "/recensioner/mr-vegas/"), ("One Rush", "/recensioner/one-rush/"), ("Otto Casino", "/recensioner/otto-casino/"), ("Paf", "/recensioner/paf/"), ("Pronto Casino", "/recensioner/pronto-casino/"), ("Reviant", "/recensioner/reviant/"), ("Snabbare", "/recensioner/snabbare/"), ("Snurr Casino", "/recensioner/snurr-casino/"), ("Speedy Casino", "/recensioner/speedy-casino/"), ("Spelklubben", "/recensioner/spelklubben/"), ("Storspelare", "/recensioner/storspelare/"), ("Svajpa", "/recensioner/svajpa/"), ("Svenska Spel Casino", "/recensioner/svenska-spel-casino/"), ("Unibet", "/recensioner/unibet/"), ("Vera&John", "/recensioner/vera-john/"), ("Wunderino", "/recensioner/wunderino/")]),
@@ -395,7 +395,7 @@ def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filt
 <p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
 <p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
 <div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
-<ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, {MONTH}).</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
+<ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, databas Sverige, {MONTH}, uppdaterad {UPDATED}). Den är inget betyg och betyder inte att casinot är bäst. Ersättning påverkar inte ordningen. <a href="/sa-rankar-vi/">Så rankar vi</a>.</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
 <button class="showmore" id="more" type="button">Visa fler casinon</button>
 <h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
 <section class="sec"><h2>Alla guider</h2><ul>{grid}</ul></section>

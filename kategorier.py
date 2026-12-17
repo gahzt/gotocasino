@@ -17,6 +17,7 @@ UTAN_KONTO = [
     ("Hajper", "Casinot beskriver sig som Pay and Play: kontot skapas via BankID."),
     ("Snabbare", "Du loggar in med BankID, sätter in med Swish eller Trustly och spelar direkt enligt casinot."),
     ("Pronto Casino", "Sätt in med Swish eller Trustly och BankID, hämta saldot med BankID. Uttag normalt inom fem minuter enligt casinot."),
+    ("Happy Casino", "Pay N Play: logga in med BankID och sätt in med Swish eller Trustly, inget registreringsformulär."),
 ]
 
 # Casinon som visar inloggning eller registrering med BankID på sin sajt (startsidor 15 dec 2026)
@@ -25,7 +26,7 @@ BANKID = sorted([
     "Lucky Casino", "Expekt", "Casinostugan", "Maria Casino", "Paf", "Hajper", "Snabbare", "ComeOn",
     "Speedy Casino", "Cherry Casino", "Otto Casino", "FunkySpins", "Reviant", "Lodur",
     "Bingo.com", "Casinolinjen", "Golden Bull", "Jalla Casino", "Jubla", "One Rush", "Snurr Casino",
-    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John",
+    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John", "Happy Casino",
 ], key=str.lower)
 UTAN_KONTO_NAMN = {n for n, _ in UTAN_KONTO}
 
@@ -142,6 +143,7 @@ LAG_INSATTNING = {
     "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
     "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
     "Pronto Casino": ("50 kr", ""), "Vera&John": ("100 kr", "100 kr"),
+    "Happy Casino": ("100 kr", "100 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("100 kr", ""),
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).
@@ -156,7 +158,7 @@ ZIMPLER = [
 
 
 def lista_lag():
-    rows = [(e(n), d, u or "Se casinots villkor", e(pays(n) or "Se casinots sajt"), links(n))
+    rows = [(e(n), d, u or "Ej verifierad", e(pays(n) or "Se casinots sajt"), links(n))
             for n, (d, u) in sorted(LAG_INSATTNING.items(), key=lambda x: x[0].lower())]
     note = (f"{len(rows)} casinon med svensk licens där vi har sett att minsta insättning är 100 kr, enligt casinots egna villkor "
             "(december 2026). Bonusar kräver ofta en högre insättning, till exempel 200 kr.")
@@ -291,7 +293,7 @@ def build_bonus():
 <li><strong>Spel som räknas.</strong> Live casino och bordsspel räknas ofta lägre eller inte alls.</li>
 <li><strong>Åldersgräns.</strong> Några casinon ger bara bonus till spelare över 20 eller 25 år.</li>
 </ul>
-<p>Räkna med att en bonus med högt omsättningskrav i snitt kostar mer än den ger. Se vår uträkning på sidan <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<p>Räkna med att en bonus med högt omsättningskrav i snitt kostar mer än den ger. Räkna på erbjudandena ovan i vår guide om <a href="/omsattningskrav/">omsättningskrav</a>, eller hitta casinon <a href="/casino-utan-omsattningskrav/">utan omsättningskrav</a>.</p>
 
 <h2>Regler för bonus i Sverige</h2>
 <p>Enligt spellagen (14 kap. 9 §) får ett casino med svensk licens bara erbjuda bonus första gången du spelar hos dem. Det finns alltså inga lojalitetsbonusar, cashback eller veckobonusar hos svenska casinon. Bonusen får inte vara villkorad på ett otydligt sätt, och du ska alltid kunna tacka nej.</p>
@@ -319,9 +321,9 @@ def build_bonus():
 
 # ---------- /betalmetoder/ ----------
 # Betalmetoder per casino enligt recensionernas faktatabeller och casinonas hjälpsidor (december 2026).
-KORT = ["Casinostugan", "ComeOn", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
-BANK = ["Golden Bull", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
-PAYPAL = ["Golden Bull"]
+KORT = ["Casinostugan", "ComeOn", "Mr Green", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
+BANK = ["Golden Bull", "Mr Green", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
+PAYPAL = ["Golden Bull", "Mr Green"]
 
 
 def _count(word):
