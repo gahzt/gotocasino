@@ -1,4 +1,5 @@
 from common import page
+from common import YEAR
 
 LICREG = '<a href="https://www.spelinspektionen.se/licens-o-tillstand/licensregister/">Spelinspektionens licensregister</a>'
 
@@ -129,9 +130,9 @@ SPEEDY_FAQ = [
 def otto():
     return page(
         "/recensioner/otto-casino/",
-        "Otto Casino recension 2026 – bonus, uttag och licens | GoToCasino.se",
+        f"Otto Casino recension {YEAR} – bonus, uttag och licens | GoToCasino.se",
         "Otto Casino recension: svensk licens till 2030, BankID utan registrering, uttag med Swish och Trustly och 10 free spins utan insättning eller 100 % bonus.",
-        "Otto Casino recension 2026",
+        f"Otto Casino recension {YEAR}",
         "Otto Casino recension",
         "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
         OTTO_BODY, OTTO_FAQ,
@@ -141,9 +142,9 @@ def otto():
 def speedy():
     return page(
         "/recensioner/speedy-casino/",
-        "Speedy Casino recension 2026 – bonus, uttag och licens | GoToCasino.se",
+        f"Speedy Casino recension {YEAR} – bonus, uttag och licens | GoToCasino.se",
         "Speedy Casino recension: svensk licens till 2031, del av Paf, över 7 000 slots, Swish och Trustly och 100 % bonus upp till 1 000 kr.",
-        "Speedy Casino recension 2026",
+        f"Speedy Casino recension {YEAR}",
         "Speedy Casino recension",
         "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
         SPEEDY_BODY, SPEEDY_FAQ,
@@ -156,9 +157,9 @@ def _review(slug, name, title_tail, desc, body, faq, date="15 december 2026"):
     path = f"/recensioner/{slug}/"
     return page(
         path,
-        f"{name} recension 2026 – {title_tail} | GoToCasino.se",
+        f"{name} recension {YEAR} – {title_tail} | GoToCasino.se",
         desc,
-        f"{name} recension 2026",
+        f"{name} recension {YEAR}",
         f"{name} recension",
         f"Uppdaterad {date} · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
         body, faq,

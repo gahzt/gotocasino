@@ -43,20 +43,24 @@ LISTS = {
     "live-casino/index.html": ("live", "Jämför casinon med svensk licens", "Casinon med live casino",
         "Här är casinona med svensk licens som erbjuder live casino enligt sin egen sajt. Vill du också veta hur snabbt du får ut pengarna, läs vår guide om <a href=\"/casino-med-snabba-uttag/\">casino med snabba uttag</a>."),
 }
-# Årtal i titlar och rubriker (byt inför nytt år).
-YEAR = {
-    "casino-med-swish/index.html": [("Casino med Swish 2026", "Casino med Swish 2027")],
-    "casino-med-apple-pay/index.html": [("Casino med Apple Pay 2026", "Casino med Apple Pay 2027")],
-    "live-casino/index.html": [("Live casino 2026", "Live casino 2027")],
+# Årtal i titlar och rubriker (common.YEAR, byts automatiskt).
+YEAR_TITLES = {
+    "casino-med-swish/index.html": "Casino med Swish",
+    "casino-med-apple-pay/index.html": "Casino med Apple Pay",
+    "live-casino/index.html": "Live casino",
 }
 
 for path, fn in PAGES.items():
     common.write(".", path, fn())
 
+# Snabbkoll, "Så kommer du igång" och "Liknande casinon" i alla recensioner.
+import recension_extra
+print("Recensioner påfyllda:", recension_extra.run([p for p in PAGES if p.startswith("/recensioner/")]))
+
 for p in STATIC:
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
-    s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
+    s = re.sub(r"style\.css\?v=\d+", "style.css?v=7", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
     s = s.replace('href="/#metod">Så rankar vi', 'href="/sa-rankar-vi/">Så rankar vi')
     s = common.add_footlinks(s)
@@ -64,8 +68,8 @@ for p in STATIC:
         key, old, new, intro = LISTS[p]
         s = listor.inject(s, key, old, new, intro)
         s = re.sub(r'<p class="meta">Uppdaterad [^·<]*·', f'<p class="meta">Uppdaterad {UPDATED} ·', s, count=1)
-    for a, b in YEAR.get(p, []):
-        s = s.replace(a, b)
+    if p in YEAR_TITLES:
+        s = re.sub(re.escape(YEAR_TITLES[p]) + r" 20\d\d", f"{YEAR_TITLES[p]} {common.YEAR}", s)
     open(p, "w", encoding="utf-8").write(s)
 
 # Översikt över alla recensioner (/recensioner/), byggs av recensionerna ovan.

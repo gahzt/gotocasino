@@ -3,6 +3,7 @@
 # OBS: bonus, uttagstider och betalmetoder nedan är EXEMPELDATA hämtad från andra
 # jämförelsesajter (dec 2026). Kontrollera mot casinots egna villkor innan något går live.
 import html
+from common import YEAR
 import json
 import os
 import re
@@ -99,7 +100,7 @@ TABS = [  # (id, flik, urval, länk till kategorisida)
     ("fast", "Snabba uttag", lambda c: c["uttag_min"] <= 15, ("Alla casinon med snabba uttag", "/casino-med-snabba-uttag/")),
     ("nowager", "Utan omsättningskrav", lambda c: c["nowager"], ("Alla utan omsättningskrav", "/casino-utan-omsattningskrav/")),
     ("fs", "Free spins", lambda c: c["fs"], ("Alla free spins", "/free-spins/")),
-    ("new", "Nya casinon", lambda c: bool(c["new"]), ("Alla nya casinon 2026", "/nya-casinon/")),
+    ("new", "Nya casinon", lambda c: bool(c["new"]), (f"Alla nya casinon {YEAR}", "/nya-casinon/")),
     ("nokonto", "Utan konto", lambda c: c["nokonto"], ("Alla casinon utan konto", "/casino-utan-konto/")),
 ]
 
@@ -176,7 +177,7 @@ FOOT = '''<footer><div class="fw">
 '''
 
 MENU = [
-    ("Casinon", [("Topplista " + MONTH, "#topplista"), ("Nya casinon 2027", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
+    ("Casinon", [("Topplista " + MONTH, "#topplista"), (f"Nya casinon {YEAR}", "/nya-casinon/"), ("Kommande casinon", "/kommande-casinon/"), ("Snabba uttag", "/casino-med-snabba-uttag/"),
                  ("Utan konto (BankID)", "/casino-utan-konto/"), ("Låg insättning", "/casino-lag-insattning/"), ("Mobilcasino", "/mobilcasino/"), ("Alla casinon A–Ö", "#a-o")]),
     ("Bonusar", [("Free spins", "/free-spins/"), ("Utan omsättningskrav", "/casino-utan-omsattningskrav/"), ("Casinobonus", "/casino-bonus/")]),
     ("Betalning", [("Swish", "/casino-med-swish/"), ("Trustly", "/casino-med-trustly/"), ("Apple Pay", "/casino-med-apple-pay/"), ("BankID", "/casino-bankid/"), ("PayPal", "/casino-med-paypal/")]),

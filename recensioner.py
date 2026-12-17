@@ -1,6 +1,7 @@
 # Bygger /recensioner/: en översikt med länk till varje casinorecension.
 # Anropas av sidor.py efter att recensionerna är byggda (namn och beskrivning läses ur sidorna).
 import html
+from common import YEAR
 import re
 from common import page
 
@@ -35,9 +36,9 @@ def build(paths):
     ]
     return page(
         "/recensioner/",
-        "Casino recensioner 2027 – alla svenska casinon vi testat | GoToCasino.se",
+        f"Casino recensioner {YEAR} – alla svenska casinon vi testat | GoToCasino.se",
         f"Alla våra {len(items)} recensioner av casinon med svensk licens: licens, uttag, betalningar och bonusvillkor kontrollerade mot casinots egna sidor.",
-        "Casino recensioner 2027",
+        f"Casino recensioner {YEAR}",
         "Casino recensioner",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
         body, faq,

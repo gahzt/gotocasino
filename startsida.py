@@ -222,8 +222,8 @@ assert "'more'" not in h and "showmore\" id" not in h
 MOBIL_CSS = """.ads{display:none}
 @media (max-width:600px){
 .ad{padding:5px 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adl{display:none}.ads{display:inline}
-header{flex-wrap:nowrap;padding:8px 0 0;gap:10px}.logo{font-size:17px;flex-shrink:0}
-.hdr-r{display:flex;gap:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r::-webkit-scrollbar{display:none}
+header{flex-wrap:wrap;padding:8px 0 0;gap:6px 10px}.logo{font-size:17px;flex-shrink:0}
+.hdr-r{display:flex;gap:10px;width:100%;justify-content:space-between;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r a{margin-left:0}.hdr-r::-webkit-scrollbar{display:none}
 .hdr-r a.hn{padding:5px 11px}
 .hero{padding:8px 0 0}.filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}
 .f{flex:0 0 auto;font:700 14px system-ui;padding:8px 12px;border-radius:10px;white-space:nowrap}
