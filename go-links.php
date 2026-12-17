@@ -32,6 +32,7 @@ return [
   'ottocasino' => ['https://www.ottocasino.se/', ''],
   'paf' => ['https://www.paf.se/', ''],
   'playkasino' => ['https://www.playkasino.com/se', ''],
+  'prontocasino' => ['https://www.prontocasino.se/', ''],
   'reviant' => ['https://www.reviant.com/', ''],
   'se-bingo' => ['https://se.bingo.com/', ''],
   'snabbare' => ['https://www.snabbare.com/', ''],
@@ -41,6 +42,7 @@ return [
   'svajpa' => ['https://www.svajpa.se/', ''],
   'svenskaspel' => ['https://spela.svenskaspel.se/', ''],
   'unibet' => ['https://www.unibet.se/', ''],
+  'verajohn' => ['https://www.verajohn.se/', ''],
   'videoslots' => ['https://www.videoslots.com/', ''],
   'wunderino' => ['https://www.wunderino.se/', ''],
 ];
