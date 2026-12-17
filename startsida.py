@@ -214,8 +214,13 @@ h = h.replace("</style>", ".tr{font-weight:700;margin-left:6px;opacity:.85}.tr.u
 h = re.sub(r'<section class="sec" id="a-o">.*?</section>', '', h, count=1, flags=re.S)
 h = h.replace('href="#a-o"', 'href="/alla-casinon/"')
 # "Nya casinon" först i menyn
-h = h.replace('<div class="hdr-r"><a href="#utforska">', '<div class="hdr-r"><a class="hn" href="#nya-casinon">Nya casinon</a><a href="#utforska">', 1)
-h = h.replace("</style>", "header{padding-bottom:10px}.hdr-r a.hn{display:inline-block;background:var(--acc);color:#1a1100;font-weight:800;padding:7px 14px;border-radius:999px}.hdr-r a.hn:hover{background:var(--acc2);color:#1a1100}</style>", 1)
+# Startsidan: "Alla kategorier" bort ur toppen (Utforska finns längre ner), "Nya casinon" ser ut som en knapp, inte en vald flik (Manne 17 dec)
+h = h.replace('<div class="hdr-r"><a href="#utforska">Alla kategorier</a>', '<div class="hdr-r"><a class="hn" href="#nya-casinon">Se nya casinon <span aria-hidden="true">→</span></a>', 1)
+assert 'class="hn"' in h
+h = h.replace("</style>", "header{padding-bottom:10px}.hdr-r a.hn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a1100;font-weight:800;"
+              "padding:8px 14px;border-radius:10px;box-shadow:0 3px 0 #b35f00,0 4px 12px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}"
+              ".hdr-r a.hn:hover{background:var(--acc2);color:#1a1100;transform:translateY(-1px)}"
+              ".hdr-r a.hn:active{transform:translateY(2px);box-shadow:0 1px 0 #b35f00}</style>", 1)
 h = h.replace('<a href="/kontakt.html">Kontakt</a>', '<a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/kontakt.html">Kontakt</a>', 1)
 # Alla casinon visas direkt (ingen "Visa fler"-knapp)
 h = h.replace('<button class="showmore" id="more" type="button">Visa fler casinon</button>', '')
@@ -229,7 +234,7 @@ MOBIL_CSS = """.ads{display:none}
 .ad{padding:5px 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adl{display:none}.ads{display:inline}
 header{flex-wrap:wrap;padding:8px 0 0;gap:6px 10px}.logo{font-size:17px;flex-shrink:0}
 .hdr-r{display:flex;gap:10px;width:100%;justify-content:space-between;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;align-items:center}.hdr-r a{margin-left:0}.hdr-r::-webkit-scrollbar{display:none}
-.hdr-r a.hn{padding:5px 11px}
+.hdr-r a.hn{padding:7px 12px}
 .hero{padding:8px 0 0}.filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}
 .f{flex:0 0 auto;font:700 14px system-ui;padding:8px 12px;border-radius:10px;white-space:nowrap}
 .nystrip{margin:8px 0 0;padding:8px 12px;font:700 14px/1.3 system-ui;border-width:1.5px}.nystrip .nytt{font-size:11px;padding:1px 7px;margin:0}
