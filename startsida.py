@@ -90,7 +90,7 @@ def live_card(c):
     if c["pays"]:
         bullets.append(e(c["pays"]))
     if c["nokonto"]:
-        bullets.append("Spela med BankID utan registrering")
+        bullets.append("Konto skapas direkt med BankID")
     elif c.get("bankid"):
         bullets.append("Logga in med BankID")
     if c.get("offer") and len(bullets) < 4:

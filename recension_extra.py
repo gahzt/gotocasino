@@ -16,7 +16,7 @@ FEATURES = {  # nyckel: (vikt, text i "Också ...", kategorisida)
     "ny": (3, "nytt casino", ("Nya casinon", "/nya-casinon/")),
     "nowager": (3, "utan omsättningskrav", ("Casino utan omsättningskrav", "/casino-utan-omsattningskrav/")),
     "fast": (2, "snabba uttag", ("Casino med snabba uttag", "/casino-med-snabba-uttag/")),
-    "nokonto": (2, "BankID utan registrering", ("Casino utan konto", "/casino-utan-konto/")),
+    "nokonto": (2, "konto som skapas direkt med BankID", ("Casino utan konto", "/casino-utan-konto/")),
     "bankid": (0, "BankID", ("Casino med BankID", "/casino-bankid/")),
     "fs": (1, "free spins", ("Free spins", "/free-spins/")),
     "swish": (1, "Swish", ("Casino med Swish", "/casino-med-swish/")),

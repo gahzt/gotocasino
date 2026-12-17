@@ -132,7 +132,7 @@ def otto():
     return page(
         "/recensioner/otto-casino/",
         f"Otto Casino recension {YEAR} – bonus, uttag och licens | GoToCasino.se",
-        "Otto Casino recension: svensk licens till 2030, BankID utan registrering, uttag med Swish och Trustly och 10 free spins utan insättning eller 100 % bonus.",
+        "Otto Casino recension: svensk licens till 2030, konto direkt med BankID, uttag med Swish och Trustly och 10 free spins utan insättning eller 100 % bonus.",
         f"Otto Casino recension {YEAR}",
         "Otto Casino recension",
         "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
