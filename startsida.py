@@ -125,7 +125,7 @@ def nya_sektion():
             f'<div class="ncw"><a class="cta" href="{e(url)}" rel="nofollow noopener" target="_blank">Besök {e(name)}</a>'
             f'<a class="rev" href="{rev}">Recension</a></div>'
             '<p class="rgl">18+ · <a href="https://stodlinjen.se/">stodlinjen.se</a> · <a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p></li>')
-    return ('<section class="nyas" id="nya-casinon"><div class="nyah"><h2>Nya casinon med svensk licens</h2>'
+    return ('<section class="nyas" id="nya-casinon"><span class="nyeb"><span class="nytt">Nytt</span> Nya casinon</span><div class="nyah"><h2>Nya casinon med svensk licens</h2>'
             '</div>'
             '<p class="nyai">Nyare casinon vi har granskat. Licensen kontrollerad hos Spelinspektionen och villkoren lästa 16 december 2026.</p>'
             '<ul class="ncs">' + "".join(out) + '</ul>'
@@ -134,7 +134,7 @@ def nya_sektion():
 
 NYA_CSS = (".nytt{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;"
            "font:800 11px/1.5 system-ui;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle}"
-           ".hero{position:static}.nyas{margin:18px 0 8px;scroll-margin-top:16px}.nyah{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}"
+           ".hero{position:static}.nyas{position:relative;margin:44px 0 28px;padding:26px 0 30px;scroll-margin-top:16px;background:#0f1f1c;border-top:3px solid #16a34a;box-shadow:0 0 0 100vmax #0f1f1c;clip-path:inset(0 -100vmax)}.nyeb{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#4ade80;font:800 13px system-ui;letter-spacing:.08em;text-transform:uppercase}.nyeb .nytt{margin:0}.nyah{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}"
            ".nyah h2{margin:0;font:800 24px system-ui}"
            ".nyall{display:block;max-width:420px;margin:16px auto 0;text-align:center;padding:14px 20px;border-radius:12px;font:800 18px system-ui;text-decoration:none}"
            ".nystrip{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#132a1e;border:2px solid #16a34a;"
