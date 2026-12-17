@@ -99,4 +99,5 @@ main.text .cards h3{margin:0 0 4px;font-size:18px}
 .similar{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .similar li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
 .similar strong{font-size:16px}
+.similar li a:last-child{white-space:nowrap}
 @media (max-width:700px){.similar{grid-template-columns:1fr}}
