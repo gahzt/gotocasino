@@ -399,7 +399,7 @@ def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filt
 <h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
 <section class="sec"><h2>Alla guider</h2><ul>{grid}</ul></section>
 <section class="sec" id="a-o"><h2>Alla casinon med svensk licens A–Ö</h2>{az_html()}</section>
-<section class="sec" id="metod"><h2>Så jämför vi</h2><p>Vi listar bara casinon med giltig svensk licens och kontrollerar registret varje månad. Standardordningen är efter hur många som söker på casinot i Sverige (Semrush). Uttagstider och betalmetoder kontrolleras mot casinots egna villkor. Ersättning påverkar inte ordningen.</p></section>
+<section class="sec" id="metod"><h2>Så jämför vi</h2><p>Vi listar bara casinon med giltig svensk licens och kontrollerar registret varje månad. Standardordningen är efter hur många som söker på casinot i Sverige (Semrush). Uttagstider och betalmetoder kontrolleras mot casinots egna villkor. Ersättning påverkar inte ordningen. <a href="/sa-rankar-vi/">Läs hela metoden</a>.</p></section>
 <section class="sec"><h2>Vanliga frågor</h2>{faq_html()}</section></div>
 {FOOT}
 <script>{MENU_JS}
