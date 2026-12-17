@@ -1,4 +1,5 @@
 from common import page
+from common import YEAR
 import listor
 
 BODY = '''
@@ -62,9 +63,9 @@ FAQ = [
 def build():
     return page(
         "/casino-med-snabba-uttag/",
-        "Casino med snabba uttag 2027 – så får du ut pengarna snabbt | GoToCasino.se",
+        f"Casino med snabba uttag {YEAR} – så får du ut pengarna snabbt | GoToCasino.se",
         "Snabba uttag på casinon med svensk licens: vilka betalmetoder som går snabbast, vad som bromsar ett uttag, nya kortregler och casinonas uttagstider.",
-        "Casino med snabba uttag 2027",
+        f"Casino med snabba uttag {YEAR}",
         "Casino med snabba uttag",
         "Uppdaterad 16 december 2026 · Gäller casinon med svensk licens",
         BODY, FAQ)

@@ -1,6 +1,7 @@
 # Bygger /kommande-casinon/: casinon som har svensk licens i Spelinspektionens register men inte har lanserat än.
 # Inga länkar till casinona förrän de är live och vi har läst deras villkor.
 from common import page
+from common import YEAR
 
 # namn, webbadress (text, ingen länk), licenshavare, licens enligt registret, status på sajten
 KOMMANDE = [
@@ -65,7 +66,7 @@ def build():
         "/kommande-casinon/",
         "Kommande casinon 2027 – nya licenser som snart öppnar | GoToCasino.se",
         "Kommande casinon med svensk licens: CasinoFruit, One Casino och Los Vegas har fått licens men inte öppnat. Vi bevakar registret.",
-        "Kommande casinon 2027",
+        f"Kommande casinon {YEAR}",
         "Kommande casinon",
         "Uppdaterad 17 december 2026 · Kontrollerat mot Spelinspektionens licensregister",
         BODY, FAQ,

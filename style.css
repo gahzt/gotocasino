@@ -92,3 +92,11 @@ footer{background:#0c1020}
 main.text .cards h3{margin:0 0 4px;font-size:18px}
 .cards p{margin:4px 0;font-size:14px}
 .cards .rgline{margin-top:8px}
+/* v7, 17 dec 2026: snabbkoll och liknande casinon i recensionerna */
+.grade{margin-top:4px}
+.grade{display:inline-block;padding:2px 9px;border-radius:999px;font:700 12px/1.6 system-ui;background:var(--surface2);color:var(--ink)}
+.grade.g-bra{background:#14532d;color:#bbf7d0}.grade.g-okej{background:#3f3a12;color:#fde68a}.grade.g-svagare{background:#4c1d1d;color:#fecaca}
+.similar{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.similar li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.similar strong{font-size:16px}
+@media (max-width:700px){.similar{grid-template-columns:1fr}}

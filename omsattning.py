@@ -1,5 +1,6 @@
 # Bygger /casino-utan-omsattningskrav/. Bara casinon vars villkor vi har läst listas.
 from common import page
+from common import YEAR
 
 RG = ('<p class="rgline">18+ | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | '
       'Regler och villkor gäller</p>')
@@ -86,9 +87,9 @@ FAQ = [
 def build():
     return page(
         "/casino-utan-omsattningskrav/",
-        "Casino utan omsättningskrav 2027 – spela utan bonusvillkor | GoToCasino.se",
+        f"Casino utan omsättningskrav {YEAR} – spela utan bonusvillkor | GoToCasino.se",
         "Casino utan omsättningskrav: casinon med svensk licens utan bonusvillkor, vad omsättningskrav kostar dig och tre sätt att spela och ta ut pengar fritt.",
-        "Casino utan omsättningskrav 2027",
+        f"Casino utan omsättningskrav {YEAR}",
         "Casino utan omsättningskrav",
         "Uppdaterad 15 december 2026 · Bara casinon med svensk licens",
         BODY, FAQ,

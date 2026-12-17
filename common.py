@@ -1,4 +1,9 @@
-import json, html, re
+import json, html, re, datetime
+
+_TODAY = datetime.date.today()
+# Årtal i titlar och rubriker. Från 15 december visas nästa år, eftersom folk då redan söker på det.
+YEAR = _TODAY.year + 1 if (_TODAY.month, _TODAY.day) >= (12, 15) else _TODAY.year
+COPY_YEAR = _TODAY.year
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8242f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E"
 
@@ -14,17 +19,17 @@ FOOTLINKS = ('<p class="flinks"><strong>Guider:</strong> <a href="/recensioner/"
              '<a href="/live-casino/">Live casino</a> · <a href="/casino-skatt/">Casino och skatt</a></p>')
 FOOTLINE = ('<p><a href="/alla-casinon/">Alla casinon A–Ö</a> · <a href="/om-oss/">Om oss</a> · <a href="/sa-rankar-vi/">Så rankar vi</a> · '
             '<a href="/ansvarsfullt-spelande/">Ansvarsfullt spelande</a> · <a href="/kontakt.html">Kontakt</a> · '
-            '<a href="/integritetspolicy.html">Integritetspolicy</a> · © 2026 GoToCasino.se</p>')
+            f'<a href="/integritetspolicy.html">Integritetspolicy</a> · © {COPY_YEAR} GoToCasino.se</p>')
 
 
 def add_footlinks(h):
     """Sätter guidelänkarna och en enhetlig sista rad i sidfoten. Kan köras flera gånger."""
     if 'class="flinks"' in h:
         # Byt ut en äldre version av guidelänkarna och sista raden mot den aktuella.
-        return re.sub(r'<p class="flinks">.*?</p>\n<p><a href="/alla-casinon/">.*?© 2026 GoToCasino\.se</p>',
+        return re.sub(r'<p class="flinks">.*?</p>\n<p><a href="/alla-casinon/">.*?© \d{4} GoToCasino\.se</p>',
                       lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1, flags=re.S)
     h2 = re.sub(r'<p>(<a href="/alla-casinon/">Alla casinon A–Ö</a> · )?<a href="/kontakt\.html">Kontakt</a> · '
-                r'<a href="/integritetspolicy\.html">Integritetspolicy</a> · © 2026 GoToCasino\.se</p>',
+                r'<a href="/integritetspolicy\.html">Integritetspolicy</a> · © \d{4} GoToCasino\.se</p>',
                 lambda m: FOOTLINKS + "\n" + FOOTLINE, h, count=1)
     assert h2 != h, "hittade inte sidfotsraden"
     return h2
@@ -52,7 +57,7 @@ def page(path, title, desc, og_title, h1, meta, body, faq, crumbs=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(og_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="sv_SE">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/style.css?v=7">
 {ld_html}
 </head><body>
 <div class="garland" aria-hidden="true"></div>

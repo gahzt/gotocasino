@@ -1,5 +1,6 @@
 # Bygger förtroendesidorna /om-oss/, /sa-rankar-vi/, /ansvarsfullt-spelande/ och /casino-skatt/.
 from common import page
+from common import YEAR
 
 import json
 
@@ -64,7 +65,17 @@ METOD_BODY = '''
 <h2>6. Ersättning påverkar inte ordningen</h2>
 <p>Vi kan få ersättning när du registrerar dig via en annonslänk. Ersättningen påverkar inte var ett casino hamnar i listan, och ett casino kan inte köpa en bättre plats. Läs mer om hur sajten finansieras på sidan <a href="/om-oss/">om oss</a>.</p>
 
-<h2>7. Uppdateringar och rättelser</h2>
+<h2 id="snabbkoll">7. Snabbkoll i recensionerna</h2>
+<p>Varje recension har en snabbkoll med fyra områden. Bedömningen bygger bara på uppgifterna i recensionens faktaruta och följer samma regler för alla casinon:</p>
+<ul class="plain">
+<li><strong>Licens:</strong> Bra om den svenska licensen gäller minst två år till, annars Okej.</li>
+<li><strong>Bonusvillkor:</strong> Bra om det inte finns någon bonus, om erbjudandet saknar omsättningskrav eller om det finns ett erbjudande med högst 1x. Okej upp till 20x. Svagare över 20x.</li>
+<li><strong>Uttag:</strong> Bra om casinot lovar uttag direkt eller inom minuter, Okej om det anger timmar eller bankdagar, annars Okänt.</li>
+<li><strong>Betalningar:</strong> Bra med Swish och minst tre metoder, Okej med Swish eller minst två metoder, Svagare med en metod som inte är Swish.</li>
+</ul>
+<p>Okänt betyder att vi inte har kunnat läsa uppgiften hos casinot. Snabbkollen påverkar inte topplistan.</p>
+
+<h2>8. Uppdateringar och rättelser</h2>
 <p>Topplistan uppdateras en gång i månaden med nya sökdata. Recensioner och guider uppdateras när villkor eller betalmetoder ändras. Ser du ett fel? Mejla <a href="mailto:admin@gotocasino.se">admin@gotocasino.se</a> så rättar vi.</p>
 '''
 
@@ -190,9 +201,9 @@ def build_om():
 
 
 def build_skatt():
-    return page("/casino-skatt/", "Casino skatt 2027 – är casinovinster skattefria? | GoToCasino.se",
+    return page("/casino-skatt/", f"Casino skatt {YEAR} – är casinovinster skattefria? | GoToCasino.se",
                 "Casino och skatt: vinster från casinon med svensk licens är skattefria. När du ändå måste betala 30 % skatt, hur nettovinsten räknas och exempel.",
-                "Casino skatt 2027 – är vinsterna skattefria?", "Casino och skatt – när är vinster skattefria?",
+                f"Casino skatt {YEAR} – är vinsterna skattefria?", "Casino och skatt – när är vinster skattefria?",
                 "Uppdaterad 16 december 2026 · Källa: Skatteverket",
                 SKATT_BODY, SKATT_FAQ, crumbs=[("Start", "/"), ("Casino skatt", "/casino-skatt/")])
 

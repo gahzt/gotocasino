@@ -1,5 +1,6 @@
 # Bygger /nya-casinon/ och /casino-med-trustly/. Bara casinon med svensk licens vars sidor vi själva har läst.
 from common import page
+from common import YEAR
 
 RG = ('<p class="rgline">18+ | Spela ansvarsfullt | <a href="https://stodlinjen.se/">www.stodlinjen.se</a> | '
       'Regler och villkor gäller</p>')
@@ -243,8 +244,8 @@ def build_nya():
         "/nya-casinon/",
         "Nya casinon 2027 – med svensk licens och granskade villkor | GoToCasino.se",
         "Nya casinon 2027 med svensk licens: Casinolinjen, Reviant, Storspelare, Lodur, Wunderino, Jubla och fler. Vi har läst villkoren och kontrollerat licensen.",
-        "Nya casinon 2027",
-        "Nya casinon 2027",
+        f"Nya casinon {YEAR}",
+        f"Nya casinon {YEAR}",
         "Uppdaterad 17 december 2026 · Bara casinon med svensk licens",
         NYA_BODY, NYA_FAQ,
         crumbs=[("Start", "/"), ("Nya casinon", "/nya-casinon/")])
@@ -327,9 +328,9 @@ TRUSTLY_FAQ = [
 def build_trustly():
     return page(
         "/casino-med-trustly/",
-        "Casino med Trustly 2027 – insättning och uttag via banken | GoToCasino.se",
+        f"Casino med Trustly {YEAR} – insättning och uttag via banken | GoToCasino.se",
         "Casino med Trustly: casinon med svensk licens som tar Trustly, hur insättning och uttag fungerar och skillnaden mot Swish. Kontrollerat december 2026.",
-        "Casino med Trustly 2027",
+        f"Casino med Trustly {YEAR}",
         "Casino med Trustly",
         "Uppdaterad 16 december 2026 · Bara casinon med svensk licens",
         TRUSTLY_BODY, TRUSTLY_FAQ,

@@ -1,4 +1,5 @@
 from common import page
+from common import YEAR
 
 BODY = '''
 <p>Free spins är gratissnurr på en spelautomat som casinot bjuder på. På casinon med svensk licens får du dem nästan bara som en del av ett välkomsterbjudande, och villkoren avgör om de är värda något. Här förklarar vi hur free spins fungerar i Sverige, vad som skiljer free spins utan insättning från free spins vid insättning, och hur du räknar ut vad ett erbjudande faktiskt är värt.</p>
@@ -85,9 +86,9 @@ FAQ = [
 def build():
     return page(
         "/free-spins/",
-        "Free spins 2027 – utan insättning och omsättningskrav | GoToCasino.se",
+        f"Free spins {YEAR} – utan insättning och omsättningskrav | GoToCasino.se",
         "Så fungerar free spins på casinon med svensk licens: utan insättning, utan omsättningskrav och vid insättning – och hur du räknar ut vad de är värda.",
-        "Free spins 2027 – utan insättning och omsättningskrav",
+        f"Free spins {YEAR} – utan insättning och omsättningskrav",
         "Free spins",
         "Uppdaterad 6 december 2026 · Gäller casinon med svensk licens",
         BODY, FAQ)
