@@ -143,7 +143,7 @@ LAG_INSATTNING = {
     "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
     "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
     "Pronto Casino": ("50 kr", ""), "Vera&John": ("100 kr", "100 kr"),
-    "Happy Casino": ("100 kr", "100 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("100 kr", ""),
+    "Happy Casino": ("100 kr", "100 kr"), "Bet365": ("50 kr", "50 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("100 kr", ""),
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).
@@ -180,7 +180,7 @@ def build_lag():
 {lista_lag()}
 
 <h2>Finns det casinon med insättning under 100 kr?</h2>
-<p>Bland de casinon vi har granskat är 100 kr det lägsta. Casinon som skriver ut lägre belopp, till exempel 10 eller 50 kr, har oftast inte svensk licens. Spela bara hos casinon med licens från Spelinspektionen: där är du ansluten till Spelpaus och vinsterna är skattefria.</p>
+<p>Ja, några. Hos <a href="/recensioner/bet365/">Bet365</a> och <a href="/recensioner/pronto-casino/">Pronto Casino</a> kan du sätta in från 50 kr enligt casinonas egna sidor. Hos övriga casinon vi har granskat är 100 kr det lägsta. Casinon som lovar 10 kr eller mindre saknar ofta svensk licens. Spela bara hos casinon med licens från Spelinspektionen: där är du ansluten till Spelpaus och vinsterna är skattefria.</p>
 
 <h2>Låg insättning och bonus</h2>
 <p>Välkomstbonusen kräver ofta en högre första insättning än casinots minsta belopp, till exempel 200 eller 250 kr hos ComeOn. Sätter du bara in 100 kr kan du alltså gå miste om bonusen, men slipper också omsättningskraven. Paf ger 99 free spins redan från 100 kr, utan omsättningskrav. Läs mer om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a> och <a href="/free-spins/">free spins</a>.</p>
@@ -199,7 +199,7 @@ def build_lag():
         ("Varför är minsta uttag högre än minsta insättning?",
          "Det bestämmer casinot själv. Hos till exempel Paf, Svajpa och Mr Vegas är minsta uttag 200 kr, medan minsta insättning är 100 kr."),
         ("Är casinon med insättning under 100 kr säkra?",
-         "Vi har inte hittat något casino med svensk licens som tar emot under 100 kr. Casinon utan svensk licens saknar skydd som Spelpaus, och vinsterna kan vara skattepliktiga."),
+         "Ja, om casinot har svensk licens. Bet365 och Pronto Casino tar emot 50 kr. Casinon utan svensk licens saknar skydd som Spelpaus, och vinsterna kan vara skattepliktiga."),
     ]
     return page("/casino-lag-insattning/",
                 f"Casino med låg insättning {YEAR} – börja från 100 kr | GoToCasino.se",
@@ -321,9 +321,9 @@ def build_bonus():
 
 # ---------- /betalmetoder/ ----------
 # Betalmetoder per casino enligt recensionernas faktatabeller och casinonas hjälpsidor (december 2026).
-KORT = ["Casinostugan", "ComeOn", "Mr Green", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
-BANK = ["Golden Bull", "Mr Green", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
-PAYPAL = ["Golden Bull", "Mr Green"]
+KORT = ["Bet365", "Casinostugan", "ComeOn", "Mr Green", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
+BANK = ["Bet365", "Golden Bull", "Mr Green", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
+PAYPAL = ["Bet365", "Golden Bull", "Mr Green"]
 
 
 def _count(word):
