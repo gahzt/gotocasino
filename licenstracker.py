@@ -119,7 +119,7 @@ def build():
 <li><b>{len(UTGAR)}</b><span>licenser som löper ut inom 12 månader</span></li>
 <li><b>{len(online_at)}</b><span>återkallade onlinelicenser de senaste 12 månaderna</span></li>
 </ul>
-<p class="note">Senast kontrollerad {sv(SNAPSHOT)}. Licenstypen vi följer heter "kommersiellt online" och gäller casino på nätet. Ett bolag kan driva flera casinon under samma licens.</p>
+<p class="note">Senast kontrollerad {sv(SNAPSHOT)}. Licenstypen vi följer heter "kommersiellt online" och gäller casino på nätet. Ett bolag kan driva flera casinon under samma licens, se <a href="/casinon-med-samma-agare/">casinon med samma ägare</a>.</p>
 
 <h2 id="nya">Nya licenser de senaste 12 månaderna</h2>
 <p>Här är licenserna för onlinecasino som började gälla efter {sv(YEAR_AGO.isoformat())}, nyast först. Registret visar bara den licens som gäller nu, så listan innehåller både helt nya bolag och bolag som har fått en ny licensperiod. Vill du veta vilka nya casinon som faktiskt har öppnat, läs <a href="/nya-casinon/">nya casinon {common.YEAR}</a>. Casinon som har licens men inte har öppnat än står under <a href="/kommande-casinon/">kommande casinon</a>.</p>
