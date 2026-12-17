@@ -21,6 +21,8 @@ CASINOS = [
      "Ingen välkomstbonus och inga avgifter enligt casinot. Över 4 000 spel."),
     ("Otto Casino", "/recensioner/otto-casino/", "https://www.ottocasino.se/",
      "Välj 10 free spins utan insättning med bara 1x omsättningskrav på vinsterna. Avstå insättningsbonusen (35x) om du vill spela fritt."),
+    ("FunkySpins", "/recensioner/funkyspins/", "https://www.funkyspins.com/",
+     "Ingen välkomstbonus och ingen bonuskod. Swish och Trustly med BankID. Insättningen ska spelas igenom en gång före uttag."),
 ]
 
 

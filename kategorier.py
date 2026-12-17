@@ -17,6 +17,7 @@ UTAN_KONTO = [
     ("Hajper", "Casinot beskriver sig som Pay and Play: kontot skapas via BankID."),
     ("Snabbare", "Du loggar in med BankID, sätter in med Swish eller Trustly och spelar direkt enligt casinot."),
     ("Pronto Casino", "Sätt in med Swish eller Trustly och BankID, hämta saldot med BankID. Uttag normalt inom fem minuter enligt casinot."),
+    ("Happy Casino", "Pay N Play: logga in med BankID och sätt in med Swish eller Trustly, inget registreringsformulär."),
 ]
 
 # Casinon som visar inloggning eller registrering med BankID på sin sajt (startsidor 15 dec 2026)
@@ -25,7 +26,7 @@ BANKID = sorted([
     "Lucky Casino", "Expekt", "Casinostugan", "Maria Casino", "Paf", "Hajper", "Snabbare", "ComeOn",
     "Speedy Casino", "Cherry Casino", "Otto Casino", "FunkySpins", "Reviant", "Lodur",
     "Bingo.com", "Casinolinjen", "Golden Bull", "Jalla Casino", "Jubla", "One Rush", "Snurr Casino",
-    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John",
+    "Storspelare", "Svajpa", "Wunderino", "Pronto Casino", "Vera&John", "Happy Casino",
 ], key=str.lower)
 UTAN_KONTO_NAMN = {n for n, _ in UTAN_KONTO}
 
@@ -142,6 +143,7 @@ LAG_INSATTNING = {
     "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
     "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
     "Pronto Casino": ("50 kr", ""), "Vera&John": ("100 kr", "100 kr"),
+    "Happy Casino": ("100 kr", "100 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("100 kr", ""),
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).
@@ -319,9 +321,9 @@ def build_bonus():
 
 # ---------- /betalmetoder/ ----------
 # Betalmetoder per casino enligt recensionernas faktatabeller och casinonas hjälpsidor (december 2026).
-KORT = ["Casinostugan", "ComeOn", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
-BANK = ["Golden Bull", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
-PAYPAL = ["Golden Bull"]
+KORT = ["Casinostugan", "ComeOn", "Mr Green", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
+BANK = ["Golden Bull", "Mr Green", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
+PAYPAL = ["Golden Bull", "Mr Green"]
 
 
 def _count(word):

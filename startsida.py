@@ -99,7 +99,7 @@ def live_card(c):
     offer = (f'<div class="of">{e(c["bonus"])}<small class="tm">{e(c["terms"])}</small></div>' if c["bonus"]
              else '<div class="of muted">Välkomsterbjudande visas när vi har läst villkoren</div>')
     rev = (f'<a class="rev" href="{c["review"]}">Läs recensionen</a>' if c["review"]
-           else '<span class="rev muted">Recension kommer</span>')
+           else '<a class="rev" href="/casinolicenser/" title="Licensen är kontrollerad hos Spelinspektionen. Vi har inte kunnat läsa casinots villkor än.">Licens kontrollerad</a>')
     url = URLS.get(c["name"], "#")
     btn = (f'<a class="cta" href="{e(url)}" rel="nofollow noopener" target="_blank"><small>Besök</small><b>{e(c["name"])}</b></a>')
     foot_l = (f'Uttagstid: <b>{e(c["uttag"])}</b>' if c["uttag"] != "Ej verifierad" else

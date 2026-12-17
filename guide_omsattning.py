@@ -22,6 +22,9 @@ EXEMPEL = [
     ("Cherry Casino", 200, 2000, 20, "ins+bonus", "/recensioner/cherry-casino/"),
     ("Vera&John", 100, 1000, 30, "ins+bonus", "/recensioner/vera-john/"),
     ("Hajper", 300, 600, 20, "ins+bonus", "/recensioner/hajper/"),
+    ("Mega Fortune", 100, 1000, 10, "ins", "/recensioner/mega-fortune/"),
+    ("Mr Green", 200, 750, 10, "bonus", "/recensioner/mr-green/"),
+    ("Happy Casino", 100, 1000, 30, "ins+bonus", "/recensioner/happy-casino/"),
 ]
 BAS = {"bonus": "bonusen", "ins": "insättningen", "ins+bonus": "insättning + bonus"}
 
