@@ -21,6 +21,7 @@ FEATURES = {  # nyckel: (vikt, text i "Också ...", kategorisida)
     "fs": (1, "free spins", ("Free spins", "/free-spins/")),
     "swish": (1, "Swish", ("Casino med Swish", "/casino-med-swish/")),
     "applepay": (1, "Apple Pay", ("Casino med Apple Pay", "/casino-med-apple-pay/")),
+    "zimpler": (0, "Zimpler", ("Casino med Zimpler", "/casino-med-zimpler/")),
     "trustly": (0.5, "Trustly", ("Casino med Trustly", "/casino-med-trustly/")),
 }
 NYA = {name for name, *_ in nya_trustly.NYA}
@@ -74,7 +75,7 @@ def features(a):
         f.add("fast")
     if a["nobonus"] or (a["wagers"] and min(a["wagers"]) == 0):
         f.add("nowager")
-    for m, k in (("Swish", "swish"), ("Apple Pay", "applepay"), ("Trustly", "trustly")):
+    for m, k in (("Swish", "swish"), ("Apple Pay", "applepay"), ("Trustly", "trustly"), ("Zimpler", "zimpler")):
         if m in a["methods"]:
             f.add(k)
     return f

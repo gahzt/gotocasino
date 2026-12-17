@@ -15,6 +15,8 @@ PAGES = {
     "/casino-utan-omsattningskrav/": omsattning.build,
     "/casino-utan-konto/": kategorier.build_utan_konto,
     "/casino-bankid/": kategorier.build_bankid,
+    "/casino-lag-insattning/": kategorier.build_lag,
+    "/casino-med-zimpler/": kategorier.build_zimpler,
     "/alla-casinon/": alla_casinon.build,
     "/om-oss/": guider.build_om,
     "/sa-rankar-vi/": guider.build_metod,
