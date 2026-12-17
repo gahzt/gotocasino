@@ -1,7 +1,8 @@
 # Recensioner, omgång 6 (17 dec 2026): casinon på topplistan som saknade recension.
 # Fakta från casinonas egna sidor, lästa via webbläsare i Sverige 17 december 2026.
 # Licenserna jämförda med Spelinspektionens licensregister (licenser_data.py, 17 dec 2026).
-# Inte granskade (sajten gick inte att öppna från vår webbläsare): LeoVegas, Videoslots, Betsson, Bet365.
+# Inte granskade (sajten gick inte att öppna från vår webbläsare): LeoVegas, Videoslots, Betsson.
+# Bet365: från skärmdumpar av startsida, sidfot och hjälpcenter (17 dec 2026).
 from reviews import _review
 from reviews2 import body, SPELPAUS
 
@@ -130,6 +131,30 @@ R["playkasino"] = ("PlayKasino", "licens och villkor",
   "PlayKasino är svårt att bedöma utan konto. Vill du veta exakt vad som gäller innan du sätter in pengar finns det tydligare alternativ på vår <a href=\"/\">topplista</a>."),
  [("Har PlayKasino svensk licens?", "Ja. SkillOnNet LTD har licens för onlinespel enligt Spelinspektionens register. Sidfoten på PlayKasino visar ett gammalt slutdatum, 20 mars 2026."),
   ("Vilken välkomstbonus har PlayKasino?", "Bonussidan anger inga belopp eller villkor. Den säger bara att alla bonusar har omsättningskrav enligt villkoren.")])
+
+
+R["bet365"] = ("Bet365", "licens, betalningar och uttag",
+ "Bet365 recension: svensk licens till 31 december 2028, Swish, Trustly, Apple Pay, PayPal och kort, uttag 1–4 timmar enligt hjälpcentret och livechatt dygnet runt.",
+ body("Bet365 är ett av världens största spelbolag och mest känt för sportspel, men har också casino. Sajten har ett av de bredaste utbuden av betalmetoder vi har sett hos ett svenskt licensierat bolag, och kundtjänsten har öppet dygnet runt.",
+  [("Licenshavare", "Hillside (Europe) ENC (P2121)"), ("Svensk licens", "Ja, 23Si2095, giltig 1 januari 2024 – 31 december 2028"),
+   ("Välkomsterbjudande casino", "Ej verifierat: erbjudandet på startsidan gäller sport"),
+   ("Betalmetoder", "Swish, Trustly, Apple Pay, Google Pay, PayPal, Paysafecard, debetkort och banköverföring"),
+   ("Minsta insättning", "50 kr med de flesta metoder (PayPal 330 kr, banköverföring 1 000 kr)"),
+   ("Uttagstid enligt casinot", "1–4 timmar med Swish, Trustly, kort och PayPal. Apple Pay direkt"),
+   ("Minsta uttag", "50 kr (Swish 100 kr, banköverföring 400 kr)"),
+   ("Kundtjänst", "Livechatt 24/7, webbformulär, e-post och telefon +46 20 127 016")],
+  "Hämtat från bet365:s startsida, sidfot och hjälpcenter (insättnings- och uttagsmetoder, kontakt) 17 december 2026. Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Bet365 drivs av Hillside (Europe) ENC under svensk licens 23Si2095, som gäller från 1 januari 2024 till 31 december 2028. Licensen omfattar både onlinespel och vadhållning. Bet365 {SPELPAUS}</p>"),
+   ("Bonus", "<p>Erbjudandet för nya kunder på startsidan gäller sportspel (spelkrediter och free spins), inte casinot. Vi har inte läst några villkor för en casinobonus hos Bet365 och skriver därför inget om den. Läs villkoren hos Bet365 innan du tackar ja till ett erbjudande.</p>"),
+   ("Insättning", "<p>Enligt Bet365:s hjälpcenter är alla insättningar direkt utom banköverföring, som tar 1–5 bankdagar:</p><ul class=\"plain\"><li><strong>Swish:</strong> 50–150 000 kr</li><li><strong>Trustly:</strong> 50–80 000 kr</li><li><strong>Debetkort (Visa, Mastercard, Maestro):</strong> 50–200 000 kr</li><li><strong>Apple Pay och Google Pay:</strong> 50–50 000 kr</li><li><strong>PayPal:</strong> 330–80 000 kr</li><li><strong>Paysafecard:</strong> 50–9 000 kr</li><li><strong>Banköverföring:</strong> 1 000–1 000 000 kr</li></ul>"),
+   ("Uttag", "<p>Enligt hjälpcentret har Bet365 en behandlingstid på 1–4 timmar för uttag med Swish (100–150 000 kr), Trustly (50–300 000 kr), debetkort (50–200 000 kr), banköverföring (400–300 000 kr), PayPal (50–80 000 kr) och Paysafecard (50–20 000 kr). Uttag med Apple Pay anges som direkt (50–200 000 kr). Det är behandlingstiden hos Bet365. Hur snabbt pengarna syns hos dig beror också på banken.</p>")],
+  ["Svensk licens till 2028", "Uttag inom 1–4 timmar enligt Bet365, Apple Pay direkt", "Många betalmetoder, även PayPal och Google Pay", "Livechatt dygnet runt"],
+  ["Bonusen på startsidan gäller sport, inte casino", "PayPal kräver minst 330 kr i insättning", "Fokus på sport snarare än casino"],
+  "Bet365 passar dig som vill ha sport och casino på samma konto och många sätt att betala. Uttagstiden på 1–4 timmar är tydligt angiven. Jämför med andra <a href=\"/casino-med-snabba-uttag/\">casinon med snabba uttag</a>."),
+ [("Har Bet365 svensk licens?", "Ja. Bet365 drivs av Hillside (Europe) ENC med svensk licens 23Si2095, giltig 1 januari 2024 till 31 december 2028."),
+  ("Hur snabba är uttagen hos Bet365?", "Enligt Bet365:s hjälpcenter är behandlingstiden 1–4 timmar för Swish, Trustly, kort och PayPal. Uttag med Apple Pay anges som direkt."),
+  ("Kan jag betala med Swish hos Bet365?", "Ja. Insättning med Swish från 50 kr och uttag från 100 kr, upp till 150 000 kr."),
+  ("Har Bet365 en casinobonus?", "Erbjudandet för nya kunder på startsidan gäller sportspel. Vi har inte läst villkor för någon casinobonus.")])
 
 
 def builders():

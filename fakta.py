@@ -100,6 +100,8 @@ VERIFIED = {
         bonus="100 free spins på Pirots 5",
         terms="Vid första insättningen på minst 200 kr. Vinsterna omsätts 20 gånger. Spinnen gäller 60 dagar. Kontrollerat 15 dec 2026.",
         fs=True, nowager=False, pays="Swish och Trustly", checked="15 december 2026"),
+    "Bet365": dict(swish=True, nokonto=False, uttag="1–4 timmar enligt casinot", uttag_min=240, mindep=50,
+        bonus="", terms="", fs=False, nowager=False, pays="Swish, Trustly, Apple Pay & PayPal", checked="17 december 2026"),
     "Happy Casino": dict(swish=True, nokonto=True, uttag="Ej verifierad", uttag_min=9999, mindep=100,
         bonus="100 % upp till 1 000 kr",
         terms="30x omsättning på insättning + bonus, minsta insättning 100 kr, maxinsats 50 kr, 60 dagar. Kontrollerat 17 dec 2026.",
