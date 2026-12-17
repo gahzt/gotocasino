@@ -1,16 +1,31 @@
 # Datasida: Sveriges mest googlade casinon (/mest-googlade-casinon/).
-# Källsida för pressmeddelanden. Läser MONTH, UPDATED och DATA från build.py och rank_history.json.
+# Källsida för pressmeddelanden. Läser MONTH, UPDATED och C från forslag.py och rank_history.json.
 # Inga affiliatelänkar här: sidan ska gå att citera som neutral källa.
 import ast, html, json, os
 import common
 
 e = html.escape
-SRC = open("build.py", encoding="utf-8").read()
+SRC = open("forslag.py", encoding="utf-8").read()
 _vals = {}
 for node in ast.parse(SRC).body:
-    if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id in ("MONTH", "UPDATED", "DATA"):
+    if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id in ("MONTH", "UPDATED", "C"):
         _vals[node.targets[0].id] = ast.literal_eval(node.value)
-MONTH, UPDATED, DATA = _vals["MONTH"], _vals["UPDATED"], _vals["DATA"]
+MONTH, UPDATED = _vals["MONTH"], _vals["UPDATED"]
+
+# Licensinnehavare enligt Spelinspektionens licensregister (kontrollerat december 2026).
+HOLDERS = {
+    "Bet365": "Hillside (Europe) ENC", "LeoVegas": "Roar Vegas Ltd", "Unibet": "Kaprifol Services Limited",
+    "Lucky Casino": "Glitnor Services Limited", "Expekt": "LeoEx Ltd", "Videoslots": "Videoslots Ltd",
+    "Casinostugan": "Casinostugan Ltd", "Maria Casino": "Tussilago Limited", "Paf": "Paf International p.l.c.",
+    "Hajper": "Hajper Ltd", "Happy Casino": "Forseti Services Limited", "Mr Vegas": "Mr Vegas Ltd",
+    "Snabbare": "Snabbare Ltd", "Betsson": "Spin Nordic Ltd", "ComeOn": "ComeOn Sweden Ltd",
+    "Mr Green": "Mr Green Limited", "Speedy Casino": "Speedy Originals Ltd", "Cherry Casino": "Cherry Online Ltd",
+    "Svenska Spel Casino": "Svenska Spel Sport & Casino AB", "Bethard": "Bethard Sweden Ltd",
+    "GoGo Casino": "Gazelle Co. Limited", "Jalla Casino": "Auto Nordic Ltd", "Otto Casino": "Gullviva Services Limited",
+}
+# Månadens lista (forslag.C): sorterad på sökvolym, vid lika volym i bokstavsordning. Bara casinon med mätt volym.
+_top = sorted([c for c in _vals["C"] if c[1] > 0], key=lambda c: (-c[1], c[0].lower()))
+DATA = [(c[0], f"{c[1]:,}".replace(",", " "), HOLDERS.get(c[0], "")) for c in _top]
 
 hist = json.load(open("rank_history.json", encoding="utf-8")) if os.path.exists("rank_history.json") else {}
 months = list(hist)
