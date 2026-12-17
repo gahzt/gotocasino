@@ -503,7 +503,7 @@ HAJPER_BODY = f'''
 <tr><th scope="row">Spel</th><td>Slots, live casino, jackpottar och betting</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Livechatt, e-post och telefon</td></tr>
 </tbody></table></div>
-<p class="note">Hämtat från hajper.com och Hajpers bonusvillkor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Hämtat från hajper.com, Hajpers bonusvillkor och vanliga frågor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Hajper drivs av Hajper Ltd på Malta under svensk licens nr 25Si1514, som gäller både casino och betting till 29 oktober 2030. Hajper är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
@@ -522,7 +522,7 @@ HAJPER_BODY = f'''
 <p><strong>Vår bedömning:</strong> Med 200 kr insatt och 600 kr bonus ska 800 kr omsättas 20 gånger, alltså 16 000 kr. Med 96 % återbetalning är den förväntade förlusten ungefär 640 kr, ungefär lika mycket som bonusen. Kravet är lägre än hos många andra, men det räknas på både insättning och bonus.</p>
 
 <h2>Insättning och uttag</h2>
-<p>Du sätter in och tar ut med Swish eller Trustly. Hajper uppger att uttag når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+<p>Du sätter in och tar ut med Swish eller Trustly. Hajper uppger på startsidan att uttag når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. I Hajpers vanliga frågor står däremot att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod, så räkna med att det ibland kan ta längre tid. Minsta insättning och minsta uttag är 100 kr, men för välkomstbonusen krävs 200 kr. Du behöver ingen app, sajten fungerar i mobilens webbläsare. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
 
 <h2>Spelutbud</h2>
 <p>Hajper har hundratals videoslots, live casino och betting. Den egna jackpotten Hajpermiljonen kommer från Play'n GO, och Daily Drop-jackpottar från Red Tiger. Hajper anger inget totalt antal spel.</p>
@@ -548,7 +548,7 @@ HAJPER_FAQ = [
     ("Vilken välkomstbonus har Hajper?",
      "300 procent upp till 600 kr och 100 free spins vid första insättningen på minst 200 kr. Insättning plus bonus ska omsättas 20 gånger inom 60 dagar och högsta insats är 50 kr. Kontrollera aktuella villkor hos Hajper."),
     ("Hur snabba är uttagen hos Hajper?",
-     "Hajper uppger att uttag med Swish eller Trustly når ditt bankkonto inom 15 minuter. Mindre banker kan ta längre tid."),
+     "Hajper uppger på startsidan att uttag med Swish eller Trustly når ditt bankkonto inom 15 minuter. I vanliga frågor står att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod. Minsta uttag är 100 kr."),
 ]
 
 STUGAN_BODY = f'''
@@ -560,11 +560,12 @@ STUGAN_BODY = f'''
 <tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si1509, giltig 30 oktober 2025 – 29 oktober 2030</td></tr>
 <tr><th scope="row">Välkomsterbjudande</th><td>100 % upp till 1 000 kr + 100 free spins, 20x omsättning på insättning plus bonus</td></tr>
 <tr><th scope="row">Betalmetoder</th><td>Swish, Trustly, Visa och Mastercard</td></tr>
-<tr><th scope="row">Uttagstid enligt casinot</th><td>Snabba uttag med Swish och Trustly, ingen exakt tid anges</td></tr>
+<tr><th scope="row">Uttagstid enligt casinot</th><td>Behandlas vanligtvis inom 0–2 arbetsdagar</td></tr>
+<tr><th scope="row">Minsta uttag</th><td>100 kr</td></tr>
 <tr><th scope="row">Spel</th><td>Slots, live casino och betting</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Alla dagar 10–22, chatt och e-post på svenska</td></tr>
 </tbody></table></div>
-<p class="note">Hämtat från casinostugan.com och Casinostugans bonusvillkor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Hämtat från casinostugan.com, Casinostugans bonusvillkor och vanliga frågor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Casinostugan drivs av Casinostugan Ltd på Malta under svensk licens nr 25Si1509, som gäller casino och betting till 29 oktober 2030. Casinostugan är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
@@ -582,7 +583,7 @@ STUGAN_BODY = f'''
 <p><strong>Vår bedömning:</strong> En full bonus kräver att 2 000 kr (1 000 kr insättning plus 1 000 kr bonus) omsätts 20 gånger, alltså 40 000 kr. Med 96 % återbetalning är den förväntade förlusten ungefär 1 600 kr, mer än bonusen. Vill du kunna ta ut fritt är det bättre att avstå bonusen.</p>
 
 <h2>Insättning och uttag</h2>
-<p>Du kan sätta in med Swish, Trustly, Visa eller Mastercard. Casinostugan lyfter fram Swish och Trustly för snabba uttag men anger ingen exakt tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+<p>Du kan sätta in med Swish, Trustly, Visa eller Mastercard. Casinostugan lyfter fram Swish och Trustly för snabba uttag. I sina vanliga frågor skriver Casinostugan att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod, och att bankens rutiner kan påverka tiden. Minsta uttag är 100 kr. Du behöver ingen app, sajten fungerar i mobilens webbläsare. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
 
 <h2>Spelutbud och kundtjänst</h2>
 <p>Spelen kommer från bland andra Evolution, Play'n GO, NetEnt, ELK Studios, Hacksaw Gaming, Red Tiger, Pragmatic Play, Push Gaming, Thunderkick, Yggdrasil och Relax Gaming. Kundtjänsten svarar på svenska i chatt och e-post alla dagar 10–22.</p>
@@ -593,7 +594,7 @@ STUGAN_BODY = f'''
 <li><strong>+</strong> Svensk kundtjänst alla dagar</li>
 <li><strong>+</strong> Fyra betalmetoder, bland dem Swish</li>
 <li><strong>−</strong> Omsättningskravet räknas på insättning plus bonus</li>
-<li><strong>−</strong> Ingen exakt uttagstid</li>
+<li><strong>−</strong> Uttag behandlas på 0–2 arbetsdagar, inte minuter</li>
 <li><strong>−</strong> Kundtjänsten stänger 22</li>
 </ul>
 
@@ -608,6 +609,8 @@ STUGAN_FAQ = [
      "100 procent upp till 1 000 kr och 100 free spins vid första insättningen på minst 100 kr. Insättning plus bonus ska omsättas 20 gånger inom 60 dagar och högsta insats är 30 kr. Kontrollera aktuella villkor hos Casinostugan."),
     ("När har Casinostugans kundtjänst öppet?",
      "Kundtjänsten svarar i chatt och e-post alla dagar mellan 10 och 22."),
+    ("Hur lång tid tar ett uttag hos Casinostugan?",
+     "Enligt Casinostugans vanliga frågor behandlas uttag vanligtvis inom 0–2 arbetsdagar, beroende på betalmetod. Minsta uttag är 100 kr."),
 ]
 
 SNABBARE_BODY = f'''
@@ -624,7 +627,7 @@ SNABBARE_BODY = f'''
 <tr><th scope="row">Spel</th><td>Slots, jackpottar, live casino och betting</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Livechatt och e-post dygnet runt</td></tr>
 </tbody></table></div>
-<p class="note">Hämtat från snabbare.com i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Hämtat från snabbare.com och Snabbares vanliga frågor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Snabbare drivs av Snabbare Ltd på Malta under svensk licens nr 25Si1513, som gäller casino och betting till 29 oktober 2030. Snabbare är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
@@ -633,7 +636,7 @@ SNABBARE_BODY = f'''
 <p>När vi kontrollerade hade Snabbare inget välkomsterbjudande, bara beskedet att ett nytt kommer snart. Så länge det gäller spelar du utan bonusvillkor och kan ta ut dina pengar när du vill. Läs mer i vår guide om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
 
 <h2>Insättning och uttag</h2>
-<p>Du sätter in och tar ut med Swish eller Trustly. Minsta insättning är 100 kr och högsta 50 000 kr. Snabbare uppger att uttag med Trustly når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
+<p>Du sätter in och tar ut med Swish eller Trustly. Minsta insättning är 100 kr och högsta 50 000 kr. Snabbare uppger på startsidan att uttag med Trustly når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. I Snabbares vanliga frågor står däremot att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod. Minsta uttag är 100 kr. Du behöver ingen app, sajten fungerar i mobilens webbläsare. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
 
 <h2>Spelutbud</h2>
 <p>Spelen kommer från bland andra Play'n GO, Evolution, NetEnt, Pragmatic Play, ELK Studios, Yggdrasil och Quickspin. Det finns jackpottar som Mega Moolah och Mega Fortune, egna jackpottar och live casino med roulette, blackjack och poker. Snabbare har också betting.</p>
@@ -658,7 +661,7 @@ SNABBARE_FAQ = [
     ("Har Snabbare någon välkomstbonus?",
      "Inte när vi kontrollerade i december 2026. Snabbare skriver att ett nytt välkomsterbjudande kommer snart."),
     ("Hur snabba är uttagen hos Snabbare?",
-     "Snabbare uppger att uttag med Trustly når ditt bankkonto inom 15 minuter. Mindre banker kan ta längre tid."),
+     "Snabbare uppger på startsidan att uttag med Trustly når ditt bankkonto inom 15 minuter. I vanliga frågor står att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod. Minsta uttag är 100 kr."),
 ]
 
 
@@ -671,16 +674,16 @@ def paf():
 def hajper():
     return _review("hajper", "Hajper", "bonus, uttag och licens",
                    "Hajper recension: svensk licens till 2030, 300 % upp till 600 kr + 100 free spins med 20x omsättning och uttag inom 15 minuter.",
-                   HAJPER_BODY, HAJPER_FAQ)
+                   HAJPER_BODY, HAJPER_FAQ, date="17 december 2026")
 
 
 def casinostugan():
     return _review("casinostugan", "Casinostugan", "bonus, uttag och licens",
                    "Casinostugan recension: svensk licens till 2030, 100 % upp till 1 000 kr + 100 free spins med 20x omsättning och svensk kundtjänst.",
-                   STUGAN_BODY, STUGAN_FAQ)
+                   STUGAN_BODY, STUGAN_FAQ, date="17 december 2026")
 
 
 def snabbare():
     return _review("snabbare", "Snabbare", "uttag, bonus och licens",
                    "Snabbare recension: svensk licens till 2030, uttag inom 15 minuter med Trustly, kundtjänst dygnet runt och just nu ingen välkomstbonus.",
-                   SNABBARE_BODY, SNABBARE_FAQ)
+                   SNABBARE_BODY, SNABBARE_FAQ, date="17 december 2026")
