@@ -13,6 +13,8 @@ PAGES = {
     "/casino-utan-omsattningskrav/": omsattning.build,
     "/alla-casinon/": alla_casinon.build,
     "/om-oss/": guider.build_om,
+    "/sa-rankar-vi/": guider.build_metod,
+    "/ansvarsfullt-spelande/": guider.build_ansvar,
     "/casino-skatt/": guider.build_skatt,
     "/recensioner/otto-casino/": reviews.otto,
     "/recensioner/speedy-casino/": reviews.speedy,
@@ -55,6 +57,7 @@ for p in STATIC:
     s = re.sub(r"<nav aria-label=\"Huvudmeny\">.*?</nav>", common.NAV, s, count=1, flags=re.S)
     s = re.sub(r"style\.css\?v=\d+", "style.css?v=6", s)
     s = s.replace('href="/#a-o"', 'href="/alla-casinon/"')
+    s = s.replace('href="/#metod">Så rankar vi', 'href="/sa-rankar-vi/">Så rankar vi')
     s = common.add_footlinks(s)
     if p in LISTS:
         key, old, new, intro = LISTS[p]
