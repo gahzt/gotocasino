@@ -7,7 +7,7 @@ import json
 ORG_LD = json.dumps({
     "@context": "https://schema.org", "@type": "Organization", "name": "GoToCasino.se",
     "url": "https://gotocasino.se/", "logo": "https://gotocasino.se/img/og.png", "email": "admin@gotocasino.se",
-    "sameAs": ["https://www.linkedin.com/company/gotocasino", "https://se.trustpilot.com/review/gotocasino.se"],
+    "sameAs": ["https://www.linkedin.com/company/gotocasino"],
 }, ensure_ascii=False)
 
 OM_BODY = f'''
