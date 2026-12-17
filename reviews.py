@@ -135,7 +135,7 @@ def otto():
         "Otto Casino recension: svensk licens till 2030, konto direkt med BankID, uttag med Swish och Trustly och 10 free spins utan insättning eller 100 % bonus.",
         f"Otto Casino recension {YEAR}",
         "Otto Casino recension",
-        "Uppdaterad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
+        "Senast kontrollerad 6 december 2026 · Uppgifter kontrollerade mot casinots egna sidor",
         OTTO_BODY, OTTO_FAQ,
         crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), ("Otto Casino", "/recensioner/otto-casino/")])
 
@@ -147,7 +147,7 @@ def speedy():
         "Speedy Casino recension: svensk licens till 2031, del av Paf, över 7 000 slots, uttag med Swish direkt och 100 % bonus upp till 1 000 kr.",
         f"Speedy Casino recension {YEAR}",
         "Speedy Casino recension",
-        "Uppdaterad 17 december 2026 · Uppgifter kontrollerade mot casinots egna sidor och hjälpcenter",
+        "Senast kontrollerad 17 december 2026 · Uppgifter kontrollerade mot casinots egna sidor och hjälpcenter",
         SPEEDY_BODY, SPEEDY_FAQ,
         crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), ("Speedy Casino", "/recensioner/speedy-casino/")])
 
@@ -162,7 +162,7 @@ def _review(slug, name, title_tail, desc, body, faq, date="15 december 2026"):
         desc,
         f"{name} recension {YEAR}",
         f"{name} recension",
-        f"Uppdaterad {date} · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
+        f"Senast kontrollerad {date} · Uppgifter hämtade från casinots egna sidor och hjälpcenter",
         body, faq,
         crumbs=[("Start", "/"), ("Recensioner", "/recensioner/"), (name, path)])
 

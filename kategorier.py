@@ -145,12 +145,13 @@ LAG_INSATTNING = {
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).
+# (casino, Zimpler enligt casinot, uttagstid med Zimpler enligt casinot, minsta uttag) – från recensionernas faktatabeller, dec 2026.
 ZIMPLER = [
-    ("1X2", "Zimpler visas på sajten, bredvid Swish och Trustly."),
-    ("Lodur", "Swish och Zimpler."),
-    ("One Rush", "Swish, Trustly och Zimpler."),
-    ("Snurr Casino", "Swish och Zimpler. Uttag med Zimpler direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna enligt casinot."),
-    ("Speedy Casino", "Zimpler för insättning, uttag med Swish eller Trustly."),
+    ("1X2", "Visas på sajten bredvid Swish, Trustly och Apple Pay", "Bankuttag direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag", "200 kr"),
+    ("Lodur", "Insättning och uttag, bredvid Swish, Trustly, kort och banköverföring", "Upp till 72 timmar", "200 kr"),
+    ("One Rush", "Insättning och uttag, bredvid Swish och Trustly. Inga avgifter", "Villkoren: behandlas inom 72 timmar, senast 5 bankdagar", "Visas i kassan"),
+    ("Snurr Casino", "Insättning och uttag. Enda alternativet till Swish", "Direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag", "200 kr"),
+    ("Speedy Casino", "Insättning och uttag. Apple Pay bara för insättning", "Direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag", "200 kr"),
 ]
 
 
@@ -163,9 +164,10 @@ def lista_lag():
 
 
 def lista_zimpler():
-    rows = [(e(n), e(t), links(n)) for n, t in ZIMPLER]
-    note = f"{len(rows)} casinon med svensk licens som visar Zimpler på sin sajt eller i sina villkor, kontrollerat december 2026."
-    return table(["Casino", "Zimpler enligt casinot", ""], rows, note)
+    rows = [(e(n), e(t), e("Uttag: " + u), e("Minsta uttag: " + m), links(n)) for n, t, u, m in ZIMPLER]
+    note = (f"{len(rows)} casinon med svensk licens som visar Zimpler på sin sajt, i sina villkor eller i hjälpcentret. "
+            "Uttagstiderna är casinonas egna uppgifter, kontrollerade 15–17 december 2026.")
+    return table(["Casino", "Zimpler enligt casinot", "Uttag med Zimpler", "Minsta uttag", ""], rows, note)
 
 
 def build_lag():
@@ -207,33 +209,45 @@ def build_lag():
 
 def build_zimpler():
     body = f'''
-<p>Zimpler är en svensk betaltjänst där du betalar direkt från banken och identifierar dig med BankID. Den används av flera casinon med svensk licens, ofta som ett alternativ till Swish och Trustly. Här är casinona där vi har sett Zimpler.</p>
+<p>Zimpler är en svensk betaltjänst där du betalar direkt från banken och identifierar dig med BankID. Den används av flera casinon med svensk licens, ofta som ett alternativ till Swish och Trustly. Här är casinona där vi har sett Zimpler, och hur snabbt de själva säger att uttag med Zimpler går.</p>
 
 <h2>Casinon med Zimpler</h2>
 {lista_zimpler()}
+
+<h2>Vad vi ser i jämförelsen</h2>
+<ul class="plain">
+<li><strong>Uttagstiden beror på din bank.</strong> Hos 1X2, Snurr Casino och Speedy Casino går uttag direkt om du har Swedbank, Nordea, Handelsbanken eller Sparbankerna. Med andra banker tar det en bankdag.</li>
+<li><strong>Samma betaltjänst, olika löften.</strong> Lodur anger upp till 72 timmar för Zimpler-uttag, och One Rush lovar i sina villkor bara att behandla uttaget inom 72 timmar. Det är casinots handläggning som skiljer, inte Zimpler.</li>
+<li><strong>Minsta uttag är 200 kr</strong> hos alla casinon i listan som anger det, fast flera tar emot insättningar från 100 kr. Se <a href="/casino-lag-insattning/">casino med låg insättning</a>.</li>
+</ul>
+
+<h2>Vem är Zimpler?</h2>
+<p>Bakom tjänsten står Zimpler AB (org.nr 556887-9984) i Stockholm. Enligt bolagets egen webbplats är Zimpler ett auktoriserat betalningsinstitut under tillsyn av Finansinspektionen enligt lagen om betaltjänster. Zimpler gör kontoöverföringar direkt mellan bankkonton med hjälp av öppna bankgränssnitt (open banking), så du behöver inget kort. Uppgifterna är hämtade från zimpler.com 17 december 2026.</p>
 
 <h2>Så fungerar Zimpler på casino</h2>
 <ul class="plain">
 <li><strong>Välj Zimpler vid insättning.</strong> Ange beloppet och välj din bank.</li>
 <li><strong>Godkänn med BankID.</strong> Pengarna dras direkt från ditt bankkonto, utan kort.</li>
-<li><strong>Ta ut vinster.</strong> Hos vissa casinon kan du ta ut med Zimpler, hos andra bara sätta in. Snurr Casino betalar enligt sina villkor ut direkt med Zimpler till Swedbank, Nordea, Handelsbanken och Sparbankerna.</li>
+<li><strong>Ta ut vinster.</strong> Hos casinona i listan kan du ta ut med Zimpler, men många casinon kräver att uttaget går tillbaka via samma metod som du satte in med. Ta bara ut till ett bankkonto i ditt eget namn.</li>
 </ul>
 
 <h2>Zimpler, Swish eller Trustly?</h2>
 <p>Alla tre betalar direkt från banken och fungerar med BankID. Swish är vanligast och ger ofta snabbast uttag. Trustly finns hos nästan alla svenska casinon. Zimpler är ett bra alternativ om casinot erbjuder det. Jämför på sidorna <a href="/casino-med-swish/">casino med Swish</a> och <a href="/casino-med-trustly/">casino med Trustly</a>.</p>
 
 <h2>Kostar det något?</h2>
-<p>Det beror på casinot. Speedy Casino skriver till exempel i sina villkor att transaktionsavgifter kan dras från spelkontot. Kontrollera betalningsvillkoren hos casinot, och sätt dina insättningsgränser innan du spelar.</p>
+<p>Det beror på casinot. One Rush skriver att de inte tar några avgifter för insättning eller uttag. Kontrollera betalningsvillkoren hos casinot, och sätt dina insättningsgränser innan du spelar.</p>
 '''
     faq = [
         ("Vilka casinon har Zimpler?",
          "Bland de casinon med svensk licens vi har granskat har 1X2, Lodur, One Rush, Snurr Casino och Speedy Casino Zimpler."),
         ("Kan jag ta ut vinster med Zimpler?",
-         "Det beror på casinot. Hos Snurr Casino går uttag med Zimpler direkt till de stora bankerna. Hos Speedy Casino används Zimpler bara för insättning."),
+         "Ja, hos casinona i vår lista. Hos Snurr Casino och Speedy Casino går uttag med Zimpler direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars tar det en bankdag. Lodur anger upp till 72 timmar."),
+        ("Hur snabbt går uttag med Zimpler?",
+         "Det beror på casinot och din bank. Från direkt till de fyra stora bankerna hos Snurr, Speedy och 1X2, till upp till 72 timmar hos Lodur, enligt casinonas egna uppgifter."),
         ("Behöver jag ett konto hos Zimpler?",
          "Nej, du identifierar dig med BankID och betalar direkt från din bank."),
         ("Är Zimpler säkert?",
-         "Zimpler är en svensk betaltjänst som använder BankID. Betala bara hos casinon med svensk licens."),
+         "Zimpler AB är enligt bolaget ett auktoriserat betalningsinstitut under tillsyn av Finansinspektionen, och du godkänner betalningar med BankID. Betala bara hos casinon med svensk licens."),
     ]
     return page("/casino-med-zimpler/",
                 f"Casino med Zimpler {YEAR} – betala direkt med BankID | GoToCasino.se",
