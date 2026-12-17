@@ -156,7 +156,7 @@ ZIMPLER = [
 
 
 def lista_lag():
-    rows = [(e(n), d, u or "Se casinots villkor", e(pays(n) or "Se casinots sajt"), links(n))
+    rows = [(e(n), d, u or "Ej verifierad", e(pays(n) or "Se casinots sajt"), links(n))
             for n, (d, u) in sorted(LAG_INSATTNING.items(), key=lambda x: x[0].lower())]
     note = (f"{len(rows)} casinon med svensk licens där vi har sett att minsta insättning är 100 kr, enligt casinots egna villkor "
             "(december 2026). Bonusar kräver ofta en högre insättning, till exempel 200 kr.")

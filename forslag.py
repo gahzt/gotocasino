@@ -395,7 +395,7 @@ def build_b(css=None, letter="B", title="Förslag B – Hitta rätt casino (filt
 <p class="by">Uppdaterad {UPDATED} · Licenser kontrollerade mot Spelinspektionen</p>
 <p class="q">Vad är viktigast för dig?</p><div class="filters" role="group" aria-label="Filter">{fbtn}</div></section>
 <div class="bar" id="topplista"><span><b id="cnt">{len(CASINOS)}</b> casinon matchar</span><label>Sortera: <select id="sort"><option value="pop">Populärast</option><option value="uttag">Snabbast uttag</option><option value="dep">Lägst insättning</option><option value="name">Namn A–Ö</option></select></label></div>
-<ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, {MONTH}).</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
+<ul class="cards" id="cards">{cards}</ul><p class="note" style="font-size:12px;color:var(--mut);margin:10px 0 0">* Placeringen bygger på hur många som googlar casinots namn i Sverige per månad (Semrush, databas Sverige, {MONTH}, uppdaterad {UPDATED}). Den är inget betyg och betyder inte att casinot är bäst. Ersättning påverkar inte ordningen. <a href="/sa-rankar-vi/">Så rankar vi</a>.</p><p class="none" id="none" hidden>Inget casino matchar alla val. Ta bort ett filter.</p>
 <button class="showmore" id="more" type="button">Visa fler casinon</button>
 <h2>Bäst i varje kategori</h2><div class="best">{"".join(best)}</div>
 <section class="sec"><h2>Alla guider</h2><ul>{grid}</ul></section>

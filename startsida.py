@@ -25,7 +25,7 @@ LIC = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(
 # Neutral data för alla som inte är kontrollerade
 for c in f.CASINOS:
     v = VERIFIED.get(c["name"])
-    c.update(swish=False, nokonto=False, uttag="Se casinots villkor", uttag_min=9999, mindep=9999,
+    c.update(swish=False, nokonto=False, uttag="Ej verifierad", uttag_min=9999, mindep=9999,
              bonus="", fs=False, nowager=False, bonus_kr=None, bsort=1, terms="", pays="", checked="")
     if v:
         c.update(v)
@@ -102,7 +102,8 @@ def live_card(c):
            else '<span class="rev muted">Recension kommer</span>')
     url = URLS.get(c["name"], "#")
     btn = (f'<a class="cta" href="{e(url)}" rel="nofollow noopener" target="_blank"><small>Besök</small><b>{e(c["name"])}</b></a>')
-    foot_l = f'Uttagstid: <b>{e(c["uttag"])}</b>'
+    foot_l = (f'Uttagstid: <b>{e(c["uttag"])}</b>' if c["uttag"] != "Ej verifierad" else
+              'Uttagstid: <b title="Vi har inte kunnat läsa en uttagstid hos casinot ännu">Ej verifierad</b>')
     rg = ('<p class="rgl">18+ · Spela ansvarsfullt · <a href="https://stodlinjen.se/">stodlinjen.se</a> · '
           '<a href="https://www.spelpaus.se/">spelpaus.se</a> · Regler och villkor gäller</p>')
     return (f'<li class="card lr" {attrs} data-pop="{c["pop"]}" data-uttag="{c["uttag_min"]}" data-dep="{c["mindep"]}" data-bonus="{c["bsort"]}" data-name="{e(c["name"].lower())}">'

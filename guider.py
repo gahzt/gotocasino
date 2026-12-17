@@ -50,11 +50,13 @@ METOD_BODY = '''
 <ul class="plain">
 <li><strong>Varför sökdata?</strong> Det är ett mått som går att kontrollera och som visar vilka casinon svenska spelare faktiskt letar efter. Varken vi eller casinona kan påverka det.</li>
 <li><strong>Vad det inte är:</strong> Placeringen är inget betyg och säger inte att ett casino är bättre än ett annat. Ett nytt casino kan vara bra även om få söker på det ännu.</li>
+<li><strong>Datakälla och datum:</strong> Semrush, databas "se" (Google Sverige), sökvolym per månad för casinots varumärke. Nuvarande lista: __MONTH__, uppdaterad __UPDATED__. Sökningar som "casino" eller "free spins" räknas inte, bara casinots eget namn.</li>
+<li><strong>Nya casinon utan sökdata:</strong> Casinon som är för nya för att ha mätbar sökvolym står efter de andra och märks "Nytt casino".</li>
 <li><strong>Trendpilar:</strong> Pilarna ↑ och ↓ visar om casinot har klättrat eller tappat jämfört med förra månadens lista.</li>
 </ul>
 
 <h2>3. Uppgifter kontrolleras mot casinots egna villkor</h2>
-<p>Bonusar, omsättningskrav, uttagstider, betalmetoder och antal spel hämtar vi från casinots egen sajt och allmänna villkor. Vi skriver bara det vi själva har kunnat läsa där. Har vi inte kunnat kontrollera en uppgift visar vi en neutral text, till exempel "Se casinots villkor", i stället för att gissa. Datumet för kontrollen står på varje sida.</p>
+<p>Bonusar, omsättningskrav, uttagstider, betalmetoder och antal spel hämtar vi från casinots egen sajt och allmänna villkor. Vi skriver bara det vi själva har kunnat läsa där. Har vi inte kunnat kontrollera en uppgift skriver vi det rakt ut, till exempel "Uttagstid: Ej verifierad", i stället för att gissa eller ta siffror från andra jämförelsesajter. Datumet för kontrollen står på varje sida.</p>
 
 <h2>4. Filter och kategorisidor</h2>
 <p>Filtren och kategorisidorna, som <a href="/casino-med-swish/">casino med Swish</a> eller <a href="/casino-med-snabba-uttag/">snabba uttag</a>, visar casinon som har just den egenskapen enligt sin egen sajt.</p>
@@ -75,7 +77,19 @@ METOD_BODY = '''
 </ul>
 <p>Okänt betyder att vi inte har kunnat läsa uppgiften hos casinot. Snabbkollen påverkar inte topplistan.</p>
 
-<h2>8. Uppdateringar och rättelser</h2>
+<h2 id="redaktionell-policy">8. Redaktionell policy</h2>
+<p>Recensioner och guider på GoToCasino.se skrivs och granskas av Redaktionen. Vi publicerar inga personnamn, men samma regler gäller för allt vi skriver:</p>
+<ul class="plain">
+<li><strong>Egna källor:</strong> Varje recension bygger på minst tre uppgifter som vi själva har läst hos casinot, till exempel licens, betalmetoder, uttagstid eller bonusvillkor. Licensen kontrolleras alltid i Spelinspektionens register.</li>
+<li><strong>Datum på allt:</strong> Varje recension visar när den senast kontrollerades. Ändrar casinot sina villkor uppdaterar vi sidan och datumet.</li>
+<li><strong>Inga gissningar:</strong> Det vi inte har kunnat läsa själva står som "Ej verifierad" eller "Okänt". Vi hittar inte på betyg, spelarfavoriter eller uttagstider.</li>
+<li><strong>Ingen köpt placering:</strong> Casinon kan inte betala för en recension, ett bättre omdöme eller en högre plats. Affiliate-avtal påverkar inte vad vi skriver.</li>
+<li><strong>Tester med egna pengar:</strong> Har vi gjort en insättning och ett uttag själva står det tydligt i recensionen, med datum. Annars bygger uppgifterna på casinots villkor och hjälpsidor.</li>
+<li><strong>Annonslänkar:</strong> Alla länkar till casinon är märkta som annonslänkar (rel="sponsored") och sidorna har reklammärkning högst upp.</li>
+<li><strong>Måttfull marknadsföring:</strong> Vi följer spellagen. Vi lovar aldrig vinster, riktar oss inte till personer under 18 år och visar alltid Spelpaus och Stödlinjen.</li>
+</ul>
+
+<h2>9. Uppdateringar och rättelser</h2>
 <p>Topplistan uppdateras en gång i månaden med nya sökdata. Recensioner och guider uppdateras när villkor eller betalmetoder ändras. Ser du ett fel? Mejla <a href="mailto:admin@gotocasino.se">admin@gotocasino.se</a> så rättar vi.</p>
 '''
 
@@ -86,6 +100,8 @@ METOD_FAQ = [
      "Nej. Ordningen bygger bara på sökdata. Ersättning från annonslänkar påverkar inte placeringen."),
     ("Hur ofta uppdateras topplistan?",
      "En gång i månaden. Licenserna kontrolleras mot Spelinspektionens register vid varje uppdatering."),
+    ("Vem skriver recensionerna på GoToCasino.se?",
+     "Redaktionen på GoToCasino.se. Varje recension bygger på uppgifter vi själva har läst hos casinot och i Spelinspektionens register, och visar när den senast kontrollerades."),
     ("Betyder förstaplatsen att casinot är bäst?",
      "Nej. Placeringen visar hur många som söker på casinot, inte ett betyg. Läs recensionerna och villkoren innan du väljer."),
 ]
@@ -209,10 +225,12 @@ def build_skatt():
 
 
 def build_metod():
+    import forslag
+    body = METOD_BODY.replace("__MONTH__", forslag.MONTH).replace("__UPDATED__", forslag.UPDATED)
     return page("/sa-rankar-vi/", "Så rankar vi casinon – vår metod | GoToCasino.se",
                 "Så tar GoToCasino.se fram topplistan: bara casinon med svensk licens, ordning efter sökintresse i Sverige (Semrush) och villkor vi läst själva.",
-                "Så rankar vi casinon", "Så rankar vi casinon", "Uppdaterad 17 december 2026",
-                METOD_BODY, METOD_FAQ, crumbs=[("Start", "/"), ("Så rankar vi", "/sa-rankar-vi/")])
+                "Så rankar vi casinon", "Så rankar vi casinon", "Uppdaterad 17 december 2026 · Av Redaktionen",
+                body, METOD_FAQ, crumbs=[("Start", "/"), ("Så rankar vi", "/sa-rankar-vi/")])
 
 
 def build_ansvar():
