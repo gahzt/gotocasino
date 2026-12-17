@@ -1,7 +1,8 @@
 # Recensioner, omgång 6 (17 dec 2026): casinon på topplistan som saknade recension.
 # Fakta från casinonas egna sidor, lästa via webbläsare i Sverige 17 december 2026.
 # Licenserna jämförda med Spelinspektionens licensregister (licenser_data.py, 17 dec 2026).
-# Inte granskade (sajten gick inte att öppna från vår webbläsare): Videoslots, Betsson.
+# Inte granskade (sajten gick inte att öppna från vår webbläsare): Betsson.
+# Videoslots: från Mannes inklistrade text (startsida, välkomstbonusvillkor, sidfot) 17 dec 2026.
 # LeoVegas: från Mannes inklistrade text (startsida, casinobonusvillkor, sidfot) 17 dec 2026.
 # Bet365: från skärmdumpar av startsida, sidfot och hjälpcenter (17 dec 2026).
 from reviews import _review
@@ -185,3 +186,27 @@ R["leovegas"] = ("LeoVegas", "bonus, licens och spel",
 
 def builders():
     return {f"/recensioner/{slug}/": (lambda s=slug: _review(s, R[s][0], R[s][1], R[s][2], R[s][3], R[s][4], "17 december 2026")) for slug in R}
+
+
+R["videoslots"] = ("Videoslots", "bonus, licens och spel",
+ "Videoslots recension: svensk licens till 31 december 2028, över 8 000 casinospel och Battle of Slots. Välkomstbonusen 100 % upp till 2 000 kr kräver 35x insättningen.",
+ body("Videoslots har funnits sedan 2011 och har ett av de största spelbiblioteken vi har sett, över 8 000 casinospel. Utöver slots, bordsspel och live casino finns sport och Battle of Slots, turneringar där spelare tävlar mot varandra i slots. Samma ägare driver Mr Vegas.",
+  [("Licenshavare", "Videoslots Ltd (C49090, Malta)"), ("Svensk licens", "Ja, 23Si1181, giltig 1 januari 2024 – 31 december 2028"),
+   ("Välkomstbonus", "100 % upp till 2 000 kr, 35x första insättningen, betalas ut i steg om 10 %"),
+   ("Minsta insättning", "100 kr för bonusen"),
+   ("Betalmetoder", "Ej verifierade"),
+   ("Uttagstid", "Ej verifierad"),
+   ("Spel", "Över 8 000 casinospel, live casino, Battle of Slots, sport"),
+   ("Kundtjänst", "Livechatt, e-post se.support@videoslots.com, telefon 08-122 57 521")],
+  "Hämtat från Videoslots startsida, villkoren för välkomstbonusen och sidfoten 17 december 2026 (inklistrat av oss från en webbläsare i Sverige). Licensen kontrollerad mot Spelinspektionens register.",
+  [("Licens och säkerhet", f"<p>Casinot drivs av Videoslots Ltd på Malta under svensk licens 23Si1181, utfärdad 1 januari 2024 och giltig till 31 december 2028. Sportspelet drivs av ett systerbolag, Videoslots Sports Ltd, med en egen licens (25Si933) till 29 oktober 2028. Videoslots {SPELPAUS} Mr Vegas har samma ägare, se <a href=\"/casinon-med-samma-agare/\">casinon med samma ägare</a>.</p>"),
+   ("Välkomstbonusen", "<p>Enligt villkoren för välkomstbonusen:</p><ul class=\"plain\"><li>100 % upp till 2 000 kr på första insättningen, minst 100 kr.</li><li>Du aktiverar bonusen själv under Min profil inom 30 dagar efter insättningen och har sedan 60 dagar på dig.</li><li>Bonusen betalas ut i steg om 10 % i takt med att du spelar. Bonussaldot går inte att spela för.</li><li>För hela bonusen ska du omsätta 35 gånger din första insättning.</li><li>Gör du ett uttag förverkas den del av bonusen som inte har betalats ut.</li><li>Bonusen gäller casinospel. Progressiva jackpottar räknas inte mot kravet.</li></ul><p>Startsidan nämner också 11 freespins, men villkoren för dem har vi inte läst.</p><p><strong>Vår bedömning:</strong> Upplägget är tydligt, och eftersom bonusen betalas ut i steg är dina egna pengar inte låsta. Men kravet är högt. 2 000 kr insättning kräver 70 000 kr i spel för hela bonusen. Med 96 % återbetalning är den teoretiska kostnaden ungefär 2 800 kr, mer än bonusen. Räkna själv i vår guide om <a href=\"/omsattningskrav/\">omsättningskrav</a>.</p>"),
+   ("Spel och Battle of Slots", "<p>Videoslots har över 8 000 casinospel: video slots, jackpottar, bordsspel, videopoker, live casino och arkadspel. Battle of Slots är turneringar där du köper in dig och tävlar om priser mot andra spelare under ett visst antal snurr. Det finns också sport, live sport och Supertipset.</p>"),
+   ("Betalningar och uttag", "<p>Vi har inte kunnat läsa Videoslots sidor om betalmetoder och uttagstider, så de är inte verifierade. Vi uppdaterar recensionen när vi har läst dem.</p>")],
+  ["Svensk licens till 2028", "Över 8 000 casinospel", "Bonusen låser inte dina egna pengar", "Kundtjänst med svenskt telefonnummer"],
+  ["35x insättningen för hela bonusen", "Betalmetoder och uttagstid inte verifierade", "Jackpottspel räknas inte mot bonuskravet"],
+  "Videoslots passar dig som vill ha ett mycket stort spelutbud eller spela slotturneringar. Bonusen kräver mycket spel, så tacka nej om du inte tänker spela för stora belopp. Jämför på vår <a href=\"/\">topplista</a>."),
+ [("Har Videoslots svensk licens?", "Ja. Videoslots drivs av Videoslots Ltd med svensk licens 23Si1181, giltig till 31 december 2028."),
+  ("Vilken välkomstbonus har Videoslots?", "100 % upp till 2 000 kr på första insättningen, minst 100 kr. Bonusen betalas ut i steg om 10 % och du ska omsätta 35 gånger insättningen för hela bonusen."),
+  ("Vad är Battle of Slots?", "Turneringar där spelare köper in sig och tävlar mot varandra i slots under ett visst antal snurr."),
+  ("Vem äger Videoslots?", "Videoslots drivs av Videoslots Ltd på Malta. Samma ägare driver Mr Vegas.")])
