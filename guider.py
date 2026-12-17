@@ -7,7 +7,6 @@ ORG_LD = json.dumps({
     "@context": "https://schema.org", "@type": "Organization", "name": "GoToCasino.se",
     "url": "https://gotocasino.se/", "logo": "https://gotocasino.se/img/og.png", "email": "admin@gotocasino.se",
     "founder": {"@type": "Person", "name": "Emanuel Erim"},
-    "address": {"@type": "PostalAddress", "addressRegion": "Skåne", "addressCountry": "SE"},
     "sameAs": ["https://www.linkedin.com/company/gotocasino", "https://se.trustpilot.com/review/gotocasino.se"],
 }, ensure_ascii=False)
 
@@ -16,7 +15,7 @@ OM_BODY = f'''
 <p>GoToCasino.se är en svensk jämförelsesajt för casinon med licens från Spelinspektionen. Vi driver inget spel själva, tar inte emot insättningar och listar aldrig casinon utan svensk licens.</p>
 
 <h2>Vem står bakom sajten?</h2>
-<p>GoToCasino.se startades 2026 och drivs av Emanuel Erim som enskild firma i Skåne. Emanuel tar fram den månatliga topplistan, kontrollerar licenserna och läser villkoren bakom uppgifterna på sajten. Det är också han som svarar när du mejlar oss.</p>
+<p>GoToCasino.se startades 2026 och drivs av Emanuel Erim i Sverige. Emanuel tar fram den månatliga topplistan, kontrollerar licenserna och läser villkoren bakom uppgifterna på sajten. Det är också han som svarar när du mejlar oss.</p>
 <ul class="plain">
 <li><strong>Mejl:</strong> <a href="mailto:admin@gotocasino.se">admin@gotocasino.se</a></li>
 <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/company/gotocasino" rel="noopener">GoToCasino.se på LinkedIn</a></li>
@@ -38,7 +37,7 @@ OM_BODY = f'''
 
 OM_FAQ = [
     ("Vem driver GoToCasino.se?",
-     "Sajten drivs av Emanuel Erim som enskild firma i Skåne. Kontakt: admin@gotocasino.se."),
+     "Sajten drivs av Emanuel Erim i Sverige. Kontakt: admin@gotocasino.se."),
     ("Är GoToCasino.se ett casino?",
      "Nej. Vi jämför casinon med svensk licens men driver inget spel och tar inte emot pengar."),
     ("Hur tjänar GoToCasino.se pengar?",
