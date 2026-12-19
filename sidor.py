@@ -21,6 +21,7 @@ PAGES = {
     "/casino-bankid/": kategorier.build_bankid,
     "/casino-lag-insattning/": kategorier.build_lag,
     "/casino-med-zimpler/": kategorier.build_zimpler,
+    "/casino-med-paypal/": kategorier.build_paypal,
     "/casino-bonus/": kategorier.build_bonus,
     "/omsattningskrav/": guide_omsattning.build,
     "/betalmetoder/": kategorier.build_betalmetoder,

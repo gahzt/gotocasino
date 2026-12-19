@@ -323,7 +323,6 @@ def build_bonus():
 # Betalmetoder per casino enligt recensionernas faktatabeller och casinonas hjälpsidor (december 2026).
 KORT = ["Bet365", "Casinostugan", "ComeOn", "Mr Green", "Lodur", "Maria Casino", "Paf", "Svajpa", "Svenska Spel Casino", "Unibet"]
 BANK = ["Bet365", "Golden Bull", "Mr Green", "Lodur", "Maria Casino", "Mr Vegas", "Paf", "Svenska Spel Casino"]
-PAYPAL = ["Bet365", "Golden Bull", "Mr Green"]
 
 
 def _count(word):
@@ -341,7 +340,7 @@ def build_betalmetoder():
         ("Apple Pay", f'<a href="/casino-med-apple-pay/">Casino med Apple Pay</a>', "Sällan", "Oftast bara insättning.", _count("Apple Pay")),
         ("Kort (Visa/Mastercard)", "", "Hos vissa", "Använd debetkort: spel på kredit är förbjudet i Sverige.", len(KORT)),
         ("Banköverföring", "", "Ja", "Långsammare, men fungerar för större uttag.", len(BANK)),
-        ("PayPal", "", "Hos vissa", "Ovanligt hos svenska casinon.", len(PAYPAL)),
+        ("PayPal", f'<a href="/casino-med-paypal/">Casino med PayPal</a>', "Hos vissa", "Ovanligt, främst hos stora internationella bolag.", len(PAYPAL)),
     ]
     rows = [(e(m), str(c), u, e(t), l) for m, l, u, t, c in methods]
     tbl = table(["Betalmetod", "Casinon i vår granskning", "Uttag", "Bra att veta", "Guide"], rows,
@@ -364,7 +363,7 @@ def build_betalmetoder():
 <p>Vanlig banköverföring finns hos bland annat {bank}. Det tar längre tid än Swish och Trustly men kan passa för större uttag.</p>
 
 <h2>Paysafecard, PayPal och e-plånböcker</h2>
-<p>Paysafecard har vi inte sett hos något av de svenska casinon vi har granskat. PayPal har vi bara sett hos Golden Bull. E-plånböcker som Skrill och Neteller är ovanliga hos casinon med svensk licens.</p>
+<p>Paysafecard har vi inte sett hos något av de svenska casinon vi har granskat. PayPal har vi sett hos {len(PAYPAL)} casinon med svensk licens, främst stora internationella bolag. Se <a href="/casino-med-paypal/">casino med PayPal</a>. E-plånböcker som Skrill och Neteller är ovanliga hos casinon med svensk licens.</p>
 
 <h2>Tänk på det här</h2>
 <ul class="plain">
@@ -382,7 +381,7 @@ def build_betalmetoder():
         ("Finns det casinon med Paysafecard?",
          "Vi har inte sett Paysafecard hos något av de casinon med svensk licens som vi har granskat."),
         ("Vilka casinon har PayPal?",
-         "Bland de casinon vi har granskat har bara Golden Bull PayPal."),
+         "Bland casinon med svensk licens har vi sett PayPal för insättning och uttag hos " + _join_names(PAYPAL) + "."),
     ]
     return page("/betalmetoder/",
                 f"Betalmetoder på casino {YEAR} – Swish, Trustly, kort och mer | GoToCasino.se",
@@ -390,6 +389,111 @@ def build_betalmetoder():
                 f"Betalmetoder på casino {YEAR}", f"Betalmetoder på casino {YEAR}",
                 f"Uppdaterad {UPDATED} · Bara casinon med svensk licens",
                 body, faq, crumbs=[("Start", "/"), ("Betalmetoder", "/betalmetoder/")])
+
+
+# ---------- /casino-med-paypal/ ----------
+# Bara casinon med svensk licens där casinots egen svenska sida visar PayPal för både insättning och uttag.
+# (casino, licens enligt Spelinspektionen, uttag med PayPal enligt casinot, källa hos casinot, egen url om casinot saknas i fakta.URLS)
+PAYPAL_UPDATED = "19 december 2026"
+PAYPAL_CASINON = [
+    ("888casino", "888 Sweden Limited, till 31 dec 2028",
+     "Uttaget behandlas inom ungefär en bankdag. Totalt 2–3 dagar till PayPal",
+     "https://www.888.se/real-money/uttag/tidsramar/", "https://www.888casino.se/"),
+    ("Bet365", "Hillside (Europe) ENC, till 31 dec 2028",
+     "Behandlas inom 1–4 timmar. Pengar som satts in med PayPal betalas tillbaka till samma PayPal-konto. Insättning från 330 kr",
+     "https://help.bet365.com/s/sv-se/payments/withdrawal-methods", ""),
+    ("Betsafe", "BS Nordic Ltd, till 31 dec 2028",
+     "PayPal finns bland uttagsmetoderna. Separat uttagstid anges inte",
+     "https://support.betsafe.com/sv.html?faq=7900", "https://www.betsafe.com/sv"),
+    ("Betsson", "Spin Nordic Ltd, till 23 aug 2031",
+     "Behandlas inom 24 timmar. Separat tid för PayPal anges inte",
+     "https://support.betsson.com/sv.html?category=payment-methods", ""),
+    ("Golden Bull", "PAF New Tech Limited, till 31 aug 2029",
+     "Casinot nämner PayPal för överföringar. Uttagstid anges inte",
+     "https://www.goldenbull.se/", ""),
+    ("Mr Green", "Mr Green Limited, till 26 mar 2029",
+     "Hjälpsidan om PayPal säger att uttag är möjliga. Uttagstid för Mr Green anges inte",
+     "https://www.mrgreen.se/betalning/paypal/", ""),
+    ("NordicBet", "NGG Nordic Ltd, till 31 dec 2028",
+     "PayPal finns bland uttagsmetoderna. Separat uttagstid anges inte",
+     "https://support.nordicbet.com/sv.html", "https://www.nordicbet.com/sv"),
+    ("PokerStars", "TSG Interactive PLC, till 31 dec 2028",
+     "Uttag till PayPal om du har satt in med PayPal de senaste 12 månaderna",
+     "https://www.pokerstars.se/real-money/paypal/", "https://www.pokerstars.se/"),
+]
+PAYPAL = sorted([n for n, *_ in PAYPAL_CASINON], key=str.lower)
+
+
+def _paypal_links(name, own):
+    l = links(name)
+    if not l and own:
+        l = f'<a href="{own}" rel="nofollow noopener" target="_blank">Till {e(name)}</a>'
+    return l
+
+
+def lista_paypal():
+    rows = [(e(n), e(lic), e(u), f'<a href="{src}" rel="noopener" target="_blank">Casinots sida</a>', _paypal_links(n, own))
+            for n, lic, u, src, own in PAYPAL_CASINON]
+    note = (f"{len(rows)} casinon med svensk licens som visar PayPal för både insättning och uttag på sina svenska hjälp- eller betalsidor, "
+            "kontrollerat 18–19 december 2026. Licensuppgifterna kommer från Spelinspektionens licensregister. "
+            "Vi har inte testat PayPal på ett eget konto. Metoderna kan ändras, så kontrollera i kassan innan du sätter in.")
+    return table(["Casino", "Licens", "Uttag med PayPal enligt casinot", "Källa", ""], rows, note)
+
+
+def build_paypal():
+    body = f'''
+<p>PayPal är ovanligt hos casinon med svensk licens. De flesta betalar med Swish, Trustly eller Zimpler direkt från banken. Men några stora spelbolag tar emot PayPal, och hos dem kan du också ta ut vinster till ditt PayPal-konto. Här är casinona där vi har sett det på casinots egen svenska sida.</p>
+
+<h2>Casinon med PayPal och svensk licens</h2>
+{lista_paypal()}
+
+<h2>Vad vi ser i jämförelsen</h2>
+<ul class="plain">
+<li><strong>Främst stora, internationella bolag.</strong> Betsson, Betsafe och NordicBet tillhör samma koncern och har samma lista över betalmetoder. Bet365, 888casino och PokerStars är också stora internationella spelbolag.</li>
+<li><strong>Uttaget går tillbaka till PayPal.</strong> Bet365 skriver att pengar som satts in med PayPal betalas tillbaka till samma PayPal-konto. Hos PokerStars kan du bara ta ut till PayPal om du har satt in med PayPal de senaste 12 månaderna.</li>
+<li><strong>Uttagstiden skiljer.</strong> Bet365 anger 1–4 timmars behandling. 888casino anger 2–3 dagar totalt. Flera casinon anger ingen egen tid för PayPal.</li>
+<li><strong>Högre minsta insättning hos vissa.</strong> Hos Bet365 är minsta insättning med PayPal 330 kr, mot 50 kr med Swish.</li>
+</ul>
+
+<h2>Så fungerar PayPal på casino</h2>
+<ul class="plain">
+<li><strong>Välj PayPal i kassan.</strong> Ange beloppet och logga in på ditt PayPal-konto.</li>
+<li><strong>Godkänn betalningen.</strong> Insättningen syns oftast direkt på spelkontot.</li>
+<li><strong>Ta ut vinster.</strong> Välj PayPal vid uttag. Casinot behandlar uttaget först, sedan förs pengarna över till PayPal. Därifrån kan du flytta dem till ditt bankkonto.</li>
+</ul>
+<p>Du behöver ett PayPal-konto i ditt eget namn. Använd bara betalmetoder som tillhör dig: casinon med svensk licens får inte ta emot pengar från någon annans konto.</p>
+
+<h2>PayPal och kredit</h2>
+<p>Spel på kredit är förbjudet i Sverige. Om ditt PayPal-konto är kopplat till ett kreditkort kan casinot neka insättningen. Koppla PayPal till ditt bankkonto eller ett debetkort.</p>
+
+<h2>PayPal, Swish eller Trustly?</h2>
+<p>PayPal passar om du redan använder det och vill hålla spelpengarna åtskilda från bankkontot. Swish och Trustly finns hos betydligt fler casinon och ger ofta snabbare uttag direkt till banken. Jämför på sidorna <a href="/casino-med-swish/">casino med Swish</a>, <a href="/casino-med-trustly/">casino med Trustly</a> och <a href="/betalmetoder/">alla betalmetoder</a>.</p>
+
+<h2>Se upp med PayPal-casinon utan svensk licens</h2>
+<p>Många listor med "PayPal-casinon" handlar om casinon utan svensk licens. Spela bara hos casinon med licens från Spelinspektionen. Där är du ansluten till <a href="https://www.spelpaus.se/">Spelpaus</a>, casinot måste fråga om insättningsgränser och vinsterna är skattefria. Läs mer om <a href="/casino-skatt/">casino och skatt</a>.</p>
+'''
+    faq = [
+        ("Vilka svenska casinon har PayPal?",
+         "Bland casinon med svensk licens har vi sett PayPal för både insättning och uttag hos " + _join_names(PAYPAL) + ", enligt casinonas egna sidor i december 2026."),
+        ("Kan jag ta ut vinster med PayPal?",
+         "Ja, hos casinona i vår lista. Hos Bet365 betalas pengar som satts in med PayPal tillbaka till samma PayPal-konto. Hos PokerStars krävs att du har satt in med PayPal de senaste 12 månaderna."),
+        ("Hur snabbt går uttag med PayPal?",
+         "Det beror på casinot. Bet365 anger 1–4 timmars behandling och 888casino 2–3 dagar totalt. Betsson behandlar uttag inom 24 timmar. Flera casinon anger ingen separat tid för PayPal."),
+        ("Varför har så få svenska casinon PayPal?",
+         "De flesta svenska casinon använder betalningar direkt från banken med BankID, som Swish och Trustly. PayPal finns främst hos stora internationella spelbolag med svensk licens."),
+        ("Kan jag använda PayPal med kreditkort på casino?",
+         "Nej. Spel på kredit är förbjudet i Sverige. Koppla PayPal till ditt bankkonto eller ett debetkort."),
+    ]
+    return page("/casino-med-paypal/",
+                f"Casino med PayPal {YEAR} – svenska casinon med PayPal | GoToCasino.se",
+                "Casino med PayPal: svenska licensierade casinon där du kan sätta in och ta ut med PayPal, uttagstider enligt casinona och vad du ska tänka på.",
+                f"Casino med PayPal {YEAR}", f"Casino med PayPal {YEAR}",
+                f"Uppdaterad {PAYPAL_UPDATED} · Bara casinon med svensk licens",
+                body, faq, crumbs=[("Start", "/"), ("Casino med PayPal", "/casino-med-paypal/")])
+
+
+def _join_names(items):
+    return ", ".join(items[:-1]) + " och " + items[-1]
 
 
 # ---------- RTP-guide ----------
