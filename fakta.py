@@ -147,6 +147,8 @@ URLS = {
     "Körba": "https://körba.se/", "Svajpa": "https://www.svajpa.se/", "FunkySpins": "https://www.funkyspins.com/",
     "Snurr Casino": "https://www.snurrcasino.se/", "Reviant": "https://www.reviant.com/", "Mega Fortune": "https://www.megafortune.com/",
     "PlayKasino": "https://www.playkasino.com/se", "Lodur": "https://www.lodur.se/", "Pronto Casino": "https://www.prontocasino.se/", "Vera&John": "https://www.verajohn.se/",
+    "Betsafe": "https://www.betsafe.com/sv", "Casino Epic": "https://www.casinoepic.se/", "Chanz": "https://casino.chanz.com/sv/", "Duelz": "https://www.duelz.com/sv/",
+    "Ninja Casino": "https://www.ninjacasino.se/", "NYspins": "https://www.nyspins.com/sv/", "Yeti Casino": "https://www.yeticasino.com/sv/",
 }
 
 # Fakta från casinonas egna startsidor (kontrollerat i webbläsare 15 dec 2026):

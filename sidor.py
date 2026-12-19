@@ -1,7 +1,7 @@
 # Bygger alla undersidor. Kör: python3 sidor.py (körs också av build.py)
 import json
 import re
-import listor, recensioner, common, reviews, reviews2, reviews3, reviews4, reviews5, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider, kategorier
+import listor, recensioner, common, reviews, reviews2, reviews3, reviews4, reviews5, reviews6, leverantorer, nya_trustly, kommande, free_spins, uttag, omsattning, alla_casinon, guider, kategorier
 import mest_googlade, licenstracker, guide_omsattning, samma_agare, slots
 
 PAGES = {
@@ -9,6 +9,7 @@ PAGES = {
     **reviews3.builders(),
     **reviews4.builders(),
     **reviews5.builders(),
+    **reviews6.builders(),
     "/nya-casinon/": nya_trustly.build_nya,
     "/casino-med-trustly/": nya_trustly.build_trustly,
     "/kommande-casinon/": kommande.build,
@@ -27,6 +28,7 @@ PAGES = {
     "/betalmetoder/": kategorier.build_betalmetoder,
     "/vilket-casino-vinner-man-mest-pa/": kategorier.build_rtp,
     **slots.builders(),
+    "/spelleverantorer/": leverantorer.build,
     "/alla-casinon/": alla_casinon.build,
     "/om-oss/": guider.build_om,
     "/sa-rankar-vi/": guider.build_metod,

@@ -213,7 +213,7 @@ R["reviant"] = ("Reviant", "bonus, licens och spel",
 
 R["lodur"] = ("Lodur", "bonus, licens och spel",
  "Lodur recension: nytt casino med svensk licens till 2030, 100 % upp till 2 500 kr med 20x omsättning, över 5 600 spel och kundtjänst dygnet runt.",
- body("Lodur är ett nytt casino med nordiskt tema och över 5 600 spel. Nya spelare väljer mellan bonus för casino, live casino eller sport.",
+ body("Lodur är ett nytt casino med nordiskt tema och över 5 600 spel. Det lanserades i februari 2026 av Soft2Bet. Nya spelare väljer mellan bonus för casino, live casino eller sport.",
   [("Licenshavare", "Northix Limited (C 110781, Malta)"), ("Svensk licens", "Nr 25Si2007, giltig t.o.m. 17 december 2030 enligt casinot"),
    ("Välkomsterbjudande casino", "100 % upp till 2 500 kr, 20x omsättning på bonus plus insättning, maxinsats 50 kr"),
    ("Minsta insättning / uttag", "100 kr / 200 kr"), ("Betalmetoder", "Swish, Trustly, Zimpler, Visa/Mastercard och direkt banköverföring"),

@@ -320,6 +320,7 @@ def build_index():
 <li><strong>Bokstavsordning.</strong> Casinona står i bokstavsordning, oavsett om vi får ersättning.</li>
 </ul>
 <p>Läs mer om husfördel och RTP i guiden <a href="/vilket-casino-vinner-man-mest-pa/">vilket casino vinner man mest på?</a></p>
+<p>Vill du veta mer om bolagen bakom spelen? Se <a href="/spelleverantorer/">spelleverantörer</a> och deras svenska tillstånd.</p>
 '''
     faq = [
         ("Vad betyder RTP på slots?",
