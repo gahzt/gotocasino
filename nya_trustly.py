@@ -27,7 +27,7 @@ NYA = [
     ("Bingo.com", "/recensioner/bingo-com/", "https://se.bingo.com/",
      "Ny licens nr 25Si940 från 20 januari 2026. Bingo, casino och poker. 10 free spins på Starburst utan insättning, 1x omsättning."),
     ("Lodur", "/recensioner/lodur/", "https://www.lodur.se/",
-     "Licens nr 25Si2007 till 17 december 2030. Nordiskt tema och över 5 600 spel. 100 % upp till 2 500 kr med 20x omsättning på bonus plus insättning."),
+     "Licens nr 25Si2007 från 18 december 2025, lanserades i februari 2026. Nordiskt tema och över 5 600 spel. 100 % upp till 2 500 kr med 20x omsättning på bonus plus insättning."),
     ("Mega Riches", "/recensioner/mega-riches/", "https://www.megariches.com/",
      "Licens nr 24Si2361 utfärdad 1 april 2025. 150 free spins över fem veckor och en bonus som betalas ut 25 kr i taget utan att låsa dina pengar."),
     ("Jubla", "/recensioner/jubla/", "https://jubla.se/",
@@ -71,7 +71,7 @@ NYA_START = {
               "Uttag med Swish direkt, Trustly oftast samma dag."),
     "Svajpa": ("Ny sajt från Paf", "Ingen bonus – inga omsättningskrav",
                "Minsta insättning 100 kr, minsta uttag 200 kr."),
-    "Lodur": ("Licens till 17 dec 2030", "100 % upp till 2 500 kr",
+    "Lodur": ("Öppnade feb 2026", "100 % upp till 2 500 kr",
               "20x omsättning på bonus + insättning. Minsta insättning 100 kr."),
     "Mega Riches": ("Licens sedan 1 apr 2025", "150 free spins över fem veckor",
                     "Bonusen betalas ut 25 kr i taget och kräver höga insatser. Läs villkoren."),
@@ -114,7 +114,7 @@ NYA_ETIKETT = {"Casinolinjen": "Nyast licens", "Storspelare": "Gratis free spins
                "Wunderino": "Över 4 000 spel", "Reviant": "Licens april 2026", "Lodur": "Över 5 600 spel", "Mega Riches": "Bonusen låser inte dina pengar",
                "Jubla": "Inga avgifter", "Snurr Casino": "Direktuttag med Swish", "Körba": "Direktuttag med Swish",
                "Svajpa": "Utan omsättningskrav"}
-NYA_AR = {"Casinolinjen": "Nytt 2026", "Storspelare": "Ny licens 2026", "Bingo.com": "Ny licens 2026", "Wunderino": "Nytt 2025", "Reviant": "Nytt 2026", "Lodur": "Nytt 2025", "Mega Riches": "Nytt 2025", "Jubla": "Nytt 2025",
+NYA_AR = {"Casinolinjen": "Nytt 2026", "Storspelare": "Ny licens 2026", "Bingo.com": "Ny licens 2026", "Wunderino": "Nytt 2025", "Reviant": "Nytt 2026", "Lodur": "Nytt 2026", "Mega Riches": "Nytt 2025", "Jubla": "Nytt 2025",
           "Snurr Casino": "Nytt 2025", "Körba": "Ny sajt", "Svajpa": "Ny sajt"}
 
 
@@ -227,7 +227,7 @@ NYA_BODY = f'''
 
 NYA_FAQ = [
     ("Vilka är de nyaste casinona i Sverige?",
-     "Bland de casinon vi har granskat är Casinolinjen nyast, med licens från 17 november 2026. Reviant fick licens i april 2026 och Storspelare och Bingo.com en ny licens i januari 2026. Lodur, Mega Riches, Jubla, Snurr Casino och Wunderino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
+     "Bland de casinon vi har granskat är Casinolinjen nyast, med licens från 17 november 2026. Reviant fick licens i april 2026 och Storspelare och Bingo.com en ny licens i januari 2026. Lodur fick licens i december 2025 och öppnade i februari 2026. Mega Riches, Jubla, Snurr Casino och Wunderino fick licens 2025, och Körba och Svajpa är nya sajter från Paf. Alla har svensk licens från Spelinspektionen."),
     ("Är nya casinon säkra?",
      "Ett nytt casino med svensk licens följer samma regler som de stora: Spelpaus, insättningsgränser och skattefria vinster. Kontrollera alltid licensen i Spelinspektionens register innan du spelar."),
     ("Vilka nya casinon har Swish?",
