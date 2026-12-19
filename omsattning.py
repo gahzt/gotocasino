@@ -13,8 +13,6 @@ CASINOS = [
      "Ingen välkomstbonus, inga omsättningskrav. Drivs av Paf. Uttag med Swish direkt. Minsta insättning 100 kr."),
     ("Paf", "/recensioner/paf/", "https://www.paf.se/",
      "99 free spins à 1 kr vid första insättningen (minst 100 kr). Vinsterna är dina direkt, utan omsättningskrav."),
-    ("Snabbare", "/recensioner/snabbare/", "https://www.snabbare.com/",
-     "Ingen välkomstbonus just nu, alltså inga omsättningskrav. Uttag inom 15 minuter enligt casinot."),
     ("Körba", "/recensioner/korba/", "https://körba.se/",
      "Ingen välkomstbonus, inga omsättningskrav. Drivs av Paf. Uttag med Swish direkt."),
     ("Lucky Casino", "/recensioner/lucky-casino/", "https://www.luckycasino.com/",
@@ -60,7 +58,7 @@ BODY = f'''
 
 <h2>Tre sätt att spela utan omsättningskrav</h2>
 <ul class="plain">
-<li><strong>Välj ett casino utan bonus.</strong> Snurr och Svajpa har valt bort välkomstbonusen helt, och Snabbare har ingen just nu. Det du sätter in är riktiga pengar som du kan ta ut när du vill.</li>
+<li><strong>Välj ett casino utan bonus.</strong> Snurr och Svajpa har valt bort välkomstbonusen helt. Det du sätter in är riktiga pengar som du kan ta ut när du vill.</li>
 <li><strong>Tacka nej till bonusen.</strong> På de flesta casinon är välkomstbonusen frivillig. Hoppar du över den gäller inga omsättningskrav på dina pengar. Läs hur du väljer bort den innan du sätter in.</li>
 <li><strong>Välj free spins med lågt krav.</strong> Otto ger 10 free spins utan insättning där vinsterna bara ska omsättas en gång. Läs mer i vår guide om <a href="/free-spins/">free spins</a>.</li>
 </ul>
@@ -76,7 +74,7 @@ FAQ = [
     ("Vad betyder casino utan omsättningskrav?",
      "Att du kan ta ut dina pengar och vinster direkt, utan att först spela om en bonus ett visst antal gånger. Det gäller casinon som saknar bonus, och bonusar eller free spins där vinsterna betalas ut som riktiga pengar."),
     ("Vilka casinon har inga omsättningskrav?",
-     "Bland de casinon vi har granskat saknar Snurr Casino, Svajpa och just nu Snabbare välkomstbonus, och därmed omsättningskrav. Paf ger 99 free spins där vinsterna är dina direkt. Alla har svensk licens. Vi fyller på listan när vi har läst fler casinons villkor."),
+     "Bland de casinon vi har granskat saknar Snurr Casino och Svajpa välkomstbonus, och därmed omsättningskrav. Paf ger 99 free spins där vinsterna är dina direkt. Alla har svensk licens. Vi fyller på listan när vi har läst fler casinons villkor."),
     ("Kan jag tacka nej till en casinobonus?",
      "Ja, på de flesta casinon är välkomstbonusen frivillig. Då gäller inga omsättningskrav på dina insatta pengar. Kontrollera hur du väljer bort bonusen innan du gör din första insättning."),
     ("Hur räknar man ut omsättningskravet?",
