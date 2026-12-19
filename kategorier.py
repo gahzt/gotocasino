@@ -520,7 +520,7 @@ def build_rtp():
 
 <h2>Så jämför du casinon</h2>
 <ul class="plain">
-<li><strong>Kolla RTP i spelet</strong> innan du spelar, särskilt om du byter casino.</li>
+<li><strong>Kolla RTP i spelet</strong> innan du spelar, särskilt om du byter casino. I vår <a href="/slots/">slotsdatabas</a> ser du RTP för populära slots hos Paf och Svenska Spel Casino.</li>
 <li><strong>Välj europeisk roulette</strong> framför amerikansk om båda finns.</li>
 <li><strong>Räkna med bonusvillkoren.</strong> Ett högt omsättningskrav kostar mer än skillnaden mellan två RTP-versioner. Se <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</li>
 <li><strong>Snabba uttag hjälper dig att sluta.</strong> Pengar som ligger kvar på spelkontot blir lätt spelade igen. Se <a href="/casino-med-snabba-uttag/">casino med snabba uttag</a>.</li>
