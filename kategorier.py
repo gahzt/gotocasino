@@ -143,7 +143,7 @@ LAG_INSATTNING = {
     "Mr Vegas": ("100 kr", "200 kr"), "Paf": ("100 kr", "200 kr"), "Snabbare": ("100 kr", ""),
     "Spelklubben": ("100 kr", ""), "Svajpa": ("100 kr", "200 kr"), "Wunderino": ("100 kr", ""),
     "Pronto Casino": ("50 kr", ""), "Vera&John": ("100 kr", "100 kr"),
-    "Happy Casino": ("100 kr", "100 kr"), "Bet365": ("50 kr", "50 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("100 kr", ""),
+    "Happy Casino": ("100 kr", "100 kr"), "Bet365": ("50 kr", "50 kr"), "Mega Fortune": ("100 kr", ""), "Mr Green": ("50 kr", ""),
 }
 
 # Zimpler enligt casinots sajt eller vår recension (december 2026).

@@ -67,7 +67,13 @@ def swish():
     sw = [n for n in names() if "Swish" in pays(n) or VERIFIED.get(n, {}).get("swish")]
     sw.sort(key=lambda n: (not is_swish_uttag(n), n))
     for n in sw:
-        ut = "Uttag direkt med Swish enligt casinot" if is_swish_uttag(n) else "Uttag: se casinots villkor"
+        u = VERIFIED.get(n, {}).get("uttag", "")
+        if not is_swish_uttag(n):
+            ut = "Uttag: se casinots villkor"
+        elif "direkt" in u.lower():
+            ut = "Uttag direkt med Swish enligt casinot"
+        else:
+            ut = "Uttag: " + u.replace("Swish: ", "Swish ")
         rows.append((e(n), e(pays(n) or "Swish"), ut, links(n)))
     note = (f"{len(rows)} casinon med svensk licens som visar Swish på sin sajt eller i sina villkor. "
             "Kontrollerat på casinonas egna sidor 15–16 december 2026. Att ett casino tar emot Swish-insättningar betyder "

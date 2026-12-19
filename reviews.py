@@ -77,17 +77,17 @@ SPEEDY_BODY = f'''
 <tr><th scope="row">Betalmetoder</th><td>Swish och Zimpler för insättning och uttag, Apple Pay för insättning</td></tr>
 <tr><th scope="row">Uttagstid enligt casinot</th><td>Swish: direkt. Zimpler: direkt till Swedbank, Nordea, Handelsbanken och Sparbankerna, annars 1 bankdag</td></tr>
 <tr><th scope="row">Minsta insättning / uttag</th><td>100 kr / 200 kr</td></tr>
-<tr><th scope="row">Välkomsterbjudande</th><td>100 % upp till 1 000 kr på första insättningen</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>100 % upp till 1 000 kr på första insättningen, 30x omsättning på bonusen</td></tr>
 <tr><th scope="row">Spelutbud</th><td>Drygt 7 000 slots, cirka 355 livespel och 84 bordsspel</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Livechatt och e-post, alla dagar 08–24</td></tr>
 </tbody></table></div>
-<p class="note">Kontrollerat mot speedycasino.com 6 december 2026 och Speedys hjälpcenter 17 december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Kontrollerat mot speedycasino.com 6 december 2026, Speedys hjälpcenter 17 december 2026 och bonusvillkoren 19 december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Speedy Casino drivs av Speedy Originals Ltd, ett maltesiskt bolag i Paf-koncernen. Den svenska licensen förnyades i april 2026 och gäller till 25 april 2031. Licensen omfattar både casino och betting. Speedy är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
 
 <h2>Välkomstbonusen</h2>
-<p>Nya spelare får 100 % insättningsbonus upp till 1 000 kr på första insättningen. Enligt de bonusvillkor vi har sett är minsta insättning 100 kr och omsättningskravet 30 gånger bonusbeloppet. Free spins ingår inte i erbjudandet. Bonusvinster kan inte tas ut förrän omsättningskravet är uppfyllt.</p>
+<p>Nya spelare får 100 % insättningsbonus upp till 1 000 kr på första insättningen. Enligt bonusvillkoren är minsta insättning 100 kr och omsättningskravet 30 gånger bonusbeloppet inom 60 dagar från första insättningen. Högsta insats med aktiv bonus är 50 kr. Erbjudandet gäller inte om du tidigare har haft konto hos Speedy Casino eller Speedybet. Free spins ingår inte. Bonusvinster kan inte tas ut förrän omsättningskravet är uppfyllt.</p>
 <p><strong>Vår bedömning:</strong> En full bonus på 1 000 kr ska spelas om för 30 000 kr. Med 96 % återbetalning är den förväntade förlusten på den omsättningen ungefär 1 200 kr, alltså mer än själva bonusen. Bonusen ger mer speltid, men den som vill kunna ta ut pengar fritt bör avstå. Läs villkoren i kassan innan du sätter in, eftersom de kan ändras.</p>
 
 <h2>Insättning och uttag</h2>
@@ -615,26 +615,35 @@ STUGAN_FAQ = [
 ]
 
 SNABBARE_BODY = f'''
-<p>Snabbare är ett svenskt casino som, som namnet säger, satsar på snabba uttag. Just nu har Snabbare ingen välkomstbonus, men casinot skriver att ett nytt erbjudande kommer. Här går vi igenom licens, betalningar och spelutbud.</p>
+<p>Snabbare är ett svenskt casino som, som namnet säger, satsar på snabba uttag. Sedan 18 december 2026 har Snabbare ett nytt välkomsterbjudande för casino. Här går vi igenom licens, bonusvillkor, betalningar och spelutbud.</p>
 
 <div class="tablewrap"><table class="facts">
 <tbody>
 <tr><th scope="row">Licenshavare</th><td>Snabbare Ltd (C87772, Malta)</td></tr>
 <tr><th scope="row">Svensk licens</th><td>Ja, nr 25Si1513, giltig 30 oktober 2025 – 29 oktober 2030</td></tr>
-<tr><th scope="row">Välkomsterbjudande</th><td>Inget just nu. Casinot skriver att ett nytt kommer snart</td></tr>
+<tr><th scope="row">Välkomsterbjudande</th><td>100 % insättningsbonus + 100 free spins, minst 20x omsättning på insättning plus bonus. Maxbonus ej verifierad</td></tr>
 <tr><th scope="row">Betalmetoder</th><td>Swish och Trustly</td></tr>
 <tr><th scope="row">Insättning</th><td>Lägst 100 kr, högst 50 000 kr</td></tr>
 <tr><th scope="row">Uttagstid enligt casinot</th><td>Inom 15 minuter med Trustly, mindre banker kan ta längre tid</td></tr>
 <tr><th scope="row">Spel</th><td>Slots, jackpottar, live casino och betting</td></tr>
 <tr><th scope="row">Kundtjänst</th><td>Livechatt och e-post dygnet runt</td></tr>
 </tbody></table></div>
-<p class="note">Hämtat från snabbare.com och Snabbares vanliga frågor i december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
+<p class="note">Hämtat från snabbare.com, Snabbares bonusvillkor och vanliga frågor 15–19 december 2026. Kontrollera alltid licensen själv i {LICREG}.</p>
 
 <h2>Licens och säkerhet</h2>
 <p>Snabbare drivs av Snabbare Ltd på Malta under svensk licens nr 25Si1513, som gäller casino och betting till 29 oktober 2030. Snabbare är anslutet till Spelpaus, och vinster är skattefria för dig som spelare.</p>
 
-<h2>Ingen välkomstbonus just nu</h2>
-<p>När vi kontrollerade hade Snabbare inget välkomsterbjudande, bara beskedet att ett nytt kommer snart. Så länge det gäller spelar du utan bonusvillkor och kan ta ut dina pengar när du vill. Läs mer i vår guide om <a href="/casino-utan-omsattningskrav/">casino utan omsättningskrav</a>.</p>
+<h2>Välkomstbonusen</h2>
+<p>Enligt Snabbares villkor, som gäller från 18 december 2026:</p>
+<ul class="plain">
+<li>100 % på första insättningen till casino eller live casino, minst 100 kr.</li>
+<li>100 free spins à 1 kr på Gold Blitz Ultimate.</li>
+<li>Insättning plus bonus ska omsättas minst 20 gånger inom 90 dagar från aktivering.</li>
+<li>Högsta insats är 50 kr per spelomgång för att insatsen ska räknas.</li>
+<li>Bonusen gäller nya kunder som har fyllt 25 år.</li>
+</ul>
+<p><strong>Maxbonusen är otydlig:</strong> erbjudandet anger högst 1 000 kr, men i villkorslistan står 600 kr. Vi har därför inte kunnat verifiera hur stor bonusen kan bli. Fråga kundtjänsten innan du sätter in om beloppet spelar roll för dig.</p>
+<p><strong>Vår bedömning:</strong> Med 600 kr insatt och 600 kr bonus ska 1 200 kr omsättas minst 20 gånger, alltså 24 000 kr. Med 96 % återbetalning är den förväntade förlusten ungefär 960 kr, mer än bonusen. Vill du kunna ta ut fritt kan du tacka nej till bonusen. Läs mer i vår guide om <a href="/omsattningskrav/">omsättningskrav</a>.</p>
 
 <h2>Insättning och uttag</h2>
 <p>Du sätter in och tar ut med Swish eller Trustly. Minsta insättning är 100 kr och högsta 50 000 kr. Snabbare uppger på startsidan att uttag med Trustly når ditt bankkonto inom 15 minuter, men att mindre banker kan ta längre tid. I Snabbares vanliga frågor står däremot att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod. Minsta uttag är 100 kr. Du behöver ingen app, sajten fungerar i mobilens webbläsare. Vid första uttaget eller större belopp kan casinot behöva kontrollera dina uppgifter.</p>
@@ -647,20 +656,21 @@ SNABBARE_BODY = f'''
 <li><strong>+</strong> Svensk licens till 2030</li>
 <li><strong>+</strong> Uttag inom 15 minuter enligt casinot</li>
 <li><strong>+</strong> Kundtjänst dygnet runt</li>
-<li><strong>+</strong> Inga bonusvillkor att hålla koll på just nu</li>
-<li><strong>−</strong> Ingen välkomstbonus för den som vill ha en</li>
+<li><strong>+</strong> Lång tid för omsättningen, 90 dagar</li>
+<li><strong>−</strong> Bonusvillkoren anger två olika maxbelopp</li>
+<li><strong>−</strong> Bonusen gäller bara dig som har fyllt 25 år</li>
 <li><strong>−</strong> Bara två betalmetoder</li>
 </ul>
 
 <h2>Sammanfattning</h2>
-<p>Snabbare passar dig som vill ha snabba uttag och kundtjänst dygnet runt. Vill du ha en välkomstbonus får du vänta, eller välja ett annat casino. Snabbare ligger på plats 13 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
+<p>Snabbare passar dig som vill ha snabba uttag och kundtjänst dygnet runt. Läs bonusvillkoren noga, eftersom maxbeloppet är otydligt. Snabbare ligger på plats 13 på vår <a href="/">topplista</a> över de mest sökta casinona i Sverige.</p>
 '''
 
 SNABBARE_FAQ = [
     ("Har Snabbare svensk licens?",
      "Ja. Snabbare drivs av Snabbare Ltd med svensk licens nr 25Si1513 från Spelinspektionen, giltig till 29 oktober 2030."),
     ("Har Snabbare någon välkomstbonus?",
-     "Inte när vi kontrollerade i december 2026. Snabbare skriver att ett nytt välkomsterbjudande kommer snart."),
+     "Ja, från 18 december 2026: 100 procent på första insättningen och 100 free spins, med minst 20x omsättning på insättning plus bonus inom 90 dagar. Minsta insättning är 100 kr och bonusen gäller från 25 år. Villkoren anger både 1 000 kr och 600 kr som maxbonus, så kontrollera hos Snabbare."),
     ("Hur snabba är uttagen hos Snabbare?",
      "Snabbare uppger på startsidan att uttag med Trustly når ditt bankkonto inom 15 minuter. I vanliga frågor står att uttag vanligtvis behandlas inom 0–2 arbetsdagar beroende på betalmetod. Minsta uttag är 100 kr."),
 ]
@@ -686,5 +696,5 @@ def casinostugan():
 
 def snabbare():
     return _review("snabbare", "Snabbare", "uttag, bonus och licens",
-                   "Snabbare recension: svensk licens till 2030, uttag inom 15 minuter med Trustly, kundtjänst dygnet runt och just nu ingen välkomstbonus.",
+                   "Snabbare recension: svensk licens till 2030, uttag inom 15 minuter med Trustly, kundtjänst dygnet runt och ny välkomstbonus med 100 free spins.",
                    SNABBARE_BODY, SNABBARE_FAQ, date="17 december 2026")
