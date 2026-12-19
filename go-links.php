@@ -2,9 +2,11 @@
 // Genereras av golinks.py. Ändra inte här: ändra AFFILIATE i golinks.py.
 // slug => [vanlig länk, affiliatelänk med {subid} eller tom]
 return [
+  '888casino' => ['https://www.888casino.se/', ''],
   'bet365' => ['https://www.bet365.com/', ''],
   'bethard' => ['https://www.bethard.com/', ''],
   'betmgm' => ['https://www.betmgm.se/', ''],
+  'betsafe' => ['https://www.betsafe.com/sv', ''],
   'betsson' => ['https://www.betsson.com/sv', ''],
   'casinolinjen' => ['https://www.casinolinjen.se/', ''],
   'casinostugan' => ['https://www.casinostugan.com/', ''],
@@ -28,10 +30,12 @@ return [
   'megariches' => ['https://www.megariches.com/', ''],
   'mrgreen' => ['https://www.mrgreen.com/', ''],
   'mrvegas' => ['https://www.mrvegas.com/sv/', ''],
+  'nordicbet' => ['https://www.nordicbet.com/sv', ''],
   'onerush' => ['https://onerush.com/se', ''],
   'ottocasino' => ['https://www.ottocasino.se/', ''],
   'paf' => ['https://www.paf.se/', ''],
   'playkasino' => ['https://www.playkasino.com/se', ''],
+  'pokerstars' => ['https://www.pokerstars.se/', ''],
   'prontocasino' => ['https://www.prontocasino.se/', ''],
   'reviant' => ['https://www.reviant.com/', ''],
   'se-bingo' => ['https://se.bingo.com/', ''],
